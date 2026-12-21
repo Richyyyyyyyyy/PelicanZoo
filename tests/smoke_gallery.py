@@ -35,7 +35,8 @@ def check_gallery(browser, url, width):
     page.set_default_timeout(15000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
+    page.on("response", lambda response: errors.append(response.url)
+            if response.url.startswith(url) and response.status >= 400 else None)
     response = page.goto(url)
     assert response.ok, response.status
     dataset = (ROOT / "dataset/results.jsonl").read_bytes()
@@ -53,6 +54,13 @@ def check_gallery(browser, url, width):
     expect(page.locator("#habitat svg")).to_be_visible()
     page.locator("#motion").click()
     page.locator("#motion").click()
+    if any(r["id"] == "pelicanzoo" for r in rows):
+        page.locator("#bell").click(click_count=3)
+        expect(page.locator("dialog article h2")).to_have_text("A Zoo Inside the Zoo")
+        expect(page.locator("dialog article a").last).to_have_attribute(
+            "href", "https://richyyyyyyyyy.github.io/PelicanZoo/")
+        page.keyboard.press("Escape")
+        expect(page).to_have_url(url)
     page.locator("#route").select_option("luna")
     count = sum(r.get("run", {}).get("routing", {}).get("effective_id") == "gpt-5.6-luna" for r in rows)
     expect(page.locator(".card")).to_have_count(count)

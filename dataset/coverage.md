@@ -23,3 +23,4 @@ Delivered / attempted, including failures and timeouts. — means no data, × me
 | `wukong-plane-zh-v1` | × | × | × | 0 | 0 |
 | `qin-polar-bear-en-v1` | × | × | × | 0 | 0 |
 | `qin-polar-bear-zh-v1` | × | × | × | 0 | 0 |
+| `custom` | × | × | × | 0 | 1 |

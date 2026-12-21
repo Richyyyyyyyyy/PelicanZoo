@@ -18,7 +18,8 @@ const states = {
 const title = r => t(r.title_en || r.title, r.title);
 const agentName = a => a && [a.name, a.version].filter(Boolean).join(" ");
 const medium = r => r.artifact?.file.split(".").pop().toUpperCase();
-const num = r => String(entries.length - entries.indexOf(r)).padStart(3, "0");
+const isZoo = r => r.id === "pelicanzoo" && r.source_url === "https://richyyyyyyyyy.github.io/PelicanZoo/";
+const num = r => isZoo(r) ? "∞" : r.accession == null ? r.id.slice(-8) : String(r.accession).padStart(3, "0");
 const fileMode = location.protocol === "file:";
 const live = location.origin === "https://richyyyyyyyyy.github.io" && location.pathname.startsWith("/PelicanZoo/");
 const artLink = r => new URL(location.pathname + "#art/" + r.id, location.origin);
@@ -34,9 +35,9 @@ function el(tag, text, className) {
 }
 function preview(r, badge = false) {
   const box = el("div", null, "preview");
-  if (r.preview) {
+  if (r.preview || isZoo(r)) {
     const img = el("img");
-    img.src = r.path + "/" + r.preview.file;
+    img.src = isZoo(r) ? "web/park.svg" : r.path + "/" + r.preview.file;
     img.alt = title(r);
     if (badge) img.loading = "lazy";
     box.append(img);
@@ -106,7 +107,7 @@ function detail(r) {
   if (r.reason) field("Reason", "原因", r.reason);
   if (r.artifact) field("Original", "原件", r.artifact.file + " · " + r.artifact.bytes.toLocaleString() + " B");
   field("License", "许可", r.license);
-  if (r.notes) field("Notes", "备注", r.notes);
+  if (r.notes) field("Notes", "备注", isZoo(r) ? t(r.notes, "∞ 号馆藏。饲养员想登记园里所有鹈鹕，结果把整座动物园也装进了展柜。顺着原作链接，你会回到入口。") : r.notes);
   const links = el("div", null, "actions");
   function link(label, href, filename) {
     const a = el("a", label);
@@ -126,7 +127,8 @@ function detail(r) {
   }
   link(t("Record", "记录") + " JSON", r.path + "/record.json");
   if (!fileMode) links.append(copier(t("Share link", "复制作品链接"), artLink(r).href));
-  if (r.source_url?.startsWith("https://")) link(t("Source ↗", "查看出处 ↗"), r.source_url);
+  if (isZoo(r)) link(t("Visit this very zoo ↻", "回到这座动物园 ↻"), r.source_url);
+  else if (r.source_url?.startsWith("https://")) link(t("Source ↗", "查看出处 ↗"), r.source_url);
   left.append(preview(r), links);
   mark(r, right);
   right.append(el("h2", title(r)), fields);
@@ -307,6 +309,17 @@ $("home").onclick = () => showTopics(false);
 $("topics").onclick = () => showTopics(true);
 $("compare").onclick = () => openDetails([...chosen]);
 $("shuffle").onclick = () => visit(visible[Math.floor(Math.random()*visible.length)]);
+const zoo = entries.find(isZoo);
+const rings = [];
+$("bell").addEventListener("click", () => {
+  const now = performance.now();
+  rings.push(now);
+  while (now - rings[0] > 2000) rings.shift();
+  if (rings.length === 3 && zoo) {
+    rings.length = 0;
+    visit(zoo);
+  }
+});
 $("clear").onclick = () => { chosen.clear(); render(); };
 $("reset").onclick = () => {
   $("route").value = $("medium").value = $("track").value = $("query").value = $("subject").value = "";

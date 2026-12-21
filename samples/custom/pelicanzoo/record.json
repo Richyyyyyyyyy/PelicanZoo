@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pelicanzoo",
+  "title": "动物园里的动物园",
+  "title_en": "A Zoo Inside the Zoo",
+  "credit": "PelicanZoo",
+  "license": "NOASSERTION",
+  "prompt_id": "custom",
+  "track": "community",
+  "status": "linked",
+  "source_url": "https://richyyyyyyyyy.github.io/PelicanZoo/",
+  "notes": "Exhibit ∞. The keeper tried to catalogue every pelican and accidentally filed the entire zoo. Follow the source to start again."
+}

@@ -23,3 +23,4 @@
 | `wukong-plane-zh-v1` | × | × | × | 0 | 0 |
 | `qin-polar-bear-en-v1` | × | × | × | 0 | 0 |
 | `qin-polar-bear-zh-v1` | × | × | × | 0 | 0 |
+| `custom` | × | × | × | 0 | 1 |

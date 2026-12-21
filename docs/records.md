@@ -20,6 +20,7 @@ dataset/zoo.sqlite                   Local rebuild, ignored by Git
 | Field | Meaning |
 | --- | --- |
 | `schema_version`, `id` | Version 1. A unique stable slug of up to 72 lowercase letters, digits and hyphens. The ID also identifies a discussion. |
+| `accession` | Optional permanent display number assigned by the curator. Gaps are intentional. |
 | `title`, `title_en`, `credit`, `license` | Display title, optional English title, public attribution and terms. English exhibit titles may be supplied by the curator. |
 | `source_url` | Optional public HTTPS source without secrets. For links without redistribution permission, use `status=linked`, `license=NOASSERTION` and no files. |
 | `prompt_id`, `prompt` | Registered task and actual input. Use `custom` for unrelated work. Benchmark attempts require exact prompt text. |

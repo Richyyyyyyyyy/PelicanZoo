@@ -73,7 +73,7 @@ def write_site(root, records, output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
 
-    for path in ("index.html", "web/gallery.css", "web/gallery.js", "web/ride.js",
+    for path in ("index.html", "web/gallery.css", "web/gallery.js", "web/ride.js", "web/park.svg",
                  "dataset/gallery.js", "dataset/results.jsonl"):
         include(path)
     # Direct URLs to untrusted HTML and SVG must not execute in the gallery origin.

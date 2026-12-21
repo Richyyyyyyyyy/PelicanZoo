@@ -7,6 +7,7 @@
   "properties": {
     "schema_version": {"const": 1},
     "id": {"$ref": "#/$defs/slug"},
+    "accession": {"type":"integer", "minimum":0},
     "title": {"$ref": "#/$defs/label"},
     "title_en": {"$ref": "#/$defs/label"},
     "credit": {"$ref": "#/$defs/label"},

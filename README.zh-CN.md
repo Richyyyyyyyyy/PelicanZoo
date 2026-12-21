@@ -1,18 +1,14 @@
-[English](README.md) · 简体中文
-
 <div align="center">
 
-# PelicanZoo · 鹈鹕动物园
+<a href="https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh"><img src="web/park.svg" width="100%" alt="PelicanZoo · 鹈鹕动物园"></a>
+
+[English](README.md) · 简体中文
 
 **一家收藏赛博艺术品的动物园，常驻居民是一只正在考自行车驾照的鹈鹕。**
 
 [逛在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh) · [认领一道题](prompts/registry.json) · [查馆藏](dataset/coverage.zh-CN.md) · [下载数据](https://richyyyyyyyyy.github.io/PelicanZoo/dataset/results.jsonl) · [送一只进来](CONTRIBUTING.zh-CN.md)
 
 [![GitHub Pages](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml/badge.svg)](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml)
-
-<a href="samples/pelican-svg-zh-v1/20261212-seabreeze/record.json"><img src="samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png" width="470" alt="海风骑行，一只戴骑行帽、系红围巾的白鹈鹕骑着红色自行车经过海岸"></a>
-
-*《海风骑行》 · 2026 年 12 月馆藏 · 本园第一位自带车铃的骑手*
 
 </div>
 
@@ -82,6 +78,6 @@ python zoo.py db
 
 向 [Simon Willison 的鹈鹕骑车实验](https://github.com/simonw/pelican-bicycle)致意。还可以去 [Pelican Benchmark](https://pelicanbenchmark.com/) 和 [PelicanMap](https://pelicanmap.aveniqa.com/) 串门。
 
-工具、文档和画廊代码采用 [MIT](LICENSE)。作品和预览按各自的 `license` 与署名处理，收录不代表可以任意转载。请先审查下载的 HTML、SVG 或其他源码，再在隔离环境里运行。
+工具、文档和画廊代码采用 [MIT](LICENSE)。[作品和预览](docs/artwork-terms.md)按各自的 `license` 与署名处理，收录不代表可以任意转载。请先审查下载的 HTML、SVG 或其他源码，再在隔离环境里运行。
 
 *离园前请检查随身物品，尤其是自行车。*

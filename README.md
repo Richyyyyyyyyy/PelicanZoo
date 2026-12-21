@@ -1,18 +1,14 @@
-English · [简体中文](README.zh-CN.md)
-
 <div align="center">
 
-# PelicanZoo
+<a href="https://richyyyyyyyyy.github.io/PelicanZoo/?lang=en"><img src="web/park.svg" width="100%" alt="PelicanZoo"></a>
+
+English · [简体中文](README.zh-CN.md)
 
 **A museum of digital art and a very slow driving test for birds.**
 
 [Visit the zoo](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=en) · [Try a prompt](prompts/registry.json) · [Browse the data](dataset/coverage.md) · [Submit a work](CONTRIBUTING.md)
 
 [![GitHub Pages](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml/badge.svg)](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml)
-
-<a href="https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261212-seabreeze"><img src="samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png" width="410" alt="A white pelican wearing a red scarf and a teal cap rides a red bike by the sea"></a>
-
-*Sea Breeze · December 2026 · The first rider to bring a bell.*
 
 </div>
 
@@ -69,6 +65,6 @@ The `results` table contains every record. The `benchmark`, `image_benchmark` an
 
 Inspired by [Simon Willison’s bicycle test](https://github.com/simonw/pelican-bicycle). Visit our neighbors at [Pelican Benchmark](https://pelicanbenchmark.com/) and [PelicanMap](https://pelicanmap.aveniqa.com/).
 
-[MIT](LICENSE) covers project tools, documentation and gallery code. Artwork and previews retain the terms in each record.
+[MIT](LICENSE) covers project tools, documentation and gallery code. [Artwork and previews](docs/artwork-terms.md) retain the terms in each record.
 
 *Please check that you still have your bicycle on the way out.*

@@ -161,7 +161,11 @@ def check_files(folder, record):
 
 def check_batches(records, complete=True):
     seen, groups = set(), {}
+    accessions = set()
     for record in records:
+        if "accession" in record:
+            require(record["accession"] not in accessions, f"Duplicate accession: {record['accession']}")
+            accessions.add(record["accession"])
         ident = record["id"]
         require(ident not in seen, f"Duplicate id: {ident}")
         seen.add(ident)
