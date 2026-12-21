@@ -1,0 +1,63 @@
+{
+  "pelican-svg-en-v1": {
+    "collection": "pelican",
+    "title": "经典静态 SVG",
+    "text": "Generate an SVG of a pelican riding a bicycle.",
+    "extension": "svg"
+  },
+  "pelican-svg-zh-v1": {
+    "collection": "pelican",
+    "title": "静态 SVG · 中文",
+    "text": "生成一幅鹈鹕骑自行车的 SVG。",
+    "extension": "svg"
+  },
+  "pelican-2d-en-v1": {
+    "collection": "pelican",
+    "title": "SVG 动画 · 英文",
+    "text": "Create a 2D animation of a pelican riding a bicycle using SVG in a single self-contained HTML file.",
+    "extension": "html"
+  },
+  "pelican-2d-zh-v1": {
+    "collection": "pelican",
+    "title": "SVG 动画 · 中文",
+    "text": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。",
+    "extension": "html"
+  },
+  "pelican-canvas-zh-v1": {
+    "collection": "pelican",
+    "title": "Canvas 动画",
+    "text": "用 Canvas 2D 绘制一只正在骑自行车的鹈鹕，做成可离线运行的单文件 HTML 动画。",
+    "extension": "html"
+  },
+  "pelican-3d-en-v1": {
+    "collection": "pelican",
+    "title": "Three.js 动画",
+    "text": "Create a 3D animation of a pelican riding a bicycle using Three.js in a single HTML file.",
+    "extension": "html"
+  },
+  "pelican-4k-en-v1": {
+    "collection": "pelican",
+    "title": "4096 字节挑战",
+    "text": "Generate an SVG of a pelican riding a bicycle. The complete SVG file must fit in 4096 bytes.",
+    "extension": "svg",
+    "max_bytes": 4096
+  },
+  "pelican-free-zh-v1": {
+    "collection": "pelican",
+    "title": "鹈鹕自由创作",
+    "text": "创作一件关于鹈鹕骑自行车的作品，形式不限。",
+    "extension": null
+  },
+  "wukong-plane-zh-v1": {
+    "collection": "playground",
+    "title": "孙悟空开飞机",
+    "text": "画一幅孙悟空开飞机的画。",
+    "extension": null
+  },
+  "qin-polar-bear-zh-v1": {
+    "collection": "playground",
+    "title": "秦始皇骑北极熊",
+    "text": "画一幅秦始皇骑北极熊的画。",
+    "extension": null
+  }
+}

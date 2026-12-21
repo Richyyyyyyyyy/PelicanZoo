@@ -1,0 +1,94 @@
+"""Run against the packaged gallery or the project's published Pages URL."""
+import argparse
+import contextlib
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urljoin
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@contextlib.contextmanager
+def local_server(site):
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(site), **kwargs)
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def check_gallery(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True)
+    page.set_default_timeout(15000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
+    response = page.goto(url)
+    assert response.ok, response.status
+    dataset = (ROOT / "dataset/results.jsonl").read_bytes()
+    rows = [json.loads(line) for line in dataset.splitlines()]
+    expect(page.locator(".card")).to_have_count(len(rows))
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    prompts = json.loads((ROOT / "prompts/registry.json").read_text(encoding="utf-8"))
+    page.locator("#topics").click()
+    expect(page.locator(".question")).to_have_count(len(prompts))
+    page.locator("#home").click()
+    with page.expect_download() as download:
+        page.locator("nav a[download]").click()
+    assert download.value.path().read_bytes() == dataset
+    if len(rows) >= 2:
+        for i in range(2):
+            page.locator(".bottom input").nth(i).check()
+        page.locator("#compare").click()
+        expect(page.locator("dialog article")).to_have_count(2)
+        page.keyboard.press("Escape")
+        page.locator("#clear").click()
+    # Exercise one genuine artwork. No submitted HTML/SVG is executed.
+    for i, row in enumerate(rows):
+        if not row.get("artifact") or not row.get("preview"):
+            continue
+        page.locator(".open").nth(i).click()
+        expect(page).to_have_url(urljoin(url, "#art/" + row["id"]))
+        page.reload()
+        expect(page.locator("dialog h2")).to_have_text(row["title"])
+        page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
+        link = page.locator("dialog a[download]")
+        assert link.get_attribute("href").endswith(".bin")
+        with page.expect_download() as download:
+            link.click()
+        saved = download.value
+        assert saved.suggested_filename == row["id"] + Path(row["artifact"]["file"]).suffix
+        assert hashlib.sha256(saved.path().read_bytes()).hexdigest() == row["artifact"]["sha256"]
+        page.keyboard.press("Escape")
+        expect(page.locator("dialog")).not_to_be_visible()
+        break
+    assert not errors, errors
+    page.close()
+    print(f"OK: {url} at {width}px, {len(rows)} records and {len(prompts)} prompts")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--channel", default="chrome")
+    parser.add_argument("--url")
+    parser.add_argument("--site", type=Path, default=ROOT / "_site")
+    args = parser.parse_args()
+    target = contextlib.nullcontext(args.url) if args.url else local_server(args.site)
+    with target as base, sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel=args.channel)
+        for width in (1440, 390):
+            check_gallery(browser, base, width)
+        browser.close()

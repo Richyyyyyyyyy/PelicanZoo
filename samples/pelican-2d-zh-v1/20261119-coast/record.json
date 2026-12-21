@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261119-coast",
+  "title": "鹈鹕骑行",
+  "credit": "PelicanZoo 馆藏",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-19T11:45:56.419Z",
+    "duration_ms": 394476,
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "resolved_id": null,
+      "route": "custom",
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "notes": "原提示词含末尾换行。HTML 内含播放、重播和变速控件。 模型名取自会话配置，上游未核实。耗时为 Agent 整轮记录，版本号为内置 CLI 版本。",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 21762,
+    "sha256": "051d32df5ab64e5d40d4d50c046aefe6b62bfe1eb1f8cae3c8ad45ea309a995b"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 117009,
+    "sha256": "3dc883dfce5fac3ccb3357b55371eda8c4ebea3c50baf1aa0cdd879844b51cac"
+  }
+}

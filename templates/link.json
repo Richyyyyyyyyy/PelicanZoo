@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "yourname-first-link",
+  "title": "作品名",
+  "credit": "原作者",
+  "license": "NOASSERTION",
+  "prompt_id": "custom",
+  "track": "community",
+  "status": "linked",
+  "source_url": "https://example.org/artwork"
+}

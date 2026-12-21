@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20260915-sunshine",
+  "title": "晴天，出发",
+  "credit": "PelicanZoo 馆藏",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-svg-en-v1",
+  "prompt": "Generate an SVG of a pelican riding a bicycle.\n",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-15T07:59:52.565Z",
+    "duration_ms": 367491,
+    "model": {
+      "id": "swe-2",
+      "developer": null,
+      "provider": null,
+      "resolved_id": null,
+      "route": "custom",
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.154.0-alpha.6.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "notes": "题名由整理者拟定。原提示词含末尾换行。 模型名取自会话配置，上游未核实。耗时为 Agent 整轮记录，版本号为内置 CLI 版本。",
+  "artifact": {
+    "file": "original.svg",
+    "bytes": 7565,
+    "sha256": "161cac1a55336ce6994929f7341d0a5b4a13d7bf548cfd1ad16dc062f6613884"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 230431,
+    "sha256": "51923c113a828db1f8d0c14d10979dca6119cf153c229c30080dad87b82604fc"
+  }
+}

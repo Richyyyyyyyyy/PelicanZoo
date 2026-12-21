@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PelicanZoo record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "credit", "license", "prompt_id", "track", "status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"$ref": "#/$defs/slug"},
+    "title": {"$ref": "#/$defs/label"},
+    "credit": {"$ref": "#/$defs/label"},
+    "license": {"enum": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "LicenseRef-ArchiveOnly", "NOASSERTION"]},
+    "source_url": {"type": "string", "pattern": "^https://[^\\s/]+(/[^\\s]*)?$"},
+    "prompt_id": {"$ref": "#/$defs/slug"},
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 8192, "pattern": "\\S"},
+    "track": {"enum": ["claude-code", "native", "archive", "community"]},
+    "status": {"enum": ["completed", "invalid", "failed", "timeout", "refused", "linked"]},
+    "reason": {"$ref": "#/$defs/label"},
+    "notes": {"type": "string", "maxLength": 1500},
+    "run": {"$ref": "#/$defs/run"},
+    "artifact": {"$ref": "#/$defs/file"},
+    "preview": {"$ref": "#/$defs/file"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"track": {"enum": ["claude-code", "native"]}}},
+      "then": {
+        "required": ["run", "prompt"],
+        "properties": {
+          "status": {"not": {"const": "linked"}},
+          "run": {
+            "required": ["protocol", "model", "agent", "started_at", "duration_ms", "context", "batch", "settings"],
+            "properties": {
+              "model": {
+                "required": ["id", "developer", "provider", "reasoning_effort"],
+                "properties": {
+                  "developer": {"$ref": "#/$defs/label"},
+                  "provider": {"$ref": "#/$defs/label"},
+                  "reasoning_effort": {"$ref": "#/$defs/label"}
+                }
+              },
+              "agent": {"required": ["name", "version", "publisher"]},
+              "context": {
+                "required": ["session", "tools", "instructions", "human_edits"],
+                "properties": {"session": {"const": "fresh"}, "human_edits": {"const": false}}
+              }
+            }
+          }
+        }
+      },
+      "else": {"properties": {"run": {"not": {"required": ["batch"]}}}}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["completed", "invalid"]}}},
+      "then": {"required": ["artifact"], "properties": {"license": {"not": {"const": "NOASSERTION"}}}},
+      "else": {"not": {"anyOf": [{"required": ["artifact"]}, {"required": ["preview"]}]}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "linked"}}},
+      "then": {"required": ["source_url"], "properties": {"license": {"const": "NOASSERTION"}}}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["invalid", "failed", "timeout", "refused"]}}},
+      "then": {"required": ["reason"]}
+    }
+  ],
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 72},
+    "label": {"type": "string", "minLength": 1, "maxLength": 240, "pattern": "\\S"},
+    "optionalLabel": {"anyOf": [{"$ref": "#/$defs/label"}, {"type": "null"}]},
+    "count": {"type": ["integer", "null"], "minimum": 0},
+    "file": {
+      "type": "object", "additionalProperties": false, "required": ["file", "bytes", "sha256"],
+      "properties": {
+        "file": {"type": "string", "pattern": "^(preview\\.png|original\\.(svg|html|png|jpg|webp|gif|mp4|webm|blend|zip|txt))$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "protocol": {"const": "v1"},
+        "started_at": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"},
+        "duration_ms": {"type": "integer", "minimum": 1},
+        "model": {
+          "type": "object", "additionalProperties": false, "required": ["id"],
+          "properties": {
+            "id": {"$ref": "#/$defs/label"},
+            "resolved_id": {"$ref": "#/$defs/optionalLabel"},
+            "developer": {"$ref": "#/$defs/optionalLabel"},
+            "provider": {"$ref": "#/$defs/optionalLabel"},
+            "route": {"$ref": "#/$defs/optionalLabel"},
+            "reasoning_effort": {"$ref": "#/$defs/optionalLabel"}
+          }
+        },
+        "agent": {
+          "type": "object", "additionalProperties": false, "required": ["name"],
+          "properties": {
+            "name": {"$ref": "#/$defs/label"},
+            "publisher": {"$ref": "#/$defs/label"},
+            "version": {"$ref": "#/$defs/label"},
+            "version_source": {"$ref": "#/$defs/label"}
+          }
+        },
+        "context": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "session": {"enum": ["fresh", "continued", "unknown"]},
+            "tools": {"type": "array", "items": {"$ref": "#/$defs/label"}, "uniqueItems": true},
+            "instructions": {"type": "string", "maxLength": 2000},
+            "human_edits": {"type": "boolean"}
+          }
+        },
+        "settings": {
+          "type": "object", "additionalProperties": false,
+          "required": ["temperature", "seed", "max_output_tokens", "timeout_ms"],
+          "properties": {
+            "temperature": {"type": ["number", "null"], "minimum": 0},
+            "seed": {"type": ["integer", "null"]},
+            "max_output_tokens": {"type": ["integer", "null"], "minimum": 1},
+            "timeout_ms": {"type": "integer", "minimum": 1}
+          }
+        },
+        "batch": {
+          "type": "object", "additionalProperties": false, "required": ["id", "attempt", "planned"],
+          "properties": {
+            "id": {"$ref": "#/$defs/slug"},
+            "attempt": {"type": "integer", "minimum": 1},
+            "planned": {"type": "integer", "minimum": 1}
+          }
+        },
+        "usage": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "input_tokens": {"$ref": "#/$defs/count"},
+            "output_tokens": {"$ref": "#/$defs/count"},
+            "reasoning_tokens": {"$ref": "#/$defs/count"},
+            "cost_usd": {"type": ["number", "null"], "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

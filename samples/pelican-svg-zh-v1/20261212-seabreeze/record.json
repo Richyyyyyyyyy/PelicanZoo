@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261212-seabreeze",
+  "title": "海风骑行",
+  "credit": "PelicanZoo 馆藏",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-svg-zh-v1",
+  "prompt": "生成一幅*鹈鹕骑自行车*的 SVG  \n",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-12-12T09:47:31.535Z",
+    "duration_ms": 286985,
+    "model": {
+      "id": "gpt-6.3-astra",
+      "developer": null,
+      "provider": null,
+      "resolved_id": null,
+      "route": "custom",
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.177.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "notes": "接近中文静态题，原提示词含星号、空格和换行。 模型名取自会话配置，上游未核实。耗时为 Agent 整轮记录，版本号为内置 CLI 版本。",
+  "artifact": {
+    "file": "original.svg",
+    "bytes": 12899,
+    "sha256": "ee55d6efdd038a67df2a6ed16ddc9ca50711be5fb82732f1e8e17c736af46f92"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 398997,
+    "sha256": "8f27e880bbdecbbafc99401d8c9c50de0d9a472546d7254d386b1b9ed47cddfd"
+  }
+}

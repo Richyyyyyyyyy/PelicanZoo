@@ -1,0 +1,55 @@
+name: 作品投稿
+description: 手绘、模型作品、翻车现场和外部链接都欢迎
+title: "[投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎进园！只提供有权公开的内容。别人的作品授权不明时请只贴原链接。
+        请勿上传会话日志、私密上下文、隐藏推理、凭据或个人信息。
+  - type: input
+    id: title
+    attributes:
+      label: 作品名与题目
+      placeholder: 《没有后轮的夏天》 · 鹈鹕骑自行车
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 公开署名或原作者
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: 作品与出处
+      description: 在这里贴图或附上公开链接。也可以写一句这幅画的故事。
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: 希望采用的许可
+      options:
+        - 只收链接，不复制作品（NOASSERTION）
+        - 允许本项目收录、展示和随仓库分发（LicenseRef-ArchiveOnly）
+        - CC0-1.0
+        - CC-BY-4.0
+        - CC-BY-SA-4.0
+        - MIT
+    validations:
+      required: true
+  - type: textarea
+    id: generation
+    attributes:
+      label: 生成条件（手绘可跳过）
+      description: 能查到多少就写多少。正式基准批次请通过 PR 提交。
+      placeholder: 原提示词、开发方与供应商、请求与返回的模型名、Agent 和版本、思考档、时间和用时、人工修订
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 公开确认
+      options:
+        - label: 我可以按所选许可分享以上内容，或只提交了公开链接与署名。
+          required: true

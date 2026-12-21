@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "todo",
+  "title": "TODO",
+  "credit": "TODO",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-svg-en-v1",
+  "prompt": "Generate an SVG of a pelican riding a bicycle.",
+  "track": "claude-code",
+  "status": "pending",
+  "run": {
+    "protocol": "v1",
+    "started_at": null,
+    "duration_ms": null,
+    "model": {
+      "id": "TODO",
+      "developer": "TODO",
+      "provider": "TODO",
+      "route": null,
+      "resolved_id": null,
+      "reasoning_effort": "TODO"
+    },
+    "agent": {
+      "name": "Claude Code",
+      "publisher": "Anthropic",
+      "version": "TODO",
+      "version_source": "--version"
+    },
+    "context": {
+      "session": "fresh",
+      "tools": [
+        "workspace-read",
+        "workspace-write"
+      ],
+      "instructions": "",
+      "human_edits": false
+    },
+    "settings": {
+      "temperature": null,
+      "seed": null,
+      "max_output_tokens": null,
+      "timeout_ms": 600000
+    },
+    "batch": {
+      "id": "todo",
+      "attempt": 1,
+      "planned": 1
+    },
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": null
+    }
+  }
+}

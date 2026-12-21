@@ -1,0 +1,187 @@
+"""Synthetic fixtures live only in temporary directories."""
+import contextlib
+import copy
+import io
+import json
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import zoo
+from catalog import exports, write_sqlite
+
+
+def attempt(track="claude-code"):
+    row = zoo.load(zoo.ROOT / "templates/benchmark.json")
+    row.update(id="demo-1", title="Test", credit="Tester", status="completed", track=track)
+    run = row["run"]
+    run.update(started_at="2026-01-02T09:00:00+08:00", duration_ms=240)
+    run["model"].update(id="dummy", developer="Lab", provider="Hosting", reasoning_effort="low")
+    if track == "native":
+        run["agent"].update(name="Lab Client", publisher="Lab")
+    run["agent"]["version"] = "1.2.3"
+    run["batch"]["id"] = "demo-" + track
+    row["artifact"] = {"file": "original.svg", "bytes": 10, "sha256": "e" * 64}
+    return row
+
+
+class Records(unittest.TestCase):
+    def test_tracks(self):
+        for track in zoo.BENCHMARKS:
+            row = attempt(track)
+            zoo.check_record(row)
+            row["run"]["agent"]["publisher"] = "Other"
+            with self.assertRaises(ValueError):
+                zoo.check_record(row)
+
+    def test_no_guessing_or_history(self):
+        for keys, value in [
+            ("run.model.provider", None), ("run.model.provider", "custom"),
+            ("run.model.reasoning_effort", "unknown"), ("run.agent.version", "latest"),
+            ("run.started_at", "2026-02-29T09:00:00Z"), ("run.started_at", "2026-01-01T00:00:00"),
+            ("run.duration_ms", 0), ("run.context.human_edits", True),
+            ("run.context.session", "continued"), ("run.context.transcript", "private"),
+            ("prompt", "wrong"), ("id", "../unsafe"), ("id", "nul"), ("status", "pending"),
+            ("source_url", "https://user:secret@example.org"), ("source_url", "file:///demo")
+        ]:
+            with self.subTest(keys=keys, value=value), self.assertRaises(ValueError):
+                row = attempt()
+                obj = row
+                *parents, last = keys.split(".")
+                for key in parents:
+                    obj = obj[key]
+                obj[last] = value
+                zoo.check_record(row)
+
+    def test_playground_not_ranked(self):
+        row = attempt()
+        row["prompt_id"] = "wukong-plane-zh-v1"
+        row["prompt"] = zoo.PROMPTS[row["prompt_id"]]["text"]
+        with self.assertRaisesRegex(ValueError, "pelican"):
+            zoo.check_record(row)
+
+    def test_invalid_files_still_count(self):
+        row = attempt()
+        row["prompt_id"] = "pelican-4k-en-v1"
+        row["prompt"] = zoo.PROMPTS[row["prompt_id"]]["text"]
+        row["artifact"]["bytes"] = 4096
+        zoo.check_record(row)
+        row["artifact"]["bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "Too large"):
+            zoo.check_record(row)
+        row.update(status="invalid", reason="Oversized")
+        zoo.check_record(row)
+
+    def test_mismatched_formats(self):
+        row = attempt()
+        row["artifact"]["file"] = "original.html"
+        with self.assertRaisesRegex(ValueError, "Wrong format"):
+            zoo.check_record(row)
+
+    def test_complete_batches_only(self):
+        first = attempt()
+        first["run"]["batch"]["planned"] = 2
+        second = copy.deepcopy(first)
+        second.update(id="demo-2", status="timeout", reason="Time limit")
+        second.pop("artifact")
+        with self.assertRaisesRegex(ValueError, "only 1"):
+            zoo.check_batches([first])
+        with self.assertRaisesRegex(ValueError, "Duplicate id"):
+            zoo.check_batches([first, first])
+        with self.assertRaisesRegex(ValueError, "duplicate attempt"):
+            zoo.check_batches([first, second])
+        second["run"]["batch"]["attempt"] = 2
+        first["run"]["model"]["resolved_id"] = "dummy-snapshot"
+        zoo.check_record(second)
+        zoo.check_batches([first, second])
+        second["run"]["agent"]["version"] = "2"
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            zoo.check_batches([first, second])
+
+    def test_failures_and_links(self):
+        row = attempt()
+        row["status"] = "refused"
+        row.pop("artifact")
+        with self.assertRaises(ValueError):
+            zoo.check_record(row)
+        row["reason"] = "No output"
+        zoo.check_record(row)
+        link = zoo.load(zoo.ROOT / "templates/link.json")
+        zoo.check_record(link)
+        link["artifact"] = attempt()["artifact"]
+        with self.assertRaises(ValueError):
+            zoo.check_record(link)
+
+
+class Pipeline(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        shutil.copytree(zoo.ROOT / "templates", self.root / "templates")
+        for target in (patch.object(zoo, "ROOT", self.root), patch.object(zoo, "SAMPLES", self.root / "samples"),
+                       patch("sys.stdout", new_callable=io.StringIO)):
+            target.start()
+            self.addCleanup(target.stop)
+
+    def test_plan_both_tracks(self):
+        zoo.plan("pelican-2d-zh-v1", "pilot", 5)
+        cards = [zoo.load(p) for p in (self.root / ".local/plans/pilot").glob("*.json")]
+        self.assertEqual(len(cards), 10)
+        for track in zoo.BENCHMARKS:
+            self.assertEqual({r["run"]["batch"]["attempt"] for r in cards if r["track"] == track},
+                             set(range(1, 6)))
+        with self.assertRaises(FileExistsError):
+            zoo.plan("pelican-2d-zh-v1", "pilot", 1)
+        with self.assertRaises(ValueError):
+            zoo.plan("pelican-2d-zh-v1", "../pilot", 1)
+
+    def test_import_preserves_bytes_and_detects_tampering(self):
+        source = self.root / "art.svg"
+        source.write_bytes(b"<svg>\r\n</svg>\r\n")
+        entry = self.root / "templates/community.json"
+        zoo.add(entry, source, None)
+        records = zoo.read_records()
+        self.assertEqual(len(records), 1)
+        stored = next(self.root.rglob("original.svg"))
+        self.assertEqual(stored.read_bytes(), source.read_bytes())
+        with self.assertRaisesRegex(ValueError, "Duplicate id"):
+            zoo.add(entry, source, None)
+        stored.write_bytes(b"<svg/>")
+        with self.assertRaisesRegex(ValueError, "Digest"):
+            zoo.read_records()
+
+    def test_reject_log_in_samples(self):
+        zoo.add(self.root / "templates/link.json", None, None)
+        next(self.root.rglob("record.json")).with_name("session.log").write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "Unexpected files"):
+            zoo.read_records()
+
+    def test_failure_accounting_and_round_trip(self):
+        rows = [attempt(), attempt("native"), zoo.load(self.root / "templates/link.json")]
+        rows[1].update(id="other", status="failed", reason="Tool error")
+        rows[1].pop("artifact")
+        rows[0]["title"] = "</script> 中文"
+        for row in rows:
+            zoo.check_record(row)
+        zoo.check_batches(rows)
+        outputs = exports(self.root, rows, zoo.PROMPTS)
+        self.assertEqual(outputs, exports(self.root, rows[::-1], zoo.PROMPTS))
+        data = self.root / "dataset"
+        self.assertIn("1 / 1 | 0 / 1", outputs[data / "coverage.md"])
+        self.assertNotIn("</script>", outputs[data / "gallery.js"])
+        self.assertEqual(len(outputs[data / "results.jsonl"].splitlines()), 3)
+        write_sqlite(self.root, rows, zoo.PROMPTS)
+        with contextlib.closing(sqlite3.connect(data / "zoo.sqlite")) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM results").fetchone()[0], 3)
+            self.assertEqual(db.execute("SELECT count(*) FROM benchmark").fetchone()[0], 2)
+            stamp, raw = db.execute("SELECT started_utc, record_json FROM results WHERE id='demo-1'").fetchone()
+            self.assertEqual(stamp, "2026-01-02T01:00:00.000000+00:00")
+            self.assertEqual(json.loads(raw)["title"], rows[0]["title"])
+
+
+if __name__ == "__main__":
+    unittest.main()

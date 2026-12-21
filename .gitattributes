@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Archive the exact bytes the contributor submitted, including line endings.
+samples/**/original.* -text -filter -ident whitespace=cr-at-eol
+*.png binary
