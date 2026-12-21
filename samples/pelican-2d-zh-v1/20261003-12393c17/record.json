@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261003-12393c17",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Paper Wings",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-03T02:18:20.062Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 163400,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。  \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7557,
+    "sha256": "12393c17c017597575651c1f7a5099811fe3833ded52a3bfebd818b36e38d529"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 142994,
+    "sha256": "6b4443d9b178e807c7bf88f1157b9d091462e01dd80fe5a3030ce1c9b1bb5541"
+  }
+}

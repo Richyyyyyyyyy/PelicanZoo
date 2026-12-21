@@ -1,62 +1,149 @@
 {
   "pelican-svg-en-v1": {
     "collection": "pelican",
-    "title": "经典静态 SVG",
+    "title": "Classic SVG",
+    "title_zh": "经典静态 SVG",
+    "language": "en",
     "text": "Generate an SVG of a pelican riding a bicycle.",
     "extension": "svg"
   },
   "pelican-svg-zh-v1": {
     "collection": "pelican",
-    "title": "静态 SVG · 中文",
+    "title": "Classic SVG",
+    "title_zh": "经典静态 SVG",
+    "language": "zh",
     "text": "生成一幅鹈鹕骑自行车的 SVG。",
     "extension": "svg"
   },
   "pelican-2d-en-v1": {
     "collection": "pelican",
-    "title": "SVG 动画 · 英文",
+    "title": "SVG animation",
+    "title_zh": "SVG 动画",
+    "language": "en",
     "text": "Create a 2D animation of a pelican riding a bicycle using SVG in a single self-contained HTML file.",
     "extension": "html"
   },
   "pelican-2d-zh-v1": {
     "collection": "pelican",
-    "title": "SVG 动画 · 中文",
+    "title": "SVG animation",
+    "title_zh": "SVG 动画",
+    "language": "zh",
     "text": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。",
+    "extension": "html"
+  },
+  "pelican-image-en-v1": {
+    "collection": "pelican",
+    "title": "Text to image",
+    "title_zh": "文生图",
+    "language": "en",
+    "text": "A pelican riding a bicycle.",
+    "extension": null,
+    "medium": "image"
+  },
+  "pelican-image-zh-v1": {
+    "collection": "pelican",
+    "title": "Text to image",
+    "title_zh": "文生图",
+    "language": "zh",
+    "text": "一只正在骑自行车的鹈鹕。",
+    "extension": null,
+    "medium": "image"
+  },
+  "pelican-canvas-en-v1": {
+    "collection": "pelican",
+    "title": "Canvas animation",
+    "title_zh": "Canvas 动画",
+    "language": "en",
+    "text": "Draw a pelican riding a bicycle with Canvas 2D. Deliver the animation in a single HTML file that works offline.",
     "extension": "html"
   },
   "pelican-canvas-zh-v1": {
     "collection": "pelican",
-    "title": "Canvas 动画",
+    "title": "Canvas animation",
+    "title_zh": "Canvas 动画",
+    "language": "zh",
     "text": "用 Canvas 2D 绘制一只正在骑自行车的鹈鹕，做成可离线运行的单文件 HTML 动画。",
     "extension": "html"
   },
   "pelican-3d-en-v1": {
     "collection": "pelican",
-    "title": "Three.js 动画",
+    "title": "Three.js animation",
+    "title_zh": "Three.js 动画",
+    "language": "en",
     "text": "Create a 3D animation of a pelican riding a bicycle using Three.js in a single HTML file.",
+    "extension": "html"
+  },
+  "pelican-3d-zh-v1": {
+    "collection": "pelican",
+    "title": "Three.js animation",
+    "title_zh": "Three.js 动画",
+    "language": "zh",
+    "text": "使用 Three.js 在一个 HTML 文件中创建鹈鹕骑自行车的 3D 动画。",
     "extension": "html"
   },
   "pelican-4k-en-v1": {
     "collection": "pelican",
-    "title": "4096 字节挑战",
+    "title": "4096-byte challenge",
+    "title_zh": "4096 字节挑战",
+    "language": "en",
     "text": "Generate an SVG of a pelican riding a bicycle. The complete SVG file must fit in 4096 bytes.",
     "extension": "svg",
     "max_bytes": 4096
   },
+  "pelican-4k-zh-v1": {
+    "collection": "pelican",
+    "title": "4096-byte challenge",
+    "title_zh": "4096 字节挑战",
+    "language": "zh",
+    "text": "生成鹈鹕骑自行车的 SVG。完整 SVG 文件不得超过 4096 字节。",
+    "extension": "svg",
+    "max_bytes": 4096
+  },
+  "pelican-free-en-v1": {
+    "collection": "pelican",
+    "title": "Freestyle",
+    "title_zh": "鹈鹕自由创作",
+    "language": "en",
+    "text": "Create a piece of art about a pelican riding a bicycle. Any medium is welcome.",
+    "extension": null
+  },
   "pelican-free-zh-v1": {
     "collection": "pelican",
-    "title": "鹈鹕自由创作",
+    "title": "Freestyle",
+    "title_zh": "鹈鹕自由创作",
+    "language": "zh",
     "text": "创作一件关于鹈鹕骑自行车的作品，形式不限。",
+    "extension": null
+  },
+  "wukong-plane-en-v1": {
+    "collection": "playground",
+    "title": "Sun Wukong flies a plane",
+    "title_zh": "孙悟空开飞机",
+    "language": "en",
+    "text": "Draw Sun Wukong flying an airplane.",
     "extension": null
   },
   "wukong-plane-zh-v1": {
     "collection": "playground",
-    "title": "孙悟空开飞机",
+    "title": "Sun Wukong flies a plane",
+    "title_zh": "孙悟空开飞机",
+    "language": "zh",
     "text": "画一幅孙悟空开飞机的画。",
+    "extension": null
+  },
+  "qin-polar-bear-en-v1": {
+    "collection": "playground",
+    "title": "Qin Shi Huang rides a polar bear",
+    "title_zh": "秦始皇骑北极熊",
+    "language": "en",
+    "text": "Draw Qin Shi Huang riding a polar bear.",
     "extension": null
   },
   "qin-polar-bear-zh-v1": {
     "collection": "playground",
-    "title": "秦始皇骑北极熊",
+    "title": "Qin Shi Huang rides a polar bear",
+    "title_zh": "秦始皇骑北极熊",
+    "language": "zh",
     "text": "画一幅秦始皇骑北极熊的画。",
     "extension": null
   }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>鹈鹕骑自行车 · SVG 2D 动画</title>
+<style>
+  :root{--ink:#18324b;--sky:#bce9f5;--sun:#ffd86b;--road:#27445e;--cream:#fff7e8}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7ead7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+  .stage{width:min(1120px,96vw);border:4px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--sky);box-shadow:12px 14px 0 #d6a878}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--cream);border-bottom:4px solid var(--ink)}
+  h1{font-size:clamp(20px,3vw,32px);margin:0;letter-spacing:.06em}.badge{background:var(--sun);padding:7px 13px;border:3px solid var(--ink);border-radius:999px;font-weight:800}
+  svg{display:block;width:100%;height:auto;background:linear-gradient(#bce9f5 0 66%,#9edb9b 66% 74%,#2d4b66 74%)}
+  .cloud{animation:drift 18s linear infinite}.cloud.slow{animation-duration:28s;animation-direction:reverse}@keyframes drift{to{transform:translateX(110px)}}
+  .wheel{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .pedal{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}.leg{transform-box:fill-box;transform-origin:top center;animation:pedal 1.2s ease-in-out infinite alternate}@keyframes pedal{to{transform:rotate(24deg)}}
+  .body-bob{animation:bob .6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+  .wing{transform-box:fill-box;transform-origin:20% 20%;animation:flap .72s ease-in-out infinite alternate}@keyframes flap{to{transform:rotate(-13deg) translateY(-3px)}}
+  .roadmark{animation:road 1.2s linear infinite}@keyframes road{to{transform:translateX(-100px)}}
+  .caption{font-weight:700;fill:#18324b}.note{font-size:18px;fill:#18324b}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+<header><h1>鹈鹕骑自行车</h1><span class="badge">SVG 2D 动画</span></header>
+<svg viewBox="0 0 1120 600" role="img" aria-label="一只鹈鹕骑着自行车穿过海边">
+ <defs><filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="0" flood-color="#18324b"/></filter></defs>
+ <g class="cloud" fill="#fff8ef" stroke="#18324b" stroke-width="5"><path d="M92 133c8-31 51-40 72-9 15-29 68-23 75 14 33-3 48 40 15 56H86c-30-7-25-56 6-61z"/></g>
+ <g class="cloud slow" fill="#fff8ef" stroke="#18324b" stroke-width="5"><path d="M784 100c10-25 44-29 59-4 25-24 64-5 59 25 34-5 46 39 12 51H776c-27-6-21-45 8-50z"/></g>
+ <circle cx="962" cy="91" r="39" fill="#ffd86b" stroke="#18324b" stroke-width="5"/><path d="M958 38v-19M958 162v19M905 91h-19M1011 91h19M921 53l-14-14M995 129l14 14" stroke="#18324b" stroke-width="5" stroke-linecap="round"/>
+ <g class="roadmark" stroke="#ffd86b" stroke-width="8" stroke-linecap="round"><path d="M0 532h88M165 532h88M330 532h88M495 532h88M660 532h88M825 532h88M990 532h88"/></g>
+ <path d="M0 440 Q180 382 355 430T710 422T1120 404" fill="none" stroke="#7bc98f" stroke-width="8" opacity=".7"/>
+ <!-- bicycle -->
+ <g filter="url(#shadow)" stroke="#18324b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <g class="wheel"><circle cx="398" cy="468" r="68" stroke="#f7f1e3"/><circle cx="398" cy="468" r="57" stroke="#18324b" stroke-width="3"/><path d="M398 411v114M341 468h114M358 428l80 80M438 428l-80 80" stroke="#18324b" stroke-width="3"/><circle cx="398" cy="468" r="9" fill="#ff846c"/></g>
+  <g class="wheel"><circle cx="700" cy="468" r="68" stroke="#f7f1e3"/><circle cx="700" cy="468" r="57" stroke="#18324b" stroke-width="3"/><path d="M700 411v114M643 468h114M660 428l80 80M740 428l-80 80" stroke="#18324b" stroke-width="3"/><circle cx="700" cy="468" r="9" fill="#ff846c"/></g>
+  <path d="M398 468l110-104 94 104H398l62-104h48l42 104M602 364h73l25 104M675 364l26 0" stroke="#ff846c"/>
+  <path d="M485 364h-35M736 350h-53" stroke="#18324b" stroke-width="10"/>
+  <circle class="pedal" cx="508" cy="468" r="17" stroke="#18324b"/><path d="M508 468l26 18M508 468l-23-20" stroke="#ff846c"/>
+ </g>
+ <!-- pelican -->
+ <g class="body-bob" stroke="#18324b" stroke-width="6" stroke-linejoin="round">
+  <path d="M498 317c-9-65 26-116 91-119 45-2 75 32 69 76-8 57-58 73-113 66z" fill="#fff8ef"/>
+  <path d="M547 243c-6-47 19-83 59-87 43-4 72 24 68 61-3 33-31 51-70 49z" fill="#d8e7e5"/>
+  <path d="M640 213c35-6 74 7 105 38-31 26-71 27-104 8z" fill="#f5a46d"/>
+  <path d="M739 251c-30 29-72 32-104 10" fill="#ffbe86"/>
+  <circle cx="637" cy="203" r="9" fill="#18324b" stroke="none"/><circle cx="640" cy="200" r="3" fill="#fff" stroke="none"/>
+  <path class="wing" d="M540 291c18-53 71-60 95-20-18 20-43 38-78 45z" fill="#9ecbc9"/>
+  <path d="M531 365c-12 34-8 58 15 74M581 361c-6 38 4 62 26 78" fill="none"/>
+  <path class="leg" d="M546 424l-12 42h-23M607 438l-12 30h-22" fill="none" stroke="#f5a46d"/>
+  <path d="M500 315c-33 3-53 24-55 45 35 3 67-6 91-27" fill="#f5a46d"/>
+  <path d="M461 349l-18 15" stroke="#18324b" fill="none"/>
+ </g>
+ <g class="caption"><text x="54" y="570" class="note">海风正好，出发！</text><text x="880" y="570" class="note">↔ 动画循环播放</text></g>
+</svg>
+</main>
+</body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鹈鹕骑自行车 · SVG 2D 动画</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #d9f0ef; }
+    .scene { width: min(1100px, 100vw); padding: 18px; }
+    .frame { position: relative; overflow: hidden; border: 1px solid #a7d5d1; border-radius: 14px; background: #9bdad8; box-shadow: 0 18px 50px #2e6c7040; }
+    svg { display: block; width: 100%; height: auto; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: #225257; font-size: 14px; }
+    button { border: 1px solid #70adaf; border-radius: 8px; padding: 8px 14px; background: #f5ffff; color: #23575a; font-weight: 600; cursor: pointer; }
+    button:hover { background: #ffffff; }
+    .caption { opacity: .82; }
+    .sky { fill: #aee3e0; }
+    .hill { fill: #79bbb1; }
+    .hill.back { fill: #8ccbc0; }
+    .water { fill: #6ab5bc; }
+    .road { fill: #4d8181; }
+    .road-line { stroke: #c9f1d9; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 48 42; animation: road 1.3s linear infinite; }
+    .cloud { fill: #ecffff; opacity: .78; animation: cloud 18s linear infinite; }
+    .cloud.two { animation-duration: 24s; animation-delay: -9s; opacity: .58; }
+    .bird { transform-origin: 530px 245px; animation: bob 1.15s ease-in-out infinite; }
+    .body { fill: #f5f1db; stroke: #34585a; stroke-width: 5; }
+    .wing { fill: #d6e3d7; stroke: #34585a; stroke-width: 5; transform-origin: 495px 250px; animation: flap 1.15s ease-in-out infinite; }
+    .beak { fill: #f1b26c; stroke: #34585a; stroke-width: 5; }
+    .leg { fill: none; stroke: #34585a; stroke-width: 8; stroke-linecap: round; }
+    .foot { fill: none; stroke: #e39d46; stroke-width: 7; stroke-linecap: round; }
+    .wheel { fill: none; stroke: #244d55; stroke-width: 7; transform-origin: center; animation: spin 1.1s linear infinite; }
+    .spoke { stroke: #9be0db; stroke-width: 3; }
+    .bike { fill: none; stroke: #dd755b; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+    .seat, .handle { fill: none; stroke: #244d55; stroke-width: 8; stroke-linecap: round; }
+    .pedal { fill: none; stroke: #f2bd5c; stroke-width: 5; transform-origin: 530px 355px; animation: spin 1.1s linear infinite; }
+    .eye { fill: #223e43; }
+    .shine { fill: #fff; }
+    .splash { fill: #9ee4df; opacity: .85; animation: splash 1.1s ease-in-out infinite; transform-origin: center; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes road { to { stroke-dashoffset: -90; } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes flap { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+    @keyframes cloud { from { transform: translateX(-160px); } to { transform: translateX(1040px); } }
+    @keyframes splash { 0%,100% { transform: scale(.88); opacity: .5; } 50% { transform: scale(1.15); opacity: 1; } }
+    .paused * { animation-play-state: paused !important; }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="frame" id="frame">
+      <svg viewBox="0 0 1000 620" role="img" aria-label="一只鹈鹕骑自行车的循环动画">
+        <rect class="sky" width="1000" height="620" />
+        <path class="cloud" d="M80 120c0-25 19-44 44-44 15 0 28 7 36 18 8-19 26-32 48-32 29 0 52 23 52 52h20c19 0 35 16 35 35H80c-20 0-36-13-36-29s16-29 36-29z" />
+        <path class="cloud two" d="M690 92c0-18 14-32 32-32 11 0 20 5 26 13 6-14 20-24 36-24 22 0 39 17 39 39h15c14 0 26 12 26 26H690c-15 0-27-10-27-23s12-23 27-23z" />
+        <path class="hill back" d="M0 310 Q130 220 260 310 T520 300 T780 320 T1000 270 V440 H0Z" />
+        <path class="hill" d="M0 365 Q160 265 320 370 T650 355 T1000 330 V460 H0Z" />
+        <path class="water" d="M0 420 Q170 390 340 423 T690 420 T1000 415 V620 H0Z" />
+        <path class="road" d="M0 470 Q230 440 490 468 T1000 456 V620 H0Z" />
+        <path class="road-line" d="M-20 542 Q230 510 500 537 T1020 525" fill="none" />
+        <g class="splash"><ellipse cx="228" cy="500" rx="38" ry="7" /><ellipse cx="770" cy="492" rx="28" ry="5" /></g>
+
+        <g class="bike">
+          <circle class="wheel" cx="400" cy="440" r="83" />
+          <circle class="wheel" cx="650" cy="440" r="83" />
+          <g class="spokes">
+            <path class="spoke" d="M400 357v166M317 440h166M341 381l118 118M341 499l118-118" />
+            <path class="spoke" d="M650 357v166M567 440h166M591 381l118 118M591 499l118-118" />
+          </g>
+          <path d="M400 440 L480 345 L555 440 L400 440 L650 440 L555 440 L530 355 L480 345" />
+          <path class="seat" d="M455 331h55" />
+          <path class="handle" d="M640 355l25-25h22" />
+          <circle cx="530" cy="355" r="10" fill="#f2bd5c" />
+          <g class="pedal"><path d="M530 355l32-18M530 355l-28 21" /><circle cx="530" cy="355" r="25" /></g>
+        </g>
+
+        <g class="bird">
+          <path class="body" d="M473 230c8-57 64-89 125-65 50 20 67 68 42 105-22 31-74 41-119 22-34-14-53-35-48-62z" />
+          <path class="wing" d="M492 240c24-26 67-33 94-11 14 12 20 30 12 44-23 3-54-7-77-21-13-8-23-11-29-12z" />
+          <path class="beak" d="M596 177c49-27 102-7 122 12-15 19-54 28-93 22l-34-8z" />
+          <path class="beak" d="M620 202c26 16 57 16 79 5-13 25-49 39-81 21z" opacity=".86" />
+          <circle class="eye" cx="594" cy="159" r="9" /><circle class="shine" cx="597" cy="156" r="3" />
+          <path class="leg" d="M520 306 L510 357 L495 382" /><path class="leg" d="M574 302 L574 353 L592 380" />
+          <path class="foot" d="M490 382h28M581 380h27" />
+          <path class="body" d="M477 202c-25-28-23-66 5-90 27-22 62-15 80 9 15 20 15 43 1 60-14 17-42 31-86 21z" />
+          <path class="body" d="M493 127c-15-22-4-47 20-58 25-11 51 3 57 28 5 22-11 41-32 47z" />
+          <circle class="eye" cx="542" cy="117" r="8" /><circle class="shine" cx="545" cy="114" r="3" />
+          <path class="beak" d="M541 132c-2 32-18 51-35 60-15-10-18-29-12-48 9-20 27-29 47-12z" />
+          <path class="beak" d="M516 177c-2 14-4 28 7 38 12-7 18-19 17-35z" opacity=".9" />
+        </g>
+        <text x="42" y="72" fill="#225257" font-size="25" font-weight="700">Pelican Pedal Parade</text>
+        <text x="43" y="101" fill="#2d686b" font-size="15">SVG 2D LOOP · 海风、车轮与一点点冒险</text>
+      </svg>
+    </div>
+    <div class="controls">
+      <span class="caption">鹈鹕正在沿着海边小路巡航</span>
+      <button id="toggle" type="button">暂停动画</button>
+    </div>
+  </main>
+  <script>
+    const frame = document.getElementById('frame');
+    const toggle = document.getElementById('toggle');
+    toggle.addEventListener('click', () => {
+      const paused = frame.classList.toggle('paused');
+      toggle.textContent = paused ? '播放动画' : '暂停动画';
+    });
+  </script>
+</body>
+</html>

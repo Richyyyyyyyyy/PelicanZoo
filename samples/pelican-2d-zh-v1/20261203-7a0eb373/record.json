@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261203-7a0eb373",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Two Islands",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-12-03T04:11:04.286Z",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 284275
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 9552,
+    "sha256": "7a0eb373c58df14a4c80d465a4a08804bd5cd91367bc0df3dcc57a3a0237eb5b"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 104081,
+    "sha256": "376e9c9ae0a53304abc0c1d33f0b9b52dd56205243e0f9b956ec8580c692aad0"
+  }
+}

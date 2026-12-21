@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4eb">
+  <title>鹈鹕的海岸骑行 · Pelican on a bicycle</title>
+  <style>
+    :root { color-scheme: light; --paper:#f7f4eb; --ink:#234b45; --muted:#75817a; --line:#dce0d4; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI","Microsoft YaHei",sans-serif; }
+    main { max-width:1320px; margin:auto; padding:38px 54px 24px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:12px; font-weight:700; letter-spacing:2.7px; }
+    .brand svg { width:33px; height:33px; }
+    .edition { font-size:11px; letter-spacing:2px; color:var(--muted); }
+    .intro { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:25px; gap:20px; }
+    h1 { font-size:clamp(27px,3.5vw,43px); letter-spacing:3px; margin:0 0 11px; font-weight:650; }
+    .subtitle { margin:0; color:var(--muted); font-size:13px; letter-spacing:1px; }
+    .tag { border:1px solid var(--line); border-radius:25px; padding:9px 14px; white-space:nowrap; font-size:11px; letter-spacing:1.5px; display:flex; align-items:center; gap:8px; }
+    .dot { width:6px; height:6px; background:#d99b59; border-radius:50%; }
+    .stage { overflow:hidden; position:relative; border-radius:20px; background:#e7f0e9; border:1px solid #d9e2d7; }
+    #scene { display:block; width:100%; height:auto; }
+    .scene-label { position:absolute; top:25px; left:27px; color:#66887a; font-size:10px; letter-spacing:2px; display:flex; align-items:center; gap:8px; }
+    .scene-label span { width:5px; height:5px; border-radius:50%; background:#66887a; }
+    .scene-coordinate { position:absolute; top:26px; right:27px; color:#66887a; font-size:10px; letter-spacing:1.7px; }
+    .controls { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 4px; border-bottom:1px solid var(--line); }
+    .play-area { display:flex; align-items:center; gap:13px; }
+    button { border:0; font:inherit; cursor:pointer; }
+    #toggle { display:flex; align-items:center; justify-content:center; width:43px; height:43px; border-radius:50%; background:var(--ink); color:var(--paper); transition:background .2s,transform .2s; }
+    #toggle:hover { background:#397365; transform:translateY(-1px); }
+    #toggle svg { width:16px; height:16px; }
+    .status-title { font-size:12px; font-weight:600; letter-spacing:1px; }
+    .status-detail { font-size:10px; color:var(--muted); letter-spacing:1px; margin-top:5px; }
+    .speed-area { display:flex; align-items:center; gap:15px; }
+    .speed-label { font-size:11px; color:var(--muted); letter-spacing:1px; }
+    .speed-options { display:flex; padding:4px; background:#ebece3; border-radius:24px; gap:2px; }
+    .speed-options button { background:transparent; border-radius:20px; color:#6c7d72; font-size:11px; padding:8px 14px; min-width:53px; transition:background .2s; }
+    .speed-options button[aria-pressed="true"] { background:var(--paper); color:var(--ink); box-shadow:0 1px 4px #244a4510; }
+    button:focus-visible { outline:3px solid #dc9857; outline-offset:4px; }
+    footer { display:flex; justify-content:space-between; gap:16px; margin-top:18px; color:var(--muted); font-size:10px; letter-spacing:1.3px; }
+    footer .note { letter-spacing:1px; }
+    @media (max-width:640px) { main{padding:24px 18px 22px;} header{margin-bottom:29px;} .brand{font-size:10px;letter-spacing:1.8px;} .edition{font-size:9px;} .intro{margin-bottom:20px;} .tag{display:none;} h1{letter-spacing:2px;} .subtitle{font-size:11px;} .stage{border-radius:14px;} #scene{width:145%;max-width:none;margin-left:-22.5%;} .scene-label{top:17px;left:17px;font-size:8px;letter-spacing:1px;} .scene-coordinate{display:none;} .controls{gap:10px;padding:18px 0;} .speed-area{gap:7px;} .speed-label{display:none;} .speed-options button{padding:8px 10px;min-width:43px;} footer{font-size:8px;letter-spacing:1px;} .status-detail{font-size:9px;} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="#234b45"/><path d="M7 23c6-1 8-6 11-11 1-2 5-2 6 0l5 3h-7c0 8-7 13-15 8Z" fill="#234b45"/><circle cx="22" cy="12" r="1" fill="#f7f4eb"/></svg> LITTLE WANDERS</div>
+    <div class="edition">动起来的小风景 &nbsp; / &nbsp; 001</div>
+  </header>
+  <div class="intro">
+    <div><h1>今天，顺着海风走。</h1><p class="subtitle">一只鹈鹕，一辆单车，一段不着急的旅程。</p></div>
+    <div class="tag"><span class="dot"></span> SVG ANIMATION</div>
+  </div>
+  <section class="stage" aria-label="鹈鹕沿海岸骑自行车的二维动画">
+    <div class="scene-label"><span></span> THE COASTAL ROUTE</div>
+    <div class="scene-coordinate">晴朗 &nbsp; · &nbsp; 海风轻轻</div>
+    <svg id="scene" viewBox="0 0 1200 650" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="sceneTitle">鹈鹕的海岸骑行</title>
+      <desc id="sceneDesc">戴着绿色围巾的白色鹈鹕，骑一辆绿色自行车经过海岸。双脚轮流踩踏，车轮旋转，海浪、云朵和路边植物向后移动。</desc>
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e7efe6"/><stop offset="1" stop-color="#f3f2dc"/></linearGradient>
+        <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9dc9bd"/><stop offset="1" stop-color="#c5ded0"/></linearGradient>
+        <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".5" fill="#3e6658" opacity=".075"/><circle cx="5" cy="6" r=".45" fill="#fff" opacity=".18"/></pattern>
+        <g id="cloudA" fill="#faf9ed"><path d="M0 26C0 15 15 10 28 15 29-6 63-7 69 11 89 4 104 13 106 26Z"/></g>
+        <g id="spokes" stroke="#748f81" stroke-width="1.4" opacity=".7"><path d="M-77 0H77M0-77V77M-54.45-54.45 54.45 54.45M-54.45 54.45 54.45-54.45M-71.14-29.46 71.14 29.46M-29.46-71.14 29.46 71.14M-71.14 29.46 71.14-29.46M-29.46 71.14 29.46-71.14"/><path d="M-28-70A75 75 0 0 1 22-72" stroke="#fffbdf" stroke-width="3" stroke-linecap="round"/><rect x="48" y="-4" width="13" height="8" rx="3" fill="#e9b067" stroke="none"/></g>
+        <g id="grass" fill="none" stroke="#719080" stroke-width="3" stroke-linecap="round"><path d="M0 0q-4-21-15-28M0 0q2-27 14-39M0 0q9-18 22-20"/><path d="M-12-23q-12 0-14-11 12-2 14 11M11-31q-3-13 7-19 5 11-7 19M15-16q4-13 17-11-3 10-17 11" fill="#8fa994" stroke="none"/></g>
+      </defs>
+      <rect width="1200" height="650" fill="url(#sky)"/>
+      <circle cx="932" cy="137" r="62" fill="#f1d99b" opacity=".3"/>
+      <circle cx="932" cy="137" r="46" fill="#edce89"/>
+      <g id="clouds"><use href="#cloudA" x="146" y="123" opacity=".85"/><use href="#cloudA" transform="translate(754 72) scale(.62)" opacity=".8"/><use href="#cloudA" transform="translate(1090 206) scale(.82)" opacity=".6"/><use href="#cloudA" x="1346" y="123" opacity=".85"/><use href="#cloudA" transform="translate(1954 72) scale(.62)" opacity=".8"/><use href="#cloudA" transform="translate(2290 206) scale(.82)" opacity=".6"/></g>
+      <g id="birds" fill="none" stroke="#7c9d91" stroke-width="2.3" stroke-linecap="round"><path d="M346 167q10-10 19 0 9-10 19 0"/><path d="M394 137q7-7 14 0 7-7 14 0"/></g>
+      <path d="M0 323q102-23 191-8t195-7q76-5 137 15t168-8q140-29 252 9t257-13v87H0Z" fill="#c6d9c7"/>
+      <path d="M0 348q80-27 156-9 86 20 193 0 63-14 147 11h704v106H0Z" fill="#b6cebd"/>
+      <path d="M0 366q260-8 553 2t647-2v157H0Z" fill="url(#sea)"/>
+      <g id="waves" fill="none" stroke="#e7eee0" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M40 391h88m117 31h70m99-37h109m128 35h78m109-30h101m92 43h131M-150 455h106m183 1h124m97 26h92m161-27h104m124 18h76m121-12h111m147-70h88m117 31h70m99-37h109m128 35h78m109-30h101m92 43h131"/></g>
+      <path d="M0 495q151-17 316 3t305 0q171-22 313-5t266-3v160H0Z" fill="#e8dec3"/>
+      <path d="M0 514q140-20 307 0t326-1q179-18 303-3t264-2" fill="none" stroke="#f5efd8" stroke-width="5" opacity=".8"/>
+      <path d="M0 549q287-7 600 0t600 0v101H0Z" fill="#dad9bf"/>
+      <path d="M0 555H1200" stroke="#bbbea4" stroke-width="2"/>
+      <g id="road" stroke="#f3efdc" stroke-width="3" stroke-linecap="round"><path d="M-200 597h53M23 597h53M246 597h53M469 597h53M692 597h53M915 597h53M1138 597h53M1361 597h53"/></g>
+      <ellipse id="shadow" cx="572" cy="559" rx="239" ry="13" fill="#687764" opacity=".15"/>
+      <g id="riderAndBike">
+        <!-- Far leg goes behind the frame. Both feet track the same crank. -->
+        <g stroke="#c78c45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="farLeg" d="M513 326 573 384 550 413"/></g>
+        <path id="farFoot" fill="#d59b50" stroke="#b58040" stroke-width="1.5"/>
+        <g id="bicycle">
+          <g fill="#eceddc" stroke="#34564e" stroke-width="10"><circle cx="420" cy="465" r="87"/><circle cx="725" cy="465" r="87"/></g>
+          <g fill="none" stroke="#f7f0d6" stroke-width="4"><circle cx="420" cy="465" r="80"/><circle cx="725" cy="465" r="80"/></g>
+          <g transform="translate(420 465)"><g id="rearSpokes"><use href="#spokes"/></g></g>
+          <g transform="translate(725 465)"><g id="frontSpokes"><use href="#spokes"/></g></g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M326 450a96 96 0 0 1 182-25M634 432a96 96 0 0 1 185 18" stroke="#73998a" stroke-width="5"/>
+            <path d="M420 465 510 352 552 446 420 465M510 352H666L552 446M666 352 725 465" stroke="#2c7060" stroke-width="11"/>
+            <path d="M420 462 510 350H665M513 356 550 441M667 351 724 459" stroke="#72a28a" stroke-width="3"/>
+            <path d="M510 352 501 329M666 352 656 317q-4-15 9-19h28" stroke="#335e51" stroke-width="7"/>
+            <path d="M682 298h23q12 0 12 10t-13 11" stroke="#304f46" stroke-width="9"/>
+            <path d="M477 326q21-5 47 1" stroke="#775a42" stroke-width="13"/>
+            <path d="M420 465 552 446" stroke="#7d8f74" stroke-width="3"/>
+          </g>
+          <circle cx="552" cy="446" r="25" fill="#abc0a7" stroke="#456f5b" stroke-width="3"/>
+          <circle cx="552" cy="446" r="17" fill="#d8debf" stroke="#6d8e72" stroke-width="2"/>
+          <g fill="#e9e7cb" stroke="#345c4f" stroke-width="4"><circle cx="420" cy="465" r="7"/><circle cx="725" cy="465" r="7"/></g>
+          <path id="crank" d="M552 415V477" stroke="#506f5b" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="552" cy="446" r="5" fill="#426352"/>
+          <g fill="#ecd29a"><circle cx="697" cy="287" r="7"/><path d="M688 290h17v4h-17z" fill="#486d58"/></g>
+        </g>
+        <path id="nearLeg" d="M523 326 510 390 552 477" fill="none" stroke="#e8ac58" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="nearLegHighlight" fill="none" stroke="#f4c978" stroke-width="3" stroke-linecap="round"/>
+        <path id="nearFoot" fill="#e9af5d" stroke="#cc9147" stroke-width="1.5"/>
+        <g id="pelican">
+          <!-- Broad tail, pear-shaped body, long folded neck and throat pouch. -->
+          <path d="M466 267q-36-1-68-24 10 36 46 49l-35-4q20 27 54 16" fill="#f4f2df" stroke="#d5d9c7" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M453 257c11-34 50-51 92-36 18-20 20-48 24-80 2-28 18-49 42-44 24 4 32 28 18 52-11 22-20 29-18 50 2 30 18 56-1 89-16 31-58 54-101 42-47-5-74-32-56-73Z" fill="#fffbed" stroke="#d8ddcb" stroke-width="2.5"/>
+          <path d="M451 284c25 24 69 43 111 23 25-12 33-28 42-49 4 31-32 72-76 71-40 1-69-14-77-45Z" fill="#e3e7d7"/>
+          <path d="M594 170c-8 26-7 43 3 59" stroke="#e4e6d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M616 134 747 154c-20 34-61 56-99 39-23-10-31-31-32-59Z" fill="#e8b05d" stroke="#d49a4d" stroke-width="2"/>
+          <path d="M629 150q11 37 38 39" stroke="#f4ca81" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M620 132c35-2 91 7 138 23-50 6-101 3-137-6Z" fill="#f2c66c" stroke="#b98740" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m635 143 111 11" stroke="#ffe0a0" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="618" cy="123" rx="13" ry="14" fill="#eeeeda"/>
+          <circle cx="620" cy="122" r="6" fill="#294b42"/>
+          <circle cx="622" cy="120" r="1.8" fill="white"/>
+          <path d="M598 103q9-4 16-1" stroke="#b4bdac" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M583 99q-9-10-3-15M591 97q-4-14 4-18" stroke="#fffbed" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g id="scarfTail"><path d="M578 203c-28 0-40-19-60-15-20 4-31-5-46-13l7 24c31 23 62 11 97 21Z" fill="#427a68"/><path d="M536 207q-20 0-32-7" stroke="#76a087" stroke-width="3" fill="none"/></g>
+          <path d="M572 193q12 12 36 10l4 17q-27 4-45-10Z" fill="#396e5e"/>
+          <path d="M574 197q11 9 29 10" fill="none" stroke="#88aa87" stroke-width="3"/>
+          <path d="M506 240c26-10 54 3 83 27 24 19 53 30 91 30 13 0 19 8 10 13-45 12-81 2-112-12-40 0-72-17-72-40" fill="#f1f2df" stroke="#cbd5c1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M537 263q26 27 58 28M548 260q29 24 58 26M668 305l17 1" fill="none" stroke="#d5ddc8" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="foreground"><use href="#grass" transform="translate(166 557) scale(.85)"/><use href="#grass" transform="translate(1018 566) scale(1.05)"/><use href="#grass" transform="translate(1366 557) scale(.85)"/><use href="#grass" transform="translate(2218 566) scale(1.05)"/><g fill="#afbaa0"><ellipse cx="276" cy="575" rx="8" ry="3"/><ellipse cx="940" cy="583" rx="5" ry="2.5"/><ellipse cx="1476" cy="575" rx="8" ry="3"/></g><g stroke="#94a68b" stroke-width="2" stroke-linecap="round"><path d="m78 622-3-7m3 7 4-10m658 18-2-6m2 6 5-9m534 1-3-7m3 7 4-10"/></g></g>
+      <rect width="1200" height="650" fill="url(#grain)" pointer-events="none"/>
+    </svg>
+  </section>
+  <div class="controls">
+    <div class="play-area">
+      <button id="toggle" type="button" aria-label="暂停动画" aria-pressed="false"><svg id="pauseIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="12" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/></svg><svg id="playIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden style="display:none"><path d="m4 2 10 6-10 6Z"/></svg></button>
+      <div><div class="status-title" id="status">正在兜风</div><div class="status-detail">无事发生，也是好风景。</div></div>
+    </div>
+    <div class="speed-area"><span class="speed-label">骑行速度</span><div class="speed-options" role="group" aria-label="骑行速度"><button type="button" data-speed="0.5" aria-pressed="false" aria-label="半速">0.5×</button><button type="button" data-speed="1" aria-pressed="true" aria-label="正常速度">1×</button><button type="button" data-speed="1.5" aria-pressed="false" aria-label="一点五倍速">1.5×</button></div></div>
+  </div>
+  <footer><span>慢一点，离快乐近一点。</span><span class="note">纯 SVG 绘制 &nbsp; · &nbsp; 循环播放</span></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches, speed = 1, time = 0, last = null, frameId;
+  const nodes = Object.fromEntries(['pelican','scarfTail','rearSpokes','frontSpokes','crank','nearLeg','nearLegHighlight','farLeg','nearFoot','farFoot','road','foreground','clouds','waves','birds','shadow'].map(id=>[id,$(id)]));
+  const fmt = n => n.toFixed(2);
+  function leg(phase, near, bob) {
+    const hip = { x:near ? 524 : 509, y:319+bob };
+    const foot = { x:552+31*Math.cos(phase), y:446+31*Math.sin(phase) };
+    // A two-bone leg keeps the knee connected while the ankle follows its pedal.
+    const dx=foot.x-hip.x, dy=foot.y-hip.y, d=Math.hypot(dx,dy);
+    const upper=85, lower=86, along=(upper*upper-lower*lower+d*d)/(2*d);
+    const bend=Math.sqrt(Math.max(0,upper*upper-along*along));
+    const knee={x:hip.x+dx*along/d+dy*bend/d,y:hip.y+dy*along/d-dx*bend/d};
+    const path=`M${fmt(hip.x)} ${fmt(hip.y)} L${fmt(knee.x)} ${fmt(knee.y)} L${fmt(foot.x)} ${fmt(foot.y)}`;
+    nodes[near?'nearLeg':'farLeg'].setAttribute('d',path);
+    if(near) nodes.nearLegHighlight.setAttribute('d',`M${fmt(knee.x-2)} ${fmt(knee.y+5)} L${fmt(foot.x-2)} ${fmt(foot.y-8)}`);
+    nodes[near?'nearFoot':'farFoot'].setAttribute('d',`M${fmt(foot.x-6)} ${fmt(foot.y-4)}q-5 7-11 9l9 3 8-2 9 2 8-2 9 1q-4-8-21-10Z`);
+    return foot;
+  }
+  function draw() {
+    const phase=time*2.7, bob=Math.sin(phase*2)*2.6;
+    nodes.pelican.setAttribute('transform',`translate(0 ${fmt(bob)}) rotate(${fmt(Math.sin(phase)*.65)} 524 319)`);
+    nodes.scarfTail.setAttribute('transform',`rotate(${fmt(Math.sin(time*6)*5)} 577 207)`);
+    const near=leg(phase,true,bob), far=leg(phase+Math.PI,false,bob);
+    nodes.crank.setAttribute('d',`M${fmt(near.x)} ${fmt(near.y)}L${fmt(far.x)} ${fmt(far.y)}M${fmt(near.x-13)} ${fmt(near.y+7)}h26M${fmt(far.x-13)} ${fmt(far.y+7)}h26`);
+    const travel=time*145, rotation=travel/87*180/Math.PI;
+    nodes.rearSpokes.setAttribute('transform',`rotate(${rotation%360})`);
+    nodes.frontSpokes.setAttribute('transform',`rotate(${rotation%360})`);
+    nodes.road.setAttribute('transform',`translate(${-travel%223} 0)`);
+    nodes.foreground.setAttribute('transform',`translate(${-travel%1200} 0)`);
+    nodes.clouds.setAttribute('transform',`translate(${-(time*9)%1200} 0)`);
+    nodes.waves.setAttribute('transform',`translate(${-(time*26)%1200} 0)`);
+    nodes.birds.setAttribute('transform',`translate(${Math.sin(time*.22)*32} ${Math.sin(time*1.3)*4})`);
+    nodes.shadow.setAttribute('rx',fmt(238+Math.sin(phase*2)*2));
+  }
+  function tick(now) {
+    if(last!==null) time+=Math.min((now-last)/1000,.05)*speed;
+    last=now; draw(); frameId=requestAnimationFrame(tick);
+  }
+  function syncPlayback() {
+    $('pauseIcon').style.display=paused?'none':'';
+    $('playIcon').style.display=paused?'':'none';
+    $('playIcon').removeAttribute('hidden');
+    $('toggle').setAttribute('aria-label',paused?'播放动画':'暂停动画');
+    $('toggle').setAttribute('aria-pressed',String(paused));
+    $('status').textContent=paused?'歇一会儿':'正在兜风';
+    cancelAnimationFrame(frameId); last=null;
+    if(!paused&&!document.hidden) frameId=requestAnimationFrame(tick);
+  }
+  $('toggle').addEventListener('click',()=>{paused=!paused;syncPlayback();});
+  document.querySelectorAll('[data-speed]').forEach(button=>button.addEventListener('click',()=>{
+    speed=Number(button.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  }));
+  document.addEventListener('visibilitychange',syncPlayback);
+  reducedMotion.addEventListener('change',event=>{paused=event.matches;syncPlayback();});
+  draw();syncPlayback();
+})();
+</script>
+</body>
+</html>

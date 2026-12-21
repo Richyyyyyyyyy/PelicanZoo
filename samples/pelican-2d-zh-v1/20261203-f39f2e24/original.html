@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鹈鹕的海岸骑行</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d2031; font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif; overflow: hidden; }
+    .card { width: min(100vw, 1100px); aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: #8dd9e7; border: 3px solid #17364a; border-radius: 24px; box-shadow: 0 24px 70px #06121dcc; }
+    svg { display: block; width: 100%; height: 100%; }
+    .title { position: absolute; top: 22px; left: 28px; color: #10364b; letter-spacing: .12em; font-size: clamp(14px, 2vw, 22px); font-weight: 800; text-shadow: 0 1px #ffffff66; }
+    .sub { position: absolute; top: 52px; left: 30px; color: #24566a; font-size: clamp(10px, 1.25vw, 14px); }
+    .controls { position: absolute; right: 22px; bottom: 18px; display:flex; gap:8px; }
+    button { border: 0; border-radius: 999px; padding: 9px 14px; background:#10364b; color:#e6fbff; font: inherit; cursor:pointer; box-shadow: 0 4px 0 #082232; }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #082232; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1.2s linear infinite; }
+    .body-bob { animation: bob .6s ease-in-out infinite alternate; }
+    .pedal { transform-box: fill-box; transform-origin: center; animation: spin 1.2s linear infinite reverse; }
+    .wing { transform-box: fill-box; transform-origin: 18% 75%; animation: flap .6s ease-in-out infinite alternate; }
+    .beak { transform-box: fill-box; transform-origin: 100% 40%; animation: peck 1.2s ease-in-out infinite; }
+    .cloud { animation: drift 18s linear infinite; }
+    .cloud.slow { animation-duration: 26s; animation-delay: -8s; }
+    .wave { animation: wave 2.8s ease-in-out infinite alternate; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { to { transform: translateY(-5px); } }
+    @keyframes flap { to { transform: rotate(-7deg); } }
+    @keyframes peck { 0%,100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+    @keyframes drift { from { transform: translateX(-140px); } to { transform: translateX(1100px); } }
+    @keyframes wave { to { transform: translateX(24px); } }
+    .paused * { animation-play-state: paused !important; }
+  </style>
+</head>
+<body>
+  <main class="card" id="scene">
+    <div class="title">鹈鹕的海岸骑行</div>
+    <div class="sub">海风、浪花和一段轻快的旅程</div>
+    <svg viewBox="0 0 1100 619" role="img" aria-label="一只鹈鹕骑着自行车沿海岸前进的2D动画">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9f0f0"/><stop offset="1" stop-color="#80cfe0"/></linearGradient>
+        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6d89a"/><stop offset="1" stop-color="#dba466"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <rect width="1100" height="619" fill="url(#sky)"/>
+      <circle cx="870" cy="125" r="60" fill="#ffe6a0" opacity=".85"/>
+      <g class="cloud" fill="#fff" opacity=".72"><ellipse cx="160" cy="126" rx="76" ry="26"/><ellipse cx="220" cy="115" rx="56" ry="31"/><ellipse cx="268" cy="133" rx="65" ry="23"/></g>
+      <g class="cloud slow" fill="#fff" opacity=".55"><ellipse cx="680" cy="188" rx="80" ry="22"/><ellipse cx="739" cy="176" rx="52" ry="28"/><ellipse cx="786" cy="190" rx="65" ry="20"/></g>
+      <path d="M0 350 Q130 305 260 344 T520 340 T800 346 T1100 330 V619 H0Z" fill="#3d9db0"/>
+      <g class="wave" fill="none" stroke="#d9ffff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M-20 390 Q100 360 220 390 T460 390 T700 390 T940 390 T1180 390"/><path d="M-50 430 Q70 400 190 430 T430 430 T670 430 T910 430 T1150 430"/></g>
+      <path d="M0 464 Q190 418 370 466 T740 458 T1100 450 V619 H0Z" fill="url(#sand)"/>
+      <g opacity=".26" filter="url(#soft)"><ellipse cx="560" cy="551" rx="320" ry="30" fill="#7c4d37"/></g>
+      <g fill="#25705d"><path d="M90 475 q-12-80 0-120 q12 40 7 120z"/><path d="M75 425 q-45-28-48-5 q28 22 57 30z"/><path d="M106 414 q45-35 52-11 q-28 28-57 38z"/><path d="M980 470 q-8-76 5-120 q12 45 5 120z"/><path d="M964 426 q-42-32-49-8 q26 27 54 35z"/></g>
+      <g transform="translate(275 240)">
+        <g class="wheel" stroke="#17364a" stroke-width="8" fill="none"><circle cx="75" cy="293" r="67" fill="#dff5e8"/><circle cx="470" cy="293" r="67" fill="#dff5e8"/><path d="M75 293 L142 170 L300 293 L470 293 L385 150 L300 293 M142 170 L385 150"/><path d="M75 293 L470 293" stroke="#17364a" stroke-width="3" opacity=".45"/></g>
+        <g class="pedal"><circle cx="300" cy="293" r="15" fill="#e18b3d" stroke="#17364a" stroke-width="6"/><path d="M300 293 l47-36 M300 293 l-44 35" stroke="#17364a" stroke-width="7"/><path d="M340 251 h31 M214 328 h-31" stroke="#17364a" stroke-width="8" stroke-linecap="round"/></g>
+        <path d="M380 149 h-30 l-12-38" stroke="#17364a" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g class="body-bob">
+          <ellipse cx="265" cy="160" rx="112" ry="78" fill="#f5f2dc" stroke="#17364a" stroke-width="7"/>
+          <path d="M172 154 Q245 83 331 140 Q294 195 205 205Z" fill="#d9e0d0" stroke="#17364a" stroke-width="6"/>
+          <g class="wing"><path d="M211 138 Q120 155 152 222 Q202 235 265 181 Q242 154 211 138Z" fill="#b7c9bc" stroke="#17364a" stroke-width="7"/><path d="M175 184 q45 8 71-22" fill="none" stroke="#6c8d83" stroke-width="6"/></g>
+          <path d="M325 109 Q358 62 411 83 Q450 97 445 135 Q439 170 379 170 L327 151Z" fill="#f5f2dc" stroke="#17364a" stroke-width="7"/>
+          <circle cx="392" cy="111" r="10" fill="#17364a"/><circle cx="395" cy="107" r="3" fill="#fff"/>
+          <path class="beak" d="M433 122 Q525 118 538 149 Q490 188 423 153Z" fill="#ee9b55" stroke="#17364a" stroke-width="7"/>
+          <path d="M438 153 Q494 158 522 146" fill="none" stroke="#b85e3a" stroke-width="5"/>
+          <path d="M214 221 L206 286 M290 220 L304 286" stroke="#17364a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M190 285 q20-11 40 0 M288 285 q22-11 42 0" stroke="#e18b3d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M205 238 Q300 217 370 237" fill="none" stroke="#d87739" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+    <div class="controls"><button id="toggle" type="button">暂停</button><button id="restart" type="button">重播</button></div>
+  </main>
+  <script>
+    const scene = document.getElementById('scene');
+    const toggle = document.getElementById('toggle');
+    toggle.addEventListener('click', () => { scene.classList.toggle('paused'); toggle.textContent = scene.classList.contains('paused') ? '继续' : '暂停'; });
+    document.getElementById('restart').addEventListener('click', () => { scene.classList.remove('paused'); toggle.textContent = '暂停'; document.querySelectorAll('[class*="wheel"], .body-bob, .pedal, .wing, .beak, .cloud, .wave').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); });
+  </script>
+</body>
+</html>

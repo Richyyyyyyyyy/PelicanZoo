@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鹈鹕骑自行车 · SVG 2D 动画</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17324d;
+      --muted: #5b7184;
+      --accent: #e67b45;
+      --accent-dark: #b94f33;
+      --panel: rgba(255, 255, 255, 0.84);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.78), transparent 27%),
+        linear-gradient(160deg, #fbd7ac 0%, #f5a36d 42%, #9e6b8c 100%);
+    }
+
+    .scene-shell {
+      width: min(100%, 1120px);
+      padding: clamp(14px, 3vw, 28px);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.23);
+      box-shadow: 0 24px 70px rgba(65, 43, 72, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 2.25rem);
+      letter-spacing: 0;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: rgba(23, 50, 77, 0.75);
+      font-size: clamp(0.86rem, 1.7vw, 1rem);
+    }
+
+    .status {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(23, 50, 77, 0.76);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #7ee08d;
+      box-shadow: 0 0 0 4px rgba(126, 224, 141, 0.18);
+    }
+
+    .status.paused .status-dot {
+      background: #ffd178;
+      box-shadow: 0 0 0 4px rgba(255, 209, 120, 0.18);
+    }
+
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      border-radius: 18px;
+      background: #fbd7ac;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.46);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid rgba(23, 50, 77, 0.18);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--panel);
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(56, 53, 69, 0.14);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    button:active { transform: translateY(0); }
+
+    .caption {
+      margin: 10px 0 0;
+      text-align: center;
+      color: rgba(23, 50, 77, 0.68);
+      font-size: 0.79rem;
+    }
+
+    .cloud {
+      animation: cloud-drift 26s linear infinite;
+    }
+
+    .cloud.slow {
+      animation-duration: 39s;
+      animation-delay: -14s;
+    }
+
+    .road-markings {
+      animation: road-scroll 1.8s linear infinite;
+    }
+
+    .rider-group {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: rider-bob 720ms ease-in-out infinite;
+    }
+
+    .wing {
+      transform-box: fill-box;
+      transform-origin: 82% 20%;
+      animation: wing-flap 720ms ease-in-out infinite;
+    }
+
+    .pedal-crank {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pedal-spin 720ms linear infinite;
+    }
+
+    .front-wheel,
+    .rear-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheel-spin 720ms linear infinite;
+    }
+
+    .tail-feather {
+      transform-box: fill-box;
+      transform-origin: 100% 36%;
+      animation: feather-wag 720ms ease-in-out infinite;
+    }
+
+    .paused .cloud,
+    .paused .road-markings,
+    .paused .rider-group,
+    .paused .wing,
+    .paused .pedal-crank,
+    .paused .front-wheel,
+    .paused .rear-wheel,
+    .paused .tail-feather {
+      animation-play-state: paused;
+    }
+
+    @keyframes cloud-drift {
+      from { transform: translateX(-18%); }
+      to { transform: translateX(34%); }
+    }
+
+    @keyframes road-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-180px); }
+    }
+
+    @keyframes rider-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes wing-flap {
+      0%, 100% { transform: rotate(1deg); }
+      50% { transform: rotate(-8deg); }
+    }
+
+    @keyframes pedal-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes wheel-spin {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes feather-wag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 12px; }
+      .scene-header { align-items: start; flex-direction: column; }
+      .status { align-self: flex-start; }
+      .viewport { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene-shell">
+    <header class="scene-header">
+      <div>
+        <h1>鹈鹕骑自行车</h1>
+        <p class="subtitle">一段轻快的 SVG 2D 黄昏骑行</p>
+      </div>
+      <div id="status" class="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">动画播放中</span>
+      </div>
+    </header>
+
+    <section id="scene" class="viewport" aria-label="鹈鹕骑着自行车沿黄昏道路前进的 SVG 动画">
+      <svg viewBox="0 0 1200 675" role="img" aria-labelledby="sceneTitle sceneDescription">
+        <title id="sceneTitle">鹈鹕骑自行车的 2D 动画</title>
+        <desc id="sceneDescription">一只橙色嘴巴的鹈鹕骑着蓝色自行车穿过黄昏道路，云朵、车轮和道路标线持续运动。</desc>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6a16f"/>
+            <stop offset="0.58" stop-color="#f9c38e"/>
+            <stop offset="1" stop-color="#f8e1ae"/>
+          </linearGradient>
+          <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7c718c"/>
+            <stop offset="1" stop-color="#4c5970"/>
+          </linearGradient>
+          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4b5e71"/>
+            <stop offset="1" stop-color="#263d54"/>
+          </linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+        </defs>
+
+        <rect width="1200" height="675" fill="url(#sky)"/>
+        <circle cx="914" cy="176" r="92" fill="#ffe4a9" opacity="0.62"/>
+        <circle cx="914" cy="176" r="68" fill="#fff0c3" opacity="0.45"/>
+
+        <g class="cloud" opacity="0.74" fill="#fff6df">
+          <path d="M-80 160 C-44 112 10 126 32 156 C54 107 126 108 147 158 C187 141 232 168 231 206 L-84 206 Z"/>
+        </g>
+        <g class="cloud slow" opacity="0.58" fill="#fff6df" transform="translate(450 55) scale(.72)">
+          <path d="M-80 160 C-44 112 10 126 32 156 C54 107 126 108 147 158 C187 141 232 168 231 206 L-84 206 Z"/>
+        </g>
+        <g class="cloud slow" opacity="0.44" transform="translate(840 185) scale(.45)" fill="#fff6df">
+          <path d="M-80 160 C-44 112 10 126 32 156 C54 107 126 108 147 158 C187 141 232 168 231 206 L-84 206 Z"/>
+        </g>
+
+        <path d="M0 392 L0 315 L140 296 L268 334 L394 287 L520 327 L672 276 L814 329 L962 289 L1200 310 L1200 392 Z" fill="url(#horizon)"/>
+        <path d="M0 392 L0 354 L156 336 L280 363 L445 326 L583 359 L714 319 L856 357 L1018 328 L1200 348 L1200 392 Z" fill="#596579" opacity=".72"/>
+        <path d="M0 376 C190 357 338 370 510 354 C710 336 818 371 1007 350 C1092 341 1141 344 1200 350 L1200 420 L0 420 Z" fill="#77816f"/>
+
+        <rect y="390" width="1200" height="285" fill="url(#road)"/>
+        <path d="M0 389 L1200 389 L1200 435 L0 435 Z" fill="#9caa9d" opacity=".68"/>
+        <path d="M0 426 L1200 426" stroke="#d9d6b5" stroke-width="5" opacity=".72"/>
+        <g class="road-markings" opacity=".82" fill="#f4d69a">
+          <rect x="-130" y="548" width="150" height="13" rx="6"/>
+          <rect x="135" y="548" width="150" height="13" rx="6"/>
+          <rect x="400" y="548" width="150" height="13" rx="6"/>
+          <rect x="665" y="548" width="150" height="13" rx="6"/>
+          <rect x="930" y="548" width="150" height="13" rx="6"/>
+          <rect x="1195" y="548" width="150" height="13" rx="6"/>
+        </g>
+        <path d="M0 666 Q260 604 492 642 T1200 636 L1200 675 L0 675 Z" fill="#1e344a" opacity=".48"/>
+        <ellipse cx="600" cy="570" rx="280" ry="26" fill="#182b40" opacity=".34" filter="url(#softShadow)"/>
+
+        <g class="rider-group">
+          <g class="rear-wheel" aria-hidden="true">
+            <circle cx="420" cy="529" r="78" fill="none" stroke="#1d344d" stroke-width="10"/>
+            <circle cx="420" cy="529" r="64" fill="none" stroke="#c6d5d2" stroke-width="3" opacity=".8"/>
+            <path d="M420 451V607 M342 529H498 M365 474L475 584 M475 474L365 584" stroke="#b9c9cb" stroke-width="3" opacity=".72"/>
+            <circle cx="420" cy="529" r="10" fill="#ec8a4e"/>
+          </g>
+          <g class="front-wheel" aria-hidden="true">
+            <circle cx="780" cy="529" r="78" fill="none" stroke="#1d344d" stroke-width="10"/>
+            <circle cx="780" cy="529" r="64" fill="none" stroke="#c6d5d2" stroke-width="3" opacity=".8"/>
+            <path d="M780 451V607 M702 529H858 M725 474L835 584 M835 474L725 584" stroke="#b9c9cb" stroke-width="3" opacity=".72"/>
+            <circle cx="780" cy="529" r="10" fill="#ec8a4e"/>
+          </g>
+
+          <g fill="none" stroke="#2d5872" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M420 529 L555 439 L670 529 L420 529 L620 529 L555 439"/>
+            <path d="M670 529 L780 529 L734 434 L670 529"/>
+            <path d="M734 434 L773 422"/>
+            <path d="M555 439 L538 408"/>
+          </g>
+          <path d="M518 403 Q542 391 565 404" fill="none" stroke="#1d344d" stroke-width="9" stroke-linecap="round"/>
+
+          <g class="pedal-crank">
+            <circle cx="620" cy="529" r="16" fill="none" stroke="#e67b45" stroke-width="6"/>
+            <path d="M620 529 L646 507 M620 529 L596 553" stroke="#e67b45" stroke-width="6" stroke-linecap="round"/>
+            <path d="M644 504 L663 504 M594 555 L575 555" stroke="#1d344d" stroke-width="7" stroke-linecap="round"/>
+          </g>
+
+          <path d="M547 423 Q584 396 637 417 L665 499 Q607 522 546 484 Z" fill="#f2f0dc" stroke="#1d344d" stroke-width="7"/>
+          <path d="M544 426 Q575 437 587 472 Q573 500 543 488 Q519 461 544 426 Z" fill="#d6d5c2" stroke="#1d344d" stroke-width="6"/>
+          <path d="M547 423 Q575 402 616 412" fill="none" stroke="#fffbea" stroke-width="8" stroke-linecap="round"/>
+
+          <g class="wing">
+            <path d="M593 430 Q646 402 709 428 Q677 474 622 478 Q605 465 593 430 Z" fill="#c9cbbb" stroke="#1d344d" stroke-width="7"/>
+            <path d="M617 431 Q655 438 684 447 M624 443 Q650 458 669 464" fill="none" stroke="#949c9d" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <path d="M547 422 Q514 400 494 361 Q493 326 527 302 Q568 295 601 325 Q617 356 608 405 Q592 425 547 422 Z" fill="#f2f0dc" stroke="#1d344d" stroke-width="7"/>
+          <path d="M512 351 Q483 339 453 346 L385 333 Q365 318 389 305 L485 302 Q520 311 540 331 Z" fill="#ee8b4f" stroke="#1d344d" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M390 305 Q418 300 451 304" fill="none" stroke="#f7bd6e" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="511" cy="323" rx="9" ry="11" fill="#1d344d"/>
+          <circle cx="514" cy="319" r="3" fill="#fff"/>
+          <path d="M528 299 Q520 282 536 271 Q552 283 548 302" fill="#d5d6c7" stroke="#1d344d" stroke-width="6"/>
+          <path class="tail-feather" d="M549 414 Q513 430 483 424 Q500 449 540 452 Q558 440 560 420 Z" fill="#d2d3c5" stroke="#1d344d" stroke-width="6"/>
+
+          <path d="M556 474 L574 527 M632 477 L617 528" stroke="#efc68c" stroke-width="12" stroke-linecap="round"/>
+          <path d="M574 527 L603 535 M617 528 L644 518" stroke="#f2f0dc" stroke-width="9" stroke-linecap="round"/>
+          <path d="M575 536 Q605 540 619 535" fill="none" stroke="#1d344d" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <g opacity=".62">
+          <path d="M105 486 q24 -31 48 0 q25 -35 49 0 q20 -27 44 0" fill="none" stroke="#8a987f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M1043 485 q24 -31 48 0 q25 -35 49 0 q20 -27 44 0" fill="none" stroke="#8a987f" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </section>
+
+    <div class="controls">
+      <button id="toggleButton" type="button" aria-pressed="false">暂停动画</button>
+      <button id="replayButton" type="button">重新开始</button>
+    </div>
+    <p class="caption">SVG 图形全部内嵌，双击文件即可播放。</p>
+  </main>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const status = document.getElementById("status");
+    const statusText = document.getElementById("statusText");
+    const toggleButton = document.getElementById("toggleButton");
+    const replayButton = document.getElementById("replayButton");
+
+    function setPaused(paused) {
+      scene.classList.toggle("paused", paused);
+      status.classList.toggle("paused", paused);
+      statusText.textContent = paused ? "动画已暂停" : "动画播放中";
+      toggleButton.textContent = paused ? "继续播放" : "暂停动画";
+      toggleButton.setAttribute("aria-pressed", String(paused));
+    }
+
+    toggleButton.addEventListener("click", () => {
+      setPaused(!scene.classList.contains("paused"));
+    });
+
+    replayButton.addEventListener("click", () => {
+      scene.classList.remove("paused");
+      document.querySelectorAll("#scene svg *").forEach((element) => {
+        element.style.animation = "none";
+        void element.offsetWidth;
+        element.style.animation = "";
+      });
+      setPaused(false);
+    });
+
+    setPaused(false);
+  </script>
+</body>
+</html>

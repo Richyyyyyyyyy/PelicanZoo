@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261006-9d51af33",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Amber Skies",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-06T14:05:13.511Z",
+    "model": {
+      "id": "gpt-5.6-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 253642,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。     \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7141,
+    "sha256": "9d51af333cf414d578b550c1128eb78da6a119765f46fe0adb459990e58c8290"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 82892,
+    "sha256": "10eea9f0a3e71480d929cdd6d47c0e2fdcbd4fac084f66097147df3625a4a2e3"
+  }
+}

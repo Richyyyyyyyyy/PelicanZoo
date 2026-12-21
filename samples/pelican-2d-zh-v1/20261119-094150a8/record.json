@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261119-094150a8",
+  "title": "鹈鹕骑行",
+  "title_en": "Racing the Tide",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-19T11:43:40.212Z",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 107095
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7976,
+    "sha256": "094150a8636ad4d23a91fe31256fae1cf6a6b6ad96b6294d87dafca6a3c05408"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 70444,
+    "sha256": "6724f39791f4530eaa1958a56da8930695c35197ba0aefad78a21acbf9f4ba19"
+  }
+}

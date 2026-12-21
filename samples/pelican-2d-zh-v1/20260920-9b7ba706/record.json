@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20260920-9b7ba706",
+  "title": "海风，慢一点",
+  "title_en": "Slow Sea Breeze",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-20T14:49:02.164Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.155.0-alpha.9.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 445259
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 17398,
+    "sha256": "9b7ba706c00547e1a206fe8951e408ead97e13947a19b607db4c737bb964432e"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 92698,
+    "sha256": "dbdb61cca717c36a079cfab59f2765fcca9debabfaf491cd080987e584cf238e"
+  }
+}

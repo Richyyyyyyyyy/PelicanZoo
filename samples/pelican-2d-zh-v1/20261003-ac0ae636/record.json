@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261003-ac0ae636",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Seaside Loop",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-03T12:06:27.702Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 177074
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。  \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 8857,
+    "sha256": "ac0ae6368dea08d433d22c61eabb30545b8cd165db47e44e1ae30836ceb4b8f3"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 81401,
+    "sha256": "22801fc293406355a7513755ec1293fd99b5b96bb2a9904aac64e1f671535866"
+  }
+}

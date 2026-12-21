@@ -31,7 +31,7 @@ def local_server(site):
 
 
 def check_gallery(browser, url, width):
-    page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True)
+    page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True, locale="en-US")
     page.set_default_timeout(15000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -44,8 +44,19 @@ def check_gallery(browser, url, width):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     prompts = json.loads((ROOT / "prompts/registry.json").read_text(encoding="utf-8"))
     page.locator("#topics").click()
-    expect(page.locator(".question")).to_have_count(len(prompts))
+    expect(page.locator(".prompt-row")).to_have_count(len(prompts))
+    expect(page.locator(".question")).to_have_count(len(prompts) // 2)
+    page.locator("#lang").click()
+    expect(page.locator("#home")).to_have_text("逛动物园")
+    page.locator("#lang").click()
     page.locator("#home").click()
+    expect(page.locator("#habitat svg")).to_be_visible()
+    page.locator("#motion").click()
+    page.locator("#motion").click()
+    page.locator("#route").select_option("luna")
+    count = sum(r.get("run", {}).get("routing", {}).get("effective_id") == "gpt-5.6-luna" for r in rows)
+    expect(page.locator(".card")).to_have_count(count)
+    page.locator("#route").select_option("")
     with page.expect_download() as download:
         page.locator("nav a[download]").click()
     assert download.value.path().read_bytes() == dataset
@@ -63,7 +74,7 @@ def check_gallery(browser, url, width):
         page.locator(".open").nth(i).click()
         expect(page).to_have_url(urljoin(url, "#art/" + row["id"]))
         page.reload()
-        expect(page.locator("dialog h2")).to_have_text(row["title"])
+        expect(page.locator("dialog article h2")).to_have_text(row.get("title_en", row["title"]))
         page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
         link = page.locator("dialog a[download]")
         assert link.get_attribute("href").endswith(".bin")
@@ -89,6 +100,6 @@ if __name__ == "__main__":
     target = contextlib.nullcontext(args.url) if args.url else local_server(args.site)
     with target as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
-        for width in (1440, 390):
+        for width in (1440, 820, 390):
             check_gallery(browser, base, width)
         browser.close()

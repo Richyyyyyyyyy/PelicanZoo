@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "20261006-f9dfd2f2",
+  "title": "鹈鹕骑自行车",
+  "title_en": "The Last Lap",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-06T14:17:07.971Z",
+    "model": {
+      "id": "gpt-5.5",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 367080,
+    "routing_review_pending": true
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。      \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 15183,
+    "sha256": "f9dfd2f298a25b4bd9ce9b4e165f4344adf9c92df158b373bcd9d77dacff577c"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 197246,
+    "sha256": "62a8814080b85a497beb915322f746cc82a7955bae0918c842f2d5000f568416"
+  }
+}

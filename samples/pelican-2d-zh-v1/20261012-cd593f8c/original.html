@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕的海边骑行</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e7;color:#264b50;font-family:system-ui,'Microsoft YaHei',sans-serif;min-height:100vh;display:grid;place-items:center}main{width:min(1100px,96vw);padding:30px 0}header{display:flex;justify-content:space-between;align-items:end;padding:0 5% 22px}h1{font-size:clamp(25px,4vw,42px);margin:4px 0;letter-spacing:2px}small{letter-spacing:4px;color:#7b9290}header p{margin:0;color:#718783;font-size:14px}.scene{border-radius:28px;overflow:hidden;box-shadow:0 18px 55px #264b5015;background:#deeff0}svg{display:block;width:100%;height:auto}.controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:22px;flex-wrap:wrap}button{border:0;border-radius:30px;padding:11px 23px;background:#264b50;color:white;font:inherit;cursor:pointer}label{font-size:14px;display:flex;gap:10px;align-items:center}input{accent-color:#de7657;width:130px}footer{text-align:center;font-size:12px;color:#859590}.line{stroke:#294e52;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}#rider{transform-origin:490px 410px}button:focus-visible,input:focus-visible{outline:3px solid #e6a54e;outline-offset:4px}@media(max-width:600px){header p{display:none}main{padding:20px 0}}
+</style></head>
+<body><main><header><div><small>SEASIDE · LITTLE JOURNEY</small><h1>鹈鹕的海边骑行</h1></div><p>迎着海风，慢慢向前。</p></header>
+<div class="scene"><svg viewBox="0 0 1000 640" role="img" aria-labelledby="title desc"><title id="title">鹈鹕骑自行车的二维动画</title><desc id="desc">白色鹈鹕骑着珊瑚红自行车沿海边行进，双脚踩踏板，车轮转动，云和路面向后移动。</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dceded"/><stop offset="1" stop-color="#f3f3df"/></linearGradient><linearGradient id="pouch" x2="0" y2="1"><stop stop-color="#ffc565"/><stop offset="1" stop-color="#e99554"/></linearGradient><g id="cloud" fill="#fffdf4"><ellipse rx="58" ry="18"/><ellipse cx="-23" cy="-13" rx="25" ry="24"/><ellipse cx="12" cy="-23" rx="32" ry="30"/><ellipse cx="40" cy="-9" rx="25" ry="20"/></g><g id="wheel"><circle r="74" fill="#fcf5e5" stroke="#294e52" stroke-width="9"/><circle r="63" fill="#dce9dc" stroke="#a7c3bc" stroke-width="2"/><g stroke="#759e97" stroke-width="2"><path d="M-63 0H63M0-63V63M-45-45L45 45M-45 45L45-45M-24-58L24 58M-58-24L58 24M-58 24L58-24M-24 58L24-58"/></g><circle r="9" fill="#294e52"/></g></defs>
+<path fill="url(#sky)" d="M0 0H1000V640H0Z"/><circle cx="811" cy="115" r="53" fill="#f9cd77"/><circle cx="811" cy="115" r="69" fill="#f9cd77" opacity=".14"/>
+<g id="clouds"><use href="#cloud" x="170" y="110"/><use href="#cloud" x="540" y="75" transform="translate(120 18) scale(.8)"/><use href="#cloud" x="1100" y="135"/></g>
+<path d="M0 312Q180 288 350 310T700 308T1000 299V454H0" fill="#9cced0"/><path d="M0 352Q200 332 390 355T780 350T1000 351" fill="none" stroke="#d1e7df" stroke-width="4"/>
+<g fill="none" stroke="#e5f0df" stroke-width="3" stroke-linecap="round"><path d="M80 386h60m110-55h80m230 63h80m160-56h67m-399 73h50"/></g><path d="M0 426Q220 397 490 423T1000 406V640H0" fill="#e6d8b5"/><path d="M0 477Q350 450 1000 470V575H0Z" fill="#f4ead3"/><path d="M0 578H1000" stroke="#ccbd99" stroke-width="3"/>
+<g id="road" stroke="#d0bf9c" stroke-width="5" stroke-linecap="round"><path d="M-200 555h60M30 555h60M260 555h60M490 555h60M720 555h60M950 555h60M1180 555h60"/></g>
+<ellipse cx="501" cy="537" rx="218" ry="15" fill="#8f9f86" opacity=".19"/>
+<g id="rider">
+<g transform="translate(350 455)"><g id="rear"><use href="#wheel"/></g></g><g transform="translate(661 455)"><g id="front"><use href="#wheel"/></g></g>
+<path d="M350 455L423 326L501 455Z M423 326H607L501 455M607 326L661 455" stroke="#d97156" stroke-width="10" stroke-linejoin="round" fill="none"/>
+<path class="line" d="M423 326L410 295M389 292H441M607 326L595 278L623 258H648"/><path d="M388 290H438" stroke="#294e52" stroke-width="13" stroke-linecap="round"/><path d="M634 257h25" stroke="#b36a45" stroke-width="10" stroke-linecap="round"/>
+<path d="M350 455H501" stroke="#294e52" stroke-width="3"/>
+<path id="farLeg" d="" stroke="#ce8b42" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g id="crank"><circle cx="501" cy="455" r="24" fill="#f5e8ce" stroke="#294e52" stroke-width="4"/><path id="crankLine" class="line" d=""/><path id="farPedal" class="line" d=""/></g>
+<path d="M391 315Q344 306 316 263L386 270" fill="#fdfaf0" stroke="#294e52" stroke-width="4"/>
+<path d="M390 217C347 232 352 288 397 313C433 335 496 309 511 272L492 210Z" fill="#fffdf2" stroke="#294e52" stroke-width="4"/>
+<path d="M477 257C473 216 466 172 496 145C514 128 546 141 550 160L535 208L516 276" fill="#fffdf2" stroke="#294e52" stroke-width="4"/>
+<path d="M536 172L686 182Q629 215 549 217Q527 204 536 172Z" fill="url(#pouch)" stroke="#294e52" stroke-width="4"/>
+<path d="M537 168L697 178L684 186L537 184Z" fill="#f7b953" stroke="#294e52" stroke-width="4" stroke-linejoin="round"/>
+<path d="M553 199Q597 211 643 196" fill="none" stroke="#dc914c" stroke-width="3"/><circle cx="528" cy="158" r="5" fill="#294e52"/><circle cx="530" cy="156" r="1.5" fill="white"/>
+<path d="M484 140Q508 119 539 140" stroke="#294e52" stroke-width="4" fill="#70a59b"/><path d="M490 130Q495 114 506 117L526 126" stroke="#294e52" stroke-width="3" fill="#70a59b"/>
+<path d="M482 223Q522 233 548 269L636 263" fill="none" stroke="#294e52" stroke-width="19" stroke-linecap="round"/><path d="M482 223Q522 233 548 269L636 263" fill="none" stroke="#f9f5e8" stroke-width="12" stroke-linecap="round"/>
+<path d="M389 232Q421 214 466 247Q453 294 404 282Q425 269 432 253Q410 264 389 232" fill="#e1e9dd" stroke="#294e52" stroke-width="3" stroke-linejoin="round"/>
+<path id="nearLeg" d="" stroke="#e6a24f" stroke-width="14" stroke-linecap="round" fill="none"/><path id="nearFoot" d="" stroke="#294e52" stroke-width="5" stroke-linejoin="round" fill="#efb14f"/><path id="nearPedal" class="line" d=""/>
+<path d="M544 222L514 228L527 244L548 235Z" fill="#df7656"/><path d="M528 237Q554 253 577 235L566 256Q542 261 524 246" fill="#df7656"/>
+</g>
+<g fill="#6f9b85"><path d="M80 510q-7-34-18-37q7 21 5 37m13 0q7-31 20-38q-9 24-8 38"/><path d="M892 455q-7-26-17-31q6 21 6 31m11 0q7-21 19-29q-8 20-8 29"/></g>
+<g stroke="#698b86" stroke-width="3" fill="none" stroke-linecap="round"><path d="M722 94q8-9 16 0q8-9 16 0M321 165q6-7 12 0q6-7 12 0"/></g>
+</svg></div>
+<div class="controls"><button id="toggle" type="button">暂停骑行</button><label for="speed">骑行速度 <input id="speed" type="range" min="0.4" max="2" step="0.1" value="1"><span id="value">1.0×</span></label></div><footer>一只鹈鹕，一辆单车，一段不着急的旅程。</footer></main>
+<script>
+const $=id=>document.getElementById(id);let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,speed=1;
+function draw(){const a=t*2.7,x=501+35*Math.cos(a),y=455+35*Math.sin(a),bx=1002-x,by=910-y;
+ $('rear').setAttribute('transform',`rotate(${t*145})`);$('front').setAttribute('transform',`rotate(${t*145})`);
+ $('rider').setAttribute('transform',`translate(0 ${Math.sin(a*2)*1.6})`);
+ $('nearLeg').setAttribute('d',`M445 300 Q${463+Math.cos(a)*18} ${370+Math.sin(a)*10} ${x} ${y-6}`);
+ $('farLeg').setAttribute('d',`M423 304 Q${450-Math.cos(a)*18} ${372-Math.sin(a)*10} ${bx} ${by-6}`);
+ $('nearFoot').setAttribute('d',`M${x-11} ${y-9}l25 3 10 8h-36Z`);
+ $('crankLine').setAttribute('d',`M${bx} ${by}L501 455L${x} ${y}`);
+ $('nearPedal').setAttribute('d',`M${x-14} ${y+3}h29`);$('farPedal').setAttribute('d',`M${bx-14} ${by+3}h29`);
+ $('road').setAttribute('transform',`translate(${-t*105%230} 0)`);$('clouds').setAttribute('transform',`translate(${-t*9%1000} 0)`);
+}
+function frame(now){if(last&&running)t+=Math.min((now-last)/1000,.05)*speed;last=now;draw();requestAnimationFrame(frame)}
+function label(){$('toggle').textContent=running?'暂停骑行':'继续骑行';$('toggle').setAttribute('aria-pressed',String(!running))} $('toggle').onclick=()=>{running=!running;label()};$('speed').oninput=e=>{speed=+e.target.value;$('value').textContent=speed.toFixed(1)+'×'};label();draw();requestAnimationFrame(frame);
+</script></body></html>

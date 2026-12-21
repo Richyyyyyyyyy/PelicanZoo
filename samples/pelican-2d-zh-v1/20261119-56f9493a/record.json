@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261119-56f9493a",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "The Promenade",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-19T11:46:20.398Z",
+    "model": {
+      "id": "gpt-6.2-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 273138
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 16711,
+    "sha256": "56f9493a6c746e2c78801f8f223670f51974406b3a92865048e603a06d6fa591"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 988430,
+    "sha256": "a6c609a2e2563cf6f93a280cf7f32f82e9da6d627a0a429f11b78bf910fbb74d"
+  }
+}

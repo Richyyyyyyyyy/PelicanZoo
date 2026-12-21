@@ -1,79 +1,102 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'">
-  <title>PelicanZoo · 鹈鹕骑车图鉴</title>
-  <meta name="description" content="收集赛博艺术品，记录一代代模型如何学会骑自行车。浏览原件、并排对比作品，或投稿自己的鹈鹕。">
+  <meta name="theme-color" content="#0a3631">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://giscus.app/client.js; style-src 'self' https://giscus.app; frame-src https://giscus.app; img-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>PelicanZoo · An open collection of AI art</title>
+  <meta name="description" content="See how different models draw a pelican riding a bicycle. Compare artwork, explore prompts, and submit your own ride.">
+  <meta name="giscus:backlink" content="">
   <link rel="icon" href="samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png">
   <link rel="stylesheet" href="web/gallery.css">
   <script defer src="dataset/gallery.js"></script>
+  <script defer src="web/ride.js"></script>
   <script defer src="web/gallery.js"></script>
 </head>
 <body>
   <header>
-    <a class="logo" href="./index.html" aria-label="PelicanZoo 首页">
-      <svg viewBox="0 0 60 50" width="54" height="45" aria-hidden="true">
+    <a class="logo" href="./" aria-label="PelicanZoo">
+      <svg viewBox="0 0 58 48" width="48" height="40" aria-hidden="true">
         <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <path fill="#fffdf5" d="M7 43q-7-8 2-20Q19 12 17 9q9-11 18 0l1 10-11 7q-6 9 0 17z"/>
-          <path fill="#ffa333" d="M30 12q20 2 28 10-6 16-20 9-9-5-8-19Z"/>
-          <path d="m31 17 26 5" fill="none"/>
-          <circle cx="25" cy="11" r="1.25"/>
-          <path fill="#ed572d" d="m8 23 15 6-2 6-16-6z"/>
+          <path fill="#ffa333" d="M30 12q20 2 26 10-6 16-18 9-9-5-8-19Z"/>
+          <path d="m31 17 24 5" fill="none"/><circle cx="25" cy="11" r="1.25"/>
+          <path fill="#ff693a" d="m8 23 15 6-2 6-16-6z"/>
         </g>
-      </svg>
-      PelicanZoo
+      </svg>PelicanZoo
     </a>
-    <nav aria-label="导航">
-      <button aria-pressed="true" id="home">馆藏</button>
-      <button aria-pressed="false" id="topics">题库</button>
-      <a href="dataset/results.jsonl" download>数据集 ↓</a>
-      <a href="https://github.com/Richyyyyyyyyy/PelicanZoo/issues/new?template=submission.yml" class="join" target="_blank" rel="noopener noreferrer">我要投稿 ↗</a>
+    <nav>
+      <button aria-pressed="true" id="home" data-zh="逛动物园">Gallery</button>
+      <button aria-pressed="false" id="topics" data-zh="提示词">Prompts</button>
+      <a href="dataset/results.jsonl" download data-zh="数据集 ↓">Dataset ↓</a>
     </nav>
+    <div class="nav-end">
+      <a class="git" aria-label="GitHub" href="https://github.com/Richyyyyyyyyy/PelicanZoo" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6V21c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.7-1.7-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.3 4.4 4.4 0 0 1 .1-3.2s1-.3 3.3 1.2a11.4 11.4 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.5 1.2.2 2.6.1 3.2.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.5c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      </a>
+      <button id="lang" data-zh="EN">中文</button>
+      <a class="join" href="https://github.com/Richyyyyyyyyy/PelicanZoo/issues/new?template=submission.yml" target="_blank" rel="noopener noreferrer" data-zh="＋ 我要投稿">＋ Submit art</a>
+    </div>
   </header>
   <main>
-    <section class="intro">
-      <div>
-        <h1>鹈鹕骑车<span>图鉴</span></h1>
-        <p>收集赛博艺术品，给每一代模型留一张骑行照。</p>
+    <section class="hero">
+      <div class="welcome">
+        <div class="kicker"><i></i> <span data-zh="开放馆藏  /  模型观察站">OPEN ARCHIVE &nbsp;/&nbsp; AI ART</span></div>
+        <h1>Pelican<span>Zoo</span></h1>
+        <p data-zh="同一道题，不同的模型。来看看这群鹈鹕，究竟有几只学会了骑自行车。">One prompt, many models. How many of these pelicans can actually ride a bike?</p>
+        <dl class="stats">
+          <div><dt data-zh="件藏品">Works</dt><dd id="total">–</dd></div>
+          <div><dt data-zh="个模型">Models</dt><dd id="models">–</dd></div>
+          <div><dt data-zh="条提示词">Prompts</dt><dd id="count">–</dd></div>
+        </dl>
       </div>
-      <dl class="stats">
-        <div><dt>馆藏记录</dt><dd id="total">–</dd></div>
-        <div><dt>基准尝试</dt><dd id="runs">–</dd></div>
-        <div><dt>开放题目</dt><dd id="count">–</dd></div>
-      </dl>
+      <div id="habitat" aria-hidden="true"></div>
+      <div class="ride-tools">
+        <button id="motion" aria-label="Pause animation">Ⅱ</button>
+        <button id="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0Zm-2 3h20M12 4v4m-2-4h4M8 13q1-2 3-2"/></svg><span data-zh="叮铃！">Ring bell</span></button>
+      </div>
     </section>
     <section id="gallery">
-      <div class="controls">
-        <div class="filters">
-          <select id="subject" aria-label="按题目筛选"><option value="">全部题目</option></select>
-          <select id="track" aria-label="按轨道筛选"><option value="">全部轨道</option></select>
-          <input id="query" type="search" placeholder="搜模型、供应商、作者…" aria-label="搜索馆藏">
-        </div>
-        <button id="compare" disabled>并排看 · 0 / 2</button>
+      <div class="section-title">
+        <h2 data-zh="动物园图鉴">The collection</h2>
+        <output id="found"></output>
+        <button id="shuffle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg><span data-zh="随机探访">Surprise me</span></button>
       </div>
-      <button id="clear" hidden>清除对比选择</button>
+      <div class="controls">
+        <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search"></label>
+        <select id="medium" aria-label="Format"></select>
+        <select id="subject" aria-label="Prompt"></select>
+        <select id="track" aria-label="Track"></select>
+        <select id="route" aria-label="Routing"></select>
+        <button id="compare" disabled></button>
+      </div>
+      <div class="selections"><button id="clear" hidden data-zh="清除对比选择">Clear comparison</button></div>
       <div class="grid" id="cards" aria-live="polite"></div>
       <div class="empty" id="empty" hidden>
-        <h2>这辆车还在等骑手。</h2>
-        <button id="reset">清除筛选</button>
+        <h2 data-zh="这辆车还在等骑手。">Still waiting for a rider.</h2>
+        <button id="reset" data-zh="清除筛选">Clear filters</button>
       </div>
     </section>
     <section id="questions" hidden>
-      <h2>鹈鹕主馆</h2>
-      <p>双轨使用完全相同的题面。点击复制，不附加换行。</p>
+      <div class="section-title"><h2 data-zh="鹈鹕主馆">Pelican prompts</h2></div>
+      <p data-zh="点击复制完整原文。语言和版本各自独立，别把不同题面的成绩混在一起。">Copy the exact text. Compare runs within the same language and version.</p>
       <div id="pelican"></div>
-      <h2>趣味番外</h2>
-      <p>开心就好，欢迎自由改编。</p>
+      <div class="section-title"><h2 data-zh="趣味番外">Just for fun</h2></div>
       <div id="playground"></div>
     </section>
-    <noscript>开启 JavaScript 浏览画廊，或直接浏览 samples 目录。</noscript>
+    <noscript>Enable JavaScript to browse PelicanZoo. 开启 JavaScript 浏览画廊。</noscript>
   </main>
-  <footer><b><a href="https://github.com/Richyyyyyyyyy/PelicanZoo">PelicanZoo · GitHub ↗</a></b><span>本站只展示静态预览。下载原件后，请先审查代码。</span></footer>
-  <dialog aria-label="作品档案">
-    <form method="dialog"><button aria-label="关闭">关闭 ×</button></form>
+  <footer><a href="https://github.com/Richyyyyyyyyy/PelicanZoo"><b>PelicanZoo ↗</b></a><span data-zh="展柜使用静态预览。下载原件后，请先审查代码。">Static previews only. Inspect downloaded code before running it.</span></footer>
+  <dialog aria-label="Artwork">
+    <form method="dialog"><span id="sheet"></span><button id="close" data-zh="关闭 ×">Close ×</button></form>
     <div id="details"></div>
+    <section id="discussion" hidden>
+      <h2 data-zh="留下脚印">Leave a footprint</h2>
+      <p data-zh="登录 GitHub 给这件作品点赞或留言。">Sign in with GitHub to react or comment on this artwork.</p>
+      <div class="giscus"></div>
+      <a href="https://github.com/Richyyyyyyyyy/PelicanZoo/discussions" target="_blank" rel="noopener" data-zh="前往 GitHub 讨论区 ↗">GitHub Discussions ↗</a>
+    </section>
   </dialog>
 </body>
 </html>

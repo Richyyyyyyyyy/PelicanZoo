@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>鹈鹕骑自行车</title>
+<style>
+:root{color-scheme:light;--sky:#bfe9ff;--sun:#ffd76b;--ink:#17324d;--road:#4f6b7a;--grass:#8fcf7b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(#dff6ff,#f8fdff);font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);display:grid;place-items:center;min-height:100vh;padding:20px}
+.scene{width:min(1000px,100%);aspect-ratio:16/10;background:var(--sky);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #17324d22;position:relative}
+svg{display:block;width:100%;height:100%}.title{position:absolute;left:26px;top:20px;font-size:clamp(18px,3vw,30px);font-weight:700;letter-spacing:.08em;text-shadow:0 2px 0 #ffffff99}.hint{position:absolute;right:26px;top:25px;font-size:12px;background:#ffffff99;padding:7px 10px;border-radius:99px}
+#pelican{animation:bob 1.2s ease-in-out infinite}#bike{animation:roll 1.2s linear infinite;transform-origin:500px 350px}.wing{animation:flap 1.2s ease-in-out infinite;transform-origin:440px 220px}.cloud{animation:drift 18s linear infinite}.cloud.slow{animation-duration:25s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes flap{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-10deg)}}@keyframes roll{to{transform:translateX(38px)}}@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(1000px)}}
+@media (prefers-reduced-motion:reduce){#pelican,#bike,.wing,.cloud{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="一只鹈鹕骑着自行车穿过海边小路的2D动画">
+<div class="title">鹈鹕的海风单车</div><div class="hint">SVG 2D 动画</div>
+<svg viewBox="0 0 1000 625" role="img" aria-labelledby="t d">
+<title id="t">鹈鹕骑自行车</title><desc id="d">鹈鹕踩着自行车沿海边小路前进，车轮旋转，翅膀轻轻扇动。</desc>
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9be4f7"/><stop offset="1" stop-color="#59bdd8"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe8a4"/><stop offset="1" stop-color="#f5bd67"/></linearGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1000" height="625" fill="#bfe9ff"/><circle cx="850" cy="100" r="48" fill="#ffd76b" opacity=".85"/>
+<g class="cloud" fill="#fff" opacity=".8"><ellipse cx="150" cy="120" rx="70" ry="24"/><ellipse cx="215" cy="113" rx="45" ry="30"/><ellipse cx="270" cy="124" rx="58" ry="22"/></g>
+<g class="cloud slow" fill="#fff" opacity=".55"><ellipse cx="670" cy="170" rx="65" ry="18"/><ellipse cx="735" cy="164" rx="38" ry="25"/><ellipse cx="778" cy="172" rx="48" ry="17"/></g>
+<path d="M0 300 Q180 250 360 305 T720 295 T1000 300 V430 H0Z" fill="url(#sea)"/>
+<path d="M0 385 Q170 350 340 390 T680 380 T1000 390 V625 H0Z" fill="url(#sand)"/>
+<path d="M0 495 Q240 450 500 500 T1000 490 V625 H0Z" fill="#6e9b74" opacity=".5"/>
+<path d="M0 540 Q220 500 470 535 T1000 520" fill="none" stroke="#4f6b7a" stroke-width="42" stroke-linecap="round"/>
+<path d="M0 540 Q220 500 470 535 T1000 520" fill="none" stroke="#dbe8e8" stroke-width="4" stroke-dasharray="18 18" opacity=".9"/>
+<ellipse cx="510" cy="492" rx="175" ry="22" fill="#17324d" opacity=".16" filter="url(#shadow)"/>
+<g id="bike" fill="none" stroke="#17324d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="390" cy="470" r="70" fill="#eaf8ff" stroke="#2e6f85"/><circle cx="650" cy="470" r="70" fill="#eaf8ff" stroke="#2e6f85"/>
+<path d="M390 470 L490 355 L650 470 L540 470 Z" stroke="#ef6d5b"/><path d="M490 355 L540 470 M490 355 L450 330 M540 470 L570 400"/><path d="M450 330 h-32 M570 400 h32"/>
+<circle cx="540" cy="470" r="14" fill="#ffd76b"/><path d="M540 470 l-34 24 M540 470 l30 25"/>
+</g>
+<g id="pelican">
+<ellipse cx="505" cy="305" rx="85" ry="98" fill="#f5f7f4" stroke="#17324d" stroke-width="6"/>
+<ellipse class="wing" cx="440" cy="300" rx="32" ry="86" fill="#d6e4e6" stroke="#17324d" stroke-width="6" transform="rotate(20 440 300)"/>
+<path d="M560 275 Q620 286 660 320 Q617 335 565 316Z" fill="#ffd76b" stroke="#17324d" stroke-width="6"/>
+<path d="M615 297 Q681 315 642 352 Q590 334 563 313Z" fill="#ffad58" stroke="#17324d" stroke-width="5"/>
+<circle cx="558" cy="240" r="44" fill="#f5f7f4" stroke="#17324d" stroke-width="6"/><circle cx="572" cy="233" r="7" fill="#17324d"/><path d="M545 258 Q560 268 577 258" fill="none" stroke="#ef6d5b" stroke-width="4"/>
+<path d="M470 381 Q500 400 530 382" fill="none" stroke="#ef6d5b" stroke-width="6"/>
+<path d="M470 382 L452 430 M530 382 L552 430" stroke="#ef6d5b" stroke-width="8"/>
+<path d="M452 430 l-22 15 M552 430 l22 15" stroke="#17324d" stroke-width="6"/>
+</g>
+<g fill="#f4c95d" opacity=".8"><circle cx="105" cy="455" r="5"/><circle cx="145" cy="430" r="3"/><circle cx="870" cy="450" r="4"/><circle cx="920" cy="420" r="3"/></g>
+</svg></main>
+</body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕的海岸骑行</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#253f43;font-family:ui-sans-serif,system-ui,"Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:30px}main{width:min(1100px,100%)}header{display:flex;justify-content:space-between;align-items:end;margin:0 4px 24px}.eyebrow{font-size:11px;letter-spacing:4px;color:#648783;font-weight:700}h1{font-size:clamp(25px,4vw,43px);font-weight:650;letter-spacing:2px;margin:10px 0 0}header p{font-size:13px;color:#6f827b;margin:0 0 5px}.scene{border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #254e4012;background:#deeee6;position:relative}svg{display:block;width:100%;height:auto}.caption{position:absolute;top:26px;left:30px;font-size:11px;letter-spacing:3px;color:#5a8a84}.controls{display:flex;align-items:center;gap:20px;margin-top:22px;font-size:12px;color:#627b76}button{border:1px solid #bdcec5;background:transparent;border-radius:30px;color:#294e49;padding:11px 22px;cursor:pointer;font:inherit}button:hover{background:#e5eade}label{display:flex;align-items:center;gap:12px}input{width:110px;accent-color:#287f78}.note{margin-left:auto;letter-spacing:2px;font-size:10px}button:focus-visible,input:focus-visible{outline:3px solid #eebf68;outline-offset:4px}@media(max-width:600px){body{padding:18px}header p,.note{display:none}.caption{top:16px;left:18px;font-size:9px}.controls{gap:12px}input{width:85px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">LITTLE COASTAL JOURNEYS · 01</div><h1>鹈鹕的海岸骑行</h1></div><p>海风刚好，慢慢向前。</p></header>
+<div class="scene"><div class="caption">沿着海岸，追一阵风 / COASTAL RIDE</div>
+<svg viewBox="0 0 1100 650" role="img" aria-labelledby="title desc"><title id="title">骑自行车的鹈鹕</title><desc id="desc">一只白色鹈鹕骑着绿色自行车，双脚交替踩踏，车轮旋转，海岸风景向后移动。</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dceee8"/><stop offset="1" stop-color="#f6f0d9"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9bcac0"/><stop offset="1" stop-color="#c9ded0"/></linearGradient>
+ <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#f7c45d"/><stop offset="1" stop-color="#eaa04b"/></linearGradient>
+ <g id="cloud" fill="#fffdf1" opacity=".65"><path d="M0 20Q5 3 25 10Q35-12 58 4Q79-3 88 16Q108 14 113 25H0Z"/></g>
+ <g id="grass" fill="none" stroke="#7c9c76" stroke-width="3" stroke-linecap="round"><path d="M0 0q-1-17-9-22M0 0q4-23 14-29M0 0q13-11 20-10"/></g>
+ <g id="wheel"><circle r="76" fill="#eff1df" fill-opacity=".6" stroke="#314e50" stroke-width="10"/><circle r="67" fill="none" stroke="#b5c5b7" stroke-width="2"/><g stroke="#8ca6a0" stroke-width="1.6"><path d="M-66 0H66M0-66V66M-46.67-46.67l93.34 93.34M-46.67 46.67l93.34-93.34M-25.26-60.98l50.52 121.96M-60.98-25.26l121.96 50.52M-60.98 25.26l121.96-50.52M-25.26 60.98l50.52-121.96"/></g><circle r="8" fill="#e6b15e"/><path d="M-15-73q15-3 30 0" fill="none" stroke="#f8f1dc" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1100v650H0z"/>
+<circle cx="870" cy="130" r="52" fill="#f9da8b"/><circle cx="870" cy="130" r="67" fill="none" stroke="#f9e8b6" stroke-width="1"/>
+<g id="clouds"><use href="#cloud" x="140" y="115"/><use href="#cloud" x="580" y="75" transform="scale(1.2)"/><use href="#cloud" x="1020" y="185"/></g>
+<path d="M0 320Q130 260 260 304T520 300T790 303T1100 280V400H0Z" fill="#b3d0c2"/>
+<path d="M0 344Q160 315 350 343T680 333T1100 325V496H0Z" fill="url(#sea)"/>
+<g id="waves" fill="none" stroke="#ecf1d9" stroke-width="2" opacity=".65"><path d="M50 375h65m95 35h110m140-38h92m75 60h80m150-50h90m65 28h70M-120 436h87M300 452h60M800 456h120"/></g>
+<path d="M0 478Q210 447 420 477T810 475T1100 461V650H0Z" fill="#e4d6ae"/>
+<path d="M0 516Q340 500 600 518T1100 512V650H0Z" fill="#f0e5c9"/>
+<path d="M0 558H1100" stroke="#d6c7a3" stroke-width="2"/>
+<g id="road" stroke="#d0bf9b" stroke-width="3" stroke-linecap="round"><path d="M20 588h38M110 610h18M160 574h12"/></g>
+<g id="plants"><use href="#grass" x="120" y="521"/><use href="#grass" x="940" y="512"/><use href="#grass" x="1030" y="631"/><use href="#grass" x="320" y="642"/></g>
+<ellipse cx="558" cy="553" rx="233" ry="15" fill="#667c64" opacity=".13"/>
+<g id="rider">
+ <!-- Far leg sits behind the bicycle. -->
+ <path id="farLeg" fill="none" stroke="#bc803e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="farFoot" fill="#d49b4d" stroke="#ac793d" stroke-width="2"/>
+ <g transform="translate(391 474)"><g id="rearWheel"><use href="#wheel"/></g></g>
+ <g transform="translate(731 474)"><g id="frontWheel"><use href="#wheel"/></g></g>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M318 456a77 77 0 0 1 145-17M659 437a79 79 0 0 1 145 20" stroke="#eee6cf" stroke-width="8"/>
+ <path d="M391 474L483 355L543 474H391L665 362L543 474M483 355L665 362M648 325L731 474" stroke="#287f78" stroke-width="10"/>
+ <path d="M483 355L474 328M648 325L637 299L664 282L693 282" stroke="#4c6763" stroke-width="7"/>
+ <path d="M680 282h22" stroke="#334d4c" stroke-width="10"/>
+ <path d="M449 326q23-10 51-1" stroke="#574e40" stroke-width="13"/>
+ <path d="M391 474L543 459a16 16 0 0 1 0 31L391 484Z" stroke="#8a9d8c" stroke-width="2"/>
+ </g>
+ <circle cx="543" cy="474" r="21" fill="#f0e6c9" stroke="#527d70" stroke-width="5"/>
+ <g id="crank" stroke="#526862" stroke-width="6" stroke-linecap="round"><path d="M-30 0H30"/><circle r="5" fill="#eab564" stroke="none"/></g>
+ <!-- Tail, body, curved neck and oversized pelican bill. -->
+ <path d="M449 280L389 247L412 285L384 276Q409 312 451 313" fill="#e5e6d8" stroke="#566b60" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M440 269Q466 240 512 249Q541 249 550 220L551 181Q546 142 573 137Q602 132 609 158Q613 180 596 204L590 249Q584 292 549 319Q515 343 468 323Q441 310 440 269Z" fill="#fffbed" stroke="#566b60" stroke-width="3"/>
+ <path d="M580 198Q570 245 578 257Q556 297 531 308Q486 323 461 301Q490 340 540 318Q587 296 590 249L596 204Z" fill="#dce1d2"/>
+ <path d="M600 165Q644 166 721 186Q733 191 724 196L602 194Q586 186 600 165Z" fill="url(#beak)" stroke="#916c38" stroke-width="2.5"/>
+ <path d="M602 190L724 194Q674 240 634 224Q614 214 602 190Z" fill="#efd084" stroke="#916c38" stroke-width="2.5"/>
+ <path d="M610 196Q654 215 706 198" fill="none" stroke="#e2b769" stroke-width="2"/>
+ <circle cx="590" cy="160" r="10" fill="#eeddb0"/><circle cx="592" cy="160" r="5" fill="#293f40"/><circle cx="593.5" cy="158.5" r="1.6" fill="white"/>
+ <path d="M559 143l-11-9m18 7-4-12" stroke="#566b60" stroke-width="3" stroke-linecap="round"/>
+ <!-- Scarf streams in the breeze. -->
+ <path id="scarfTail" d="M576 224Q550 211 518 223L491 214L501 238Q546 233 574 240Z" fill="#d97855"/>
+ <path d="M551 214q18 14 41 7l-2 14q-20 8-40-7Z" fill="#e88c63" stroke="#b7674c" stroke-width="2"/>
+ <path d="M486 265Q514 254 544 277L604 299L676 284Q688 283 687 292Q652 318 608 316L541 304Q506 305 484 286" fill="#f4f1e1" stroke="#566b60" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M492 279Q513 291 536 289M500 287q19 12 40 10" fill="none" stroke="#c8d0bf" stroke-width="2" stroke-linecap="round"/>
+ <path id="nearLeg" fill="none" stroke="#e8b256" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="nearFoot" fill="#edbb63" stroke="#a77d40" stroke-width="2.5" stroke-linejoin="round"/>
+ <g id="pedalNear"><path d="M-15 0H15" stroke="#354f4b" stroke-width="7" stroke-linecap="round"/></g><g id="pedalFar"><path d="M-14 0H14" stroke="#354f4b" stroke-width="6" stroke-linecap="round"/></g>
+</g>
+<g fill="none" stroke="#68938c" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M318 223h48m-69 15h38m-5 95h44"/></g>
+<text x="1047" y="615" text-anchor="end" fill="#9c997a" font-family="monospace" font-size="11" letter-spacing="3">TAKE IT SLOW.</text>
+</svg></div>
+<div class="controls"><button id="toggle" type="button" aria-pressed="false">Ⅱ 暂停骑行</button><label>骑行速度 <input id="speed" aria-label="骑行速度" type="range" min="0.3" max="2" value="1" step="0.1"><span id="rate">1.0×</span></label><span class="note">一只鹈鹕 · 一辆单车 · 一路海风</span></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=null;
+function leg(id,foot,angle,hip){const x=543+30*Math.cos(angle),y=474+30*Math.sin(angle),dx=x-hip[0],dy=y-hip[1],d=Math.hypot(dx,dy),a=100,b=100,k=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-k*k)),kx=hip[0]+k*dx/d+h*dy/d,ky=hip[1]+k*dy/d-h*dx/d;$(id).setAttribute('d',`M${hip[0]} ${hip[1]}L${kx} ${ky}L${x} ${y-5}`);$(foot).setAttribute('d',`M${x-5} ${y-10}Q${x+8} ${y-10} ${x+19} ${y-3}L${x+22} ${y+1}H${x-11}Z`);return [x,y+3]}
+function render(){let a=t*3.1;for(const id of ['rearWheel','frontWheel'])$(id).setAttribute('transform',`rotate(${a*180/Math.PI})`);$('crank').setAttribute('transform',`translate(543 474) rotate(${a*180/Math.PI})`);let far=leg('farLeg','farFoot',a+Math.PI,[496,316]),near=leg('nearLeg','nearFoot',a,[517,317]);$('pedalNear').setAttribute('transform',`translate(${near})`);$('pedalFar').setAttribute('transform',`translate(${far})`);$('scarfTail').setAttribute('transform',`rotate(${Math.sin(a*2)*3} 574 230)`);$('clouds').setAttribute('transform',`translate(${-t*8%1250} 0)`);$('waves').setAttribute('transform',`translate(${-t*22%180} 0)`);$('road').setAttribute('transform',`translate(${-t*110%190} 0)`);$('plants').setAttribute('transform',`translate(${-t*110%1250} 0)`)}
+// Duplicate scenery at a complete loop interval for a seamless journey.
+for(const [id,period] of [['clouds',1250],['plants',1250],['road',190],['waves',180]]){const g=$(id);if(id==='road'||id==='waves'){const original=g.innerHTML;for(let i=1;i<=7;i++)g.insertAdjacentHTML('beforeend',`<g transform="translate(${i*period} 0)">${original}</g>`)}else{g.insertAdjacentHTML('beforeend',`<g transform="translate(${period} 0)">${g.innerHTML}</g>`)}}
+function button(){$('toggle').textContent=running?'Ⅱ 暂停骑行':'▶ 继续骑行';$('toggle').setAttribute('aria-pressed',String(!running))}$('toggle').onclick=()=>{running=!running;button()};$('speed').oninput=()=>{$('rate').textContent=Number($('speed').value).toFixed(1)+'×'};function frame(now){if(last!==null&&running)t+=Math.min((now-last)/1000,.05)*Number($('speed').value);last=now;render();requestAnimationFrame(frame)}button();render();requestAnimationFrame(frame);
+</script></body></html>
+

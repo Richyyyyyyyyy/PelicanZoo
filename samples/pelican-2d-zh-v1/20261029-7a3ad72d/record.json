@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261029-7a3ad72d",
+  "title": "鹈鹕，出发！",
+  "title_en": "Off We Go",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-29T14:49:32.494Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.164.0-alpha.11.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 430361
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 17430,
+    "sha256": "7a3ad72d93e5d1edbb5a1ee56ef528fa822bed8b4c2198b0c0f3bf4f5a26a9bb"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 136092,
+    "sha256": "9d2e2ca3763c758ab04405494e7306813c6f322ad6d8ccc96a83f221095967da"
+  }
+}

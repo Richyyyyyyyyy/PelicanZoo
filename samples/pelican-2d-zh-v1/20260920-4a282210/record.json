@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20260920-4a282210",
+  "title": "鹈鹕骑自行车",
+  "title_en": "A Delicate Balance",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-20T14:41:16.204Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.155.0-alpha.9.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 282554,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。  \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7185,
+    "sha256": "4a282210a4122a827d4d486fa47155018bba9d9fee5d0070ff944c4a079ba29b"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 92219,
+    "sha256": "40d54a62b10d7b523e7a9a902b6fdb4471097db33ac2715538fd3436b22bb139"
+  }
+}

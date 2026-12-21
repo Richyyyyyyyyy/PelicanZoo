@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261128-655cef92",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Two Loose Wheels",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T13:16:21.496Z",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 383068,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7343,
+    "sha256": "655cef920003c1ea76e8b35b1fd9c8e947d3ff315a03cd74fea480478745bfb0"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 209896,
+    "sha256": "890d8489605f4f6b62786473551535f067fc5d6a1c584f00967039a90c24f4ab"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "20260924-f1611d4b",
+  "title": "迎风的海岸",
+  "title_en": "Above the Bay",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-image-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-24T12:33:45.520Z",
+    "duration_ms": 351110,
+    "model": {
+      "id": "gpt-image-2.5-sunburst",
+      "provider": null,
+      "resolved_id": null
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "version": "0.155.0-alpha.16.4",
+      "version_source": "cli_version",
+      "publisher": "OpenAI"
+    }
+  },
+  "notes": "Original 1672 × 941 output, before enlargement. The client requested a pelican riding a bicycle in 16:9. The complete prompt is unavailable. Timing covers the agent turn including post-processing.",
+  "artifact": {
+    "file": "original.png",
+    "bytes": 2419928,
+    "sha256": "f1611d4b1771ddc538940be81cafbb885dcc9c4bf994ffb1ace7ca623c97f23d"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 832681,
+    "sha256": "529a35ddff43a293b59be422dbf1b651744bb29acd56a6f3e49b71bf30b130f0"
+  }
+}

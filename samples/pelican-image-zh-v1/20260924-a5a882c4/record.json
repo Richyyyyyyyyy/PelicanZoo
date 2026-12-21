@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "20260924-a5a882c4",
+  "title": "弯道前方",
+  "title_en": "The Coastal Bend",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-image-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-24T12:31:13.383Z",
+    "duration_ms": 564838,
+    "model": {
+      "id": "gpt-image-2.5-sunburst",
+      "provider": null,
+      "resolved_id": null
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "version": "0.155.0-alpha.16.4",
+      "version_source": "cli_version",
+      "publisher": "OpenAI"
+    }
+  },
+  "notes": "Original 1672 × 941 output, before enlargement. The client requested a pelican riding a bicycle in 16:9. The complete prompt is unavailable. Timing covers the agent turn including post-processing.",
+  "artifact": {
+    "file": "original.png",
+    "bytes": 2159383,
+    "sha256": "a5a882c439e434d570491b36aec7a36f1b9ebcd620984a319ec484cffb81d79f"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 748446,
+    "sha256": "2dd106d00e8ca107a01aea2c3fbd1ca1b601ba21463dad3dff8f770dd4f8d89e"
+  }
+}

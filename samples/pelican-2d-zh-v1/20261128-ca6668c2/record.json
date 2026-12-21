@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261128-ca6668c2",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Night Shift",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T12:55:53.699Z",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "notes": "Session interrupted after the file was written. Final duration unavailable.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 12565,
+    "sha256": "ca6668c28122b5ec2ace6fb106ba360fb4abbc531add64b1be3cb2f687073694"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 212722,
+    "sha256": "707129f59767f55721c018edb5ae9c4a3791de8182c547a6a4ab0794a2e4f9e1"
+  }
+}

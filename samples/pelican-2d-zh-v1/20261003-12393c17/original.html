@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>鹈鹕骑自行车 · SVG 2D 动画</title>
+<style>
+  :root { color-scheme: light; --ink:#18324a; --cream:#fff7e7; --sky:#bfe9f5; --grass:#6fb46b; --sun:#ffd46b; }
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;background:linear-gradient(#a8dff0,#f8f1dc 68%);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px}
+  .scene{width:min(980px,100%);background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.65);border-radius:24px;padding:18px 18px 14px;box-shadow:0 22px 60px rgba(34,83,105,.18);backdrop-filter:blur(5px)}
+  header{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:4px 8px 12px} h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:.04em} .hint{font-size:13px;opacity:.72}
+  .stage{position:relative;overflow:hidden;border-radius:18px;background:#bfe9f5;border:2px solid rgba(24,50,74,.12)}
+  svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .controls{display:flex;align-items:center;gap:10px;padding:12px 8px 2px;flex-wrap:wrap}button{border:0;border-radius:999px;padding:9px 15px;background:#18324a;color:#fff;font:inherit;cursor:pointer}button.secondary{background:rgba(24,50,74,.12);color:var(--ink)}label{font-size:13px;display:flex;align-items:center;gap:8px}.speed{width:120px}
+  .cloud{fill:#fff;opacity:.72}.outline{stroke:#18324a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:#18324a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}.wheel{fill:none;stroke:#18324a;stroke-width:6}.spoke{stroke:#5c8aa0;stroke-width:2}.pelican{transform-box:fill-box;transform-origin:center bottom;animation:bodyBob 1s ease-in-out infinite}.leg{transform-box:fill-box;transform-origin:top center;animation:pedal 1s linear infinite}.leg.back{animation-delay:-.5s}.wing{transform-box:fill-box;transform-origin:bottom left;animation:wing 1s ease-in-out infinite}.wheelSpin{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}.roadDash{animation:road 1.2s linear infinite}.feather{animation:feather 1s ease-in-out infinite}
+  .paused *{animation-play-state:paused!important}
+  @keyframes bodyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}} @keyframes pedal{0%{transform:rotate(20deg)}50%{transform:rotate(-35deg)}100%{transform:rotate(20deg)}} @keyframes wing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-12deg)}} @keyframes spin{to{transform:rotate(360deg)}} @keyframes road{to{transform:translateX(-90px)}} @keyframes feather{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="鹈鹕骑自行车 SVG 动画">
+<header><h1>鹈鹕骑自行车</h1><div class="hint">SVG 2D 循环动画 · 点击暂停或调整速度</div></header>
+<div class="stage" id="stage">
+<svg viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">一只鹈鹕骑着自行车沿海边前进</title><desc id="desc">鹈鹕踩动脚踏，翅膀轻摆，自行车轮子旋转，背景云朵和道路虚线移动。</desc>
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9f0f8"/><stop offset="1" stop-color="#9bd5e3"/></linearGradient><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e8ba"/><stop offset="1" stop-color="#e9c981"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#sea)"/><circle cx="815" cy="105" r="48" fill="#ffd46b" opacity=".9"/>
+<g class="cloud"><path d="M100 120c18-31 58-33 78-5 24-16 62 0 64 31H75c-3-16 7-26 25-26z"/><path d="M660 78c13-23 43-25 59-3 20-12 49 0 51 25h-125c-2-12 5-22 15-22z"/></g>
+<path d="M0 320 Q160 280 310 318 T650 314 T960 310 V540 H0Z" fill="url(#sand)"/><path d="M0 382 H960" stroke="#c6a45b" stroke-width="5" opacity=".65"/>
+<g opacity=".65" fill="none" stroke="#6aa46d" stroke-width="5"><path d="M70 385q-8-30 2-48M78 385q13-28 31-38M180 386q-7-24 2-44M188 386q17-24 30-28M870 387q-8-26 0-45M878 387q15-22 28-28"/></g>
+<g class="roadDash" stroke="#9a7a42" stroke-width="7" stroke-linecap="round"><path d="M20 460h65M145 460h65M270 460h65M395 460h65M520 460h65M645 460h65M770 460h65M895 460h65"/></g>
+<!-- bicycle -->
+<g class="wheelSpin"><circle class="wheel" cx="345" cy="404" r="62"/><path class="spoke" d="M345 342v124M283 404h124M301 360l88 88M389 360l-88 88"/></g>
+<g class="wheelSpin"><circle class="wheel" cx="610" cy="404" r="62"/><path class="spoke" d="M610 342v124M548 404h124M566 360l88 88M654 360l-88 88"/></g>
+<path class="thin" d="M345 404l92-72 76 72h-168l92-72 18 72M513 332h72l25 72M585 332l-7-35M568 297h37"/>
+<circle cx="437" cy="404" r="11" fill="#ffd46b" class="outline"/><path class="thin" d="M437 404l-30-21M437 404l29 20"/>
+<!-- pelican -->
+<g class="pelican">
+ <ellipse cx="482" cy="228" rx="92" ry="112" fill="#f4f0e6" class="outline"/>
+ <path d="M430 198q-2-77 60-99 62 19 58 91-9 68-63 68-50-4-55-60z" fill="#fffaf0" class="outline"/>
+ <path d="M486 112q41 7 54 45-26-12-54-2z" fill="#e4ddd0"/>
+ <ellipse cx="504" cy="145" rx="8" ry="11" fill="#18324a"/><circle cx="507" cy="141" r="2.5" fill="#fff"/>
+ <path d="M545 164q68 8 128 42-49 29-127 4z" fill="#f2a95c" class="outline"/>
+ <path d="M545 177q64 11 120 29" stroke="#d27b3f" stroke-width="4" fill="none"/>
+ <path d="M453 250q-34 24-54 75 48-5 85-47z" fill="#d7e0e2" class="outline wing"/>
+ <path d="M471 313l-11 65M523 313l15 65" class="outline leg" fill="none"/>
+ <path d="M459 378l-27 4M536 378l28 4" class="outline" fill="none"/>
+ <path d="M450 178q-18-34-32-45" class="thin feather"/><path d="M461 173q-14-34-18-52" class="thin feather"/>
+</g>
+<g fill="#fff" opacity=".8"><circle cx="120" cy="275" r="4"/><circle cx="145" cy="260" r="3"/><circle cx="805" cy="245" r="4"/></g>
+</svg></div>
+<div class="controls"><button id="toggle" type="button" aria-pressed="false">暂停动画</button><button id="reset" class="secondary" type="button">重新开始</button><label>速度 <input id="speed" class="speed" type="range" min="0.5" max="2" value="1" step="0.1"><output id="speedVal">1.0×</output></label></div>
+</main>
+<script>
+const stage=document.getElementById('stage'),toggle=document.getElementById('toggle'),reset=document.getElementById('reset'),speed=document.getElementById('speed'),speedVal=document.getElementById('speedVal');
+function setSpeed(v){document.documentElement.style.setProperty('--anim-speed',v);document.querySelectorAll('.stage *,.stage .roadDash').forEach(el=>{const d=getComputedStyle(el).animationDuration;if(d&&d!=='0s')el.style.animationDuration=(parseFloat(d)/v)+'s'});speedVal.value=v.toFixed(1)+'×';speedVal.textContent=v.toFixed(1)+'×'}
+toggle.addEventListener('click',()=>{const p=stage.classList.toggle('paused');toggle.textContent=p?'继续动画':'暂停动画';toggle.setAttribute('aria-pressed',String(p))});
+reset.addEventListener('click',()=>{stage.classList.remove('paused');toggle.textContent='暂停动画';toggle.setAttribute('aria-pressed','false');document.querySelectorAll('.stage *').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});setSpeed(parseFloat(speed.value))});
+speed.addEventListener('input',e=>setSpeed(parseFloat(e.target.value)));setSpeed(1);
+</script>
+</body></html>

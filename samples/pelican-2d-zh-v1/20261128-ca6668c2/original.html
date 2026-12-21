@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>鹈鹕骑自行车</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #071525;
+    font-family: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+  }
+  .scene {
+    position: relative;
+    width: min(96vw, 96vh * 1.6, 1120px);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(218, 240, 255, .2);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
+    background: #75c7db;
+  }
+  svg { display: block; width: 100%; height: 100%; }
+  .controls {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(4, 18, 31, .32);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+  }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 12px;
+    color: #f7ffff;
+    background: rgba(255,255,255,.14);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+  }
+  button:hover { background: rgba(255,255,255,.24); }
+  input[type="range"] { width: 92px; accent-color: #f6bb5c; }
+  .controls output { min-width: 3ch; color: #f7ffff; font-size: 12px; text-align: center; }
+  @media (max-width: 520px) {
+    .scene { border-radius: 16px; }
+    .controls { right: 7px; bottom: 7px; gap: 5px; padding: 4px 6px; }
+    button { padding: 5px 8px; }
+    input[type="range"] { width: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="scene" aria-label="鹈鹕骑自行车的 SVG 2D 动画">
+  <svg viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+    <title id="title">鹈鹕骑自行车</title>
+    <desc id="desc">一只戴着黄色头盔的鹈鹕沿着海边道路骑自行车，云朵飘过，车轮和脚踏持续转动。</desc>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4c9fd2" />
+        <stop offset=".58" stop-color="#b7e9e7" />
+        <stop offset="1" stop-color="#f8d993" />
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b9db0" />
+        <stop offset="1" stop-color="#12627f" />
+      </linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#566b75" />
+        <stop offset="1" stop-color="#273a48" />
+      </linearGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffeaa7" stop-opacity=".95" />
+        <stop offset="1" stop-color="#ffd66a" stop-opacity="0" />
+      </radialGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12" /></filter>
+      <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" /><feOffset dy="8" /><feComponentTransfer><feFuncA type="linear" slope=".28" /></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+
+    <rect width="1120" height="700" fill="url(#sky)" />
+    <circle cx="866" cy="140" r="170" fill="url(#sun)" filter="url(#soft)" />
+    <circle cx="866" cy="140" r="42" fill="#ffe59a" opacity=".85" />
+
+    <g class="cloud" transform="translate(240 0)" opacity=".72" fill="#fffdf3">
+      <path d="M-80 146c36-28 79-24 103 4 18-52 102-50 113 5 58-20 99 13 95 55H-80z" />
+    </g>
+    <g class="cloud" transform="translate(1040 0)" opacity=".48" fill="#fffdf3">
+      <path d="M-100 260c26-22 61-19 80 5 18-39 77-39 90 5 51-15 84 12 81 43h-251z" />
+    </g>
+    <g class="cloud" transform="translate(680 0)" opacity=".55" fill="#fffdf3">
+      <path d="M-160 92c24-24 67-23 86 5 18-44 84-43 95 5 39-14 79 8 78 43h-259z" />
+    </g>
+
+    <path d="M0 335 Q115 300 238 336 T485 326 T726 342 T965 324 T1120 340 L1120 507H0Z" fill="url(#sea)" />
+    <path d="M0 363 Q130 337 260 366 T505 355 T760 371 T1010 352 T1120 366" fill="none" stroke="#82d5d5" stroke-width="4" opacity=".7" />
+    <path d="M0 399 Q150 378 300 400 T580 393 T845 404 T1120 394" fill="none" stroke="#9ce4de" stroke-width="3" opacity=".45" />
+    <path d="M0 462 Q180 430 336 465 T670 452 T931 463 T1120 450 L1120 519H0Z" fill="#d9bd76" />
+    <path d="M0 486 Q160 458 342 490 T655 480 T903 491 T1120 477 L1120 537H0Z" fill="#e8cc83" />
+
+    <g opacity=".42" stroke="#fff4c7" stroke-width="3">
+      <path d="M78 436 l18-9 18 9"/><path d="M178 411 l14-7 14 7"/><path d="M1000 426 l18-9 18 9"/><path d="M939 395 l15-7 15 7"/>
+    </g>
+
+    <path d="M0 507 H1120 V700 H0Z" fill="url(#road)" />
+    <path d="M0 529 H1120" stroke="#8196a0" stroke-width="3" opacity=".5" />
+    <path d="M0 676 H1120" stroke="#1b2b38" stroke-width="7" opacity=".55" />
+    <path id="lane" d="M-234 613H1354" stroke="#e4c873" stroke-width="7" stroke-linecap="round" stroke-dasharray="128 106" opacity=".95" />
+
+    <g filter="url(#shadow)">
+      <ellipse cx="550" cy="610" rx="266" ry="26" fill="#0b2332" opacity=".42" />
+      <g fill="none" stroke="#162a39" stroke-width="9">
+        <circle cx="392" cy="554" r="78" fill="#aecbd0" stroke="#152837" />
+        <circle cx="696" cy="554" r="78" fill="#aecbd0" stroke="#152837" />
+      </g>
+      <g fill="none" stroke="#6c8a96" stroke-width="3" opacity=".9">
+        <path class="wheel" d="M392 482v144M320 554h144M341 503l102 102M341 605l102-102" />
+        <path class="wheel" d="M696 482v144M624 554h144M645 503l102 102M645 605l102-102" />
+      </g>
+      <path id="far-leg" d="M555 453L580 494L518 555" fill="none" stroke="#b16b39" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <g fill="none" stroke="#e7b64e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M392 554L500 486L638 486L548 555L392 554M500 486L548 555M638 486L696 554M500 486L493 458M638 486L625 450H655" />
+      </g>
+      <path d="M479 458h33M642 450h18" fill="none" stroke="#203745" stroke-width="8" stroke-linecap="round" />
+      <g transform="translate(548 555)">
+        <circle r="22" fill="#f6c65d" stroke="#1d3340" stroke-width="5" />
+        <path id="crank" d="M-29 0H29" stroke="#1d3340" stroke-width="6" stroke-linecap="round" />
+      </g>
+      <path id="pedals" d="M510 555h16M569 555h16" stroke="#1d3340" stroke-width="7" stroke-linecap="round" />
+
+      <path id="near-leg" d="M532 447L578 501L577 550" fill="none" stroke="#ee9d4e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="foot" d="M571 550h18" stroke="#e9a358" stroke-width="9" stroke-linecap="round" />
+      <g id="rider" transform="translate(0 -33)">
+        <path d="M493 409Q453 411 429 387Q434 431 484 448Z" fill="#f7edd0" stroke="#5a3d32" stroke-width="6" stroke-linejoin="round" />
+        <path d="M473 386Q486 346 543 351Q544 305 579 308Q624 304 629 357Q632 395 609 434Q587 481 520 483Q466 476 465 428Q463 405 473 386Z" fill="#f0d79a" stroke="#5a3d32" stroke-width="6" />
+        <path d="M497 384 Q520 325 573 332 Q629 339 644 405 Q615 379 584 390 Q548 407 497 384Z" fill="#fff4d2" />
+        <g id="wing">
+          <path d="M505 394Q540 384 554 412Q536 443 490 449Q488 416 505 394Z" fill="#e8c57e" stroke="#5a3d32" stroke-width="5" />
+          <path d="M540 413Q518 433 501 436" fill="none" stroke="#bf985d" stroke-width="4" stroke-linecap="round" />
+        </g>
+        <path d="M541 321 Q567 289 601 311 Q626 328 622 352 L535 351 Q530 336 541 321Z" fill="#f6c65d" stroke="#5a3d32" stroke-width="6" />
+        <path d="M547 329 Q583 306 615 326" fill="none" stroke="#fff2a8" stroke-width="8" stroke-linecap="round" opacity=".8" />
+        <path d="M614 373Q680 371 767 392Q729 435 671 426Q628 420 614 395Z" fill="#efab62" stroke="#5a3d32" stroke-width="6" />
+        <path d="M620 352Q697 357 767 392Q730 406 622 377Z" fill="#f7c76d" stroke="#5a3d32" stroke-width="6" stroke-linejoin="round" />
+        <circle cx="605" cy="356" r="8" fill="#27353a" />
+        <circle cx="608" cy="353" r="2.5" fill="#fff" />
+        <path d="M581 337 Q590 328 600 337" fill="none" stroke="#5a3d32" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <path d="M558 398Q571 453 648 450" fill="none" stroke="#5a3d32" stroke-width="21" stroke-linecap="round" />
+      <path d="M558 398Q571 453 648 450" fill="none" stroke="#f6e5b6" stroke-width="13" stroke-linecap="round" />
+    </g>
+
+    <g transform="translate(90 570)" opacity=".9">
+      <path d="M0 54 Q22-7 44 54 M34 54 Q58-15 82 54 M64 54 Q88-4 110 54" fill="none" stroke="#315f4e" stroke-width="8" stroke-linecap="round" />
+      <path d="M-10 60 Q49 37 120 60" fill="none" stroke="#274b40" stroke-width="5" />
+    </g>
+    <g transform="translate(1000 558)" opacity=".8">
+      <path d="M0 56 Q22-8 44 56 M34 56 Q58-16 82 56" fill="none" stroke="#315f4e" stroke-width="8" stroke-linecap="round" />
+    </g>
+  </svg>
+  <div class="controls">
+    <button id="toggle" type="button">暂停动画</button>
+    <input id="speed" type="range" min="0.5" max="1.8" value="1" step="0.1" aria-label="动画速度">
+    <output id="speed-value" for="speed" aria-hidden="true">1×</output>
+  </div>
+</div>
+<script>
+  const toggle = document.querySelector('#toggle');
+  const speed = document.querySelector('#speed');
+  const speedValue = document.querySelector('#speed-value');
+  const wheels = document.querySelectorAll('.wheel');
+  const clouds = document.querySelectorAll('.cloud');
+  const lane = document.querySelector('#lane');
+  const crank = document.querySelector('#crank');
+  const pedals = document.querySelector('#pedals');
+  const nearLeg = document.querySelector('#near-leg');
+  const farLeg = document.querySelector('#far-leg');
+  const foot = document.querySelector('#foot');
+  const rider = document.querySelector('#rider');
+  const wing = document.querySelector('#wing');
+  const cloudOffsets = [240, 1040, 680];
+  const cloudSpeeds = [25, 18, 13];
+  const wheelCenters = [392, 696];
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rideTime = 0;
+  let lastTimestamp;
+  let frameId;
+
+  function draw(time) {
+    const pedalAngle = time * Math.PI * 2 / 1.24;
+    const wheelAngle = (time * 210 / 78) * 180 / Math.PI;
+    const bounce = 2 * Math.sin(pedalAngle * 2);
+    const dx = 29 * Math.cos(pedalAngle);
+    const dy = 29 * Math.sin(pedalAngle);
+    const nearX = 548 + dx;
+    const nearY = 555 + dy;
+    const farX = 548 - dx;
+    const farY = 555 - dy;
+
+    wheels.forEach((wheel, index) => {
+      wheel.setAttribute('transform', `rotate(${wheelAngle % 360} ${wheelCenters[index]} 554)`);
+    });
+    clouds.forEach((cloud, index) => {
+      const distance = (1440 + cloudOffsets[index] - time * cloudSpeeds[index] % 1440 + 240) % 1440;
+      cloud.setAttribute('transform', `translate(${distance - 240} 0)`);
+    });
+    lane.setAttribute('stroke-dashoffset', (time * 210) % 234);
+    crank.setAttribute('transform', `rotate(${pedalAngle * 180 / Math.PI % 360})`);
+    pedals.setAttribute('d', `M${farX - 8} ${farY}h16M${nearX - 8} ${nearY}h16`);
+    farLeg.setAttribute('d', `M555 ${443 + bounce}L${578 - dx * .35} ${500 - dy * .36}L${farX} ${farY - 4}`);
+    nearLeg.setAttribute('d', `M532 ${441 + bounce}L${580 + dx * .32} ${500 + dy * .38}L${nearX} ${nearY - 5}`);
+    foot.setAttribute('d', `M${nearX - 6} ${nearY - 5}h16`);
+    rider.setAttribute('transform', `translate(0 ${-33 + bounce})`);
+    wing.setAttribute('transform', `rotate(${3 * Math.sin(pedalAngle)} 535 414)`);
+  }
+
+  function tick(timestamp) {
+    const delta = timestamp - (lastTimestamp ?? timestamp);
+    rideTime += Math.min(delta, 50) / 1000 * speed.valueAsNumber;
+    lastTimestamp = timestamp;
+    draw(rideTime);
+    frameId = requestAnimationFrame(tick);
+  }
+
+  function updatePlayback() {
+    toggle.textContent = paused ? '继续动画' : '暂停动画';
+    if (paused) {
+      cancelAnimationFrame(frameId);
+      lastTimestamp = undefined;
+    } else {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    updatePlayback();
+  });
+  speed.addEventListener('input', () => {
+    speedValue.value = `${speed.value}×`;
+  });
+  draw(rideTime);
+  updatePlayback();
+</script>
+</body>
+</html>

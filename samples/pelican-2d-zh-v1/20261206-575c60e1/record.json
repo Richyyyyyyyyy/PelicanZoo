@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "20261206-575c60e1",
+  "title": "鹈鹕骑自行车",
+  "title_en": "The Blue Bike",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-12-06T10:42:29.509Z",
+    "duration_ms": 246971,
+    "agent": {
+      "name": "MiniMax Code",
+      "publisher": "MiniMax"
+    },
+    "model": {
+      "id": "minimax/MiniMax-M4",
+      "developer": "MiniMax",
+      "provider": null,
+      "reasoning_effort": "high"
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画，你不需要任何测试。",
+  "notes": "First coding turn. The later deployment turn is excluded.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 16143,
+    "sha256": "575c60e1f7aa0560fa47471facbc4bed1a27cb46152e9793a280e12abe5aefd9"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 160291,
+    "sha256": "6b10d5c3891db9b4d7a7af9291df4b0a506f208dd18b2f23c7b6fc38e785d5d2"
+  }
+}

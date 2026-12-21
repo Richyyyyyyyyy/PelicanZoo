@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261005-50ea7e13",
+  "title": "鹈鹕骑自行车",
+  "title_en": "The Little Blue Bike",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-05T09:12:47.542Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 130555,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。  \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 5503,
+    "sha256": "50ea7e13e5de909bda611298c89f390e7e05e89f013064e630eb978c5f56e6f5"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 115421,
+    "sha256": "db1d216cfc442cc6bb4a26ec1cb5e78f316c5a44dbf84f47b616dc78593462ca"
+  }
+}

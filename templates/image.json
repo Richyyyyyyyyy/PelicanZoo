@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "image-todo",
+  "title": "TODO",
+  "credit": "TODO",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-image-en-v1",
+  "prompt": "A pelican riding a bicycle.",
+  "track": "text-to-image",
+  "status": "pending",
+  "run": {
+    "protocol": "v1",
+    "started_at": null,
+    "duration_ms": null,
+    "model": {
+      "id": "TODO",
+      "developer": null,
+      "provider": "TODO",
+      "route": null,
+      "resolved_id": null,
+      "reasoning_effort": "unsupported"
+    },
+    "context": {
+      "session": "fresh",
+      "tools": [],
+      "instructions": "",
+      "human_edits": false
+    },
+    "settings": {
+      "temperature": null,
+      "seed": null,
+      "max_output_tokens": null,
+      "timeout_ms": 600000
+    },
+    "batch": {
+      "id": "todo",
+      "attempt": 1,
+      "planned": 1
+    },
+    "usage": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": null
+    },
+    "image": {
+      "profile": "native",
+      "architecture": "unknown",
+      "width": 1024,
+      "height": 1024,
+      "negative_prompt": "",
+      "revised_prompt": null,
+      "checkpoint": null,
+      "sampler": null,
+      "steps": null,
+      "guidance": null
+    }
+  }
+}

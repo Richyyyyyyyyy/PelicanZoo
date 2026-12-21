@@ -1,17 +1,25 @@
-# 馆藏与基准覆盖
+# Collection and benchmark coverage
 
-双轨列为交付数 / 总尝试数。缺席记作 —，失败和超时计入分母。交付只代表有符合题目格式的文件，画得好坏另评。
-历史和社区列独立计数。每条记录及原件路径见 [results.jsonl](results.jsonl)。
+Delivered / attempted, including failures and timeouts. — means no data, × means inapplicable.
+[JSONL](results.jsonl) · [English](coverage.md) · [中文](coverage.zh-CN.md)
 
-| 题目 | Claude Code | 原生 Agent | 历史 | 社区 |
-| --- | ---: | ---: | ---: | ---: |
-| `pelican-svg-en-v1` | — | — | 1 | 0 |
-| `pelican-svg-zh-v1` | — | — | 1 | 0 |
-| `pelican-2d-en-v1` | — | — | 0 | 0 |
-| `pelican-2d-zh-v1` | — | — | 1 | 0 |
-| `pelican-canvas-zh-v1` | — | — | 0 | 0 |
-| `pelican-3d-en-v1` | — | — | 0 | 0 |
-| `pelican-4k-en-v1` | — | — | 0 | 0 |
-| `pelican-free-zh-v1` | — | — | 0 | 0 |
-| `wukong-plane-zh-v1` | 不参赛 | 不参赛 | 0 | 0 |
-| `qin-polar-bear-zh-v1` | 不参赛 | 不参赛 | 0 | 0 |
+| Prompt | Claude Code | Native agent | Text to image | Archive | Community |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `pelican-svg-en-v1` | — | — | × | 1 | 0 |
+| `pelican-svg-zh-v1` | — | — | × | 1 | 0 |
+| `pelican-2d-en-v1` | — | — | × | 0 | 0 |
+| `pelican-2d-zh-v1` | — | — | × | 52 | 0 |
+| `pelican-image-en-v1` | × | × | — | 0 | 0 |
+| `pelican-image-zh-v1` | × | × | — | 2 | 0 |
+| `pelican-canvas-en-v1` | — | — | × | 0 | 0 |
+| `pelican-canvas-zh-v1` | — | — | × | 0 | 0 |
+| `pelican-3d-en-v1` | — | — | × | 0 | 0 |
+| `pelican-3d-zh-v1` | — | — | × | 0 | 0 |
+| `pelican-4k-en-v1` | — | — | × | 0 | 0 |
+| `pelican-4k-zh-v1` | — | — | × | 0 | 0 |
+| `pelican-free-en-v1` | — | — | × | 0 | 0 |
+| `pelican-free-zh-v1` | — | — | × | 0 | 0 |
+| `wukong-plane-en-v1` | × | × | × | 0 | 0 |
+| `wukong-plane-zh-v1` | × | × | × | 0 | 0 |
+| `qin-polar-bear-en-v1` | × | × | × | 0 | 0 |
+| `qin-polar-bear-zh-v1` | × | × | × | 0 | 0 |

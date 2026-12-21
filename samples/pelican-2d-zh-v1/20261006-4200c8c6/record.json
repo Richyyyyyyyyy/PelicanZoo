@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261006-4200c8c6",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Loose Spokes",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-06T14:11:52.899Z",
+    "model": {
+      "id": "gpt-5.6-terra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 217033,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 8213,
+    "sha256": "4200c8c6d1306bb983b0b94daf6b1a8332d76078021e6b2e77caf1d762a61f5d"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 127629,
+    "sha256": "61c2a8e881e3e5464bddbca53f1baee996b923fd14d444fb5ebf7a8ac64a1112"
+  }
+}

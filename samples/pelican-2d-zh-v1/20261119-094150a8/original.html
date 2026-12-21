@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹈鹕骑行</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f8f0dc; color: #183d3b; font: 16px system-ui, sans-serif }
+  main { width: min(1100px, 100%); margin: auto; padding: 22px 16px }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px }
+  h1 { margin: 0; font-size: 24px }
+  button { color: inherit; background: #fff9eb; border: 1px solid #53746a; border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer }
+  svg { display: block; width: 100%; height: auto; border-radius: 8px }
+</style>
+<main>
+<header><h1>鹈鹕骑行</h1><button id="toggle" type="button">暂停</button></header>
+<svg id="scene" viewBox="0 0 960 560" role="img" aria-labelledby="scene-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="scene-title">一只系着红围巾的鹈鹕沿海骑自行车</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8bd1c2"/><stop offset="1" stop-color="#e8ecd0"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#3d9f9c"/><stop offset="1" stop-color="#83c3a2"/>
+    </linearGradient>
+    <pattern id="waves" width="160" height="48" patternUnits="userSpaceOnUse">
+      <path d="M5 13h34m16 0h9m54 23h25M21 37h13" fill="none" stroke="#e0f4d7" stroke-linecap="round" stroke-width="2" opacity=".65"/>
+    </pattern>
+    <pattern id="lane" width="144" height="12" patternUnits="userSpaceOnUse">
+      <path d="M8 6h62" stroke="#e7d6a4" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+    <g id="wheel">
+      <circle r="69" fill="#f9efcf" fill-opacity=".24" stroke="#243d38" stroke-width="10"/>
+      <circle r="62" fill="none" stroke="#faeaca" stroke-width="3"/>
+      <path d="M-60 0H60M0-60V60M-42-42l84 84m0-84-84 84" stroke="#476961" stroke-width="2"/>
+      <path d="M48-45l8-8" stroke="#f8bc65" stroke-width="4" stroke-linecap="round"/>
+      <circle r="6" fill="#253f39"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v330H0z"/>
+  <circle cx="770" cy="133" r="57" fill="#ffe2a0"/>
+  <g fill="#fff5d9" opacity=".82">
+    <path d="M78 120c16-15 32-16 48-8 15-25 54-24 71 0 25-5 47 3 56 16H72z"/>
+    <path d="M605 76c18-17 42-19 61-4 23-9 40-3 53 9H594z"/>
+  </g>
+  <path d="M0 297q74-25 116-14t93 9q50-4 99 22H0zm960-33q-49 4-91 22t-90 23h181z" fill="#689f8c"/>
+  <path fill="url(#sea)" d="M0 310h960v122H0z"/>
+  <path fill="url(#waves)" class="moving" d="M0 317h960v102H0z"/>
+  <path d="M0 414q114-9 229-1t244-2 264 0 223 0v26H0z" fill="#f1d79d"/>
+  <path d="M0 432h960v128H0z" fill="#5e7166"/>
+  <path d="M0 438h960M0 549h960" stroke="#f2dcb2" stroke-width="4"/>
+  <path fill="url(#lane)" class="moving" d="M0 518h960v12H0z"/>
+  <g transform="translate(0 3)">
+    <ellipse cx="483" cy="507" rx="232" ry="13" fill="#304942" opacity=".34"/>
+    <g transform="translate(333 434)"><use id="rear-wheel" href="#wheel"/></g>
+    <g transform="translate(626 434)"><use id="front-wheel" href="#wheel"/></g>
+    <g id="rider">
+      <path id="far-leg" d="M435 310 451 370 464 434" fill="none" stroke="#9d5934" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="far-foot" d="M-9 0Q-12-12 18-8L25 0Z" fill="#c88045" stroke="#653f2f" stroke-width="3"/>
+      <path d="M333 434 414 335 556 341 466 416 333 434 466 416 414 335 406 315m150 26 70 93m-70-93-10-26q-7-19 15-22h29" fill="none" stroke="#263f38" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M333 434 414 335 556 341 466 416 333 434m133-18-52-81-8-20m150 26 70 93" fill="none" stroke="#ed694e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M385 312q11-8 36-3l14 1q4 6-5 9h-39q-11-1-6-7z" fill="#343b32"/>
+      <path d="M574 293h17" stroke="#343b32" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="466" cy="416" r="21" fill="#f2d9a4" stroke="#304941" stroke-width="5"/>
+      <path id="crank" d="M446 416h40" stroke="#34453b" stroke-width="5" stroke-linecap="round"/>
+      <path id="near-leg" d="M439 306 474 357 482 416" fill="none" stroke="#d48646" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="near-foot" d="M-10 0Q-12-12 18-9L26-4 23 0Z" fill="#f8b75f" stroke="#774c30" stroke-width="3" stroke-linejoin="round"/>
+      <g id="bird" stroke="#334d43" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M379 275q-32 2-52-24 7 39 46 52" fill="#cbd1b8"/>
+        <path d="M361 275c9-19 35-31 72-27 27 2 37-9 32-31-4-21-15-40-7-63 9-25 44-33 66-18 20 13 24 38 10 53-10 10-18 18-14 35 5 25 15 46-2 69-22 30-70 38-109 25-25-8-53-25-48-43Z" fill="#fff4d7"/>
+        <path d="M522 168c31 1 87 13 140 25-14 14-67 37-101 32-28-3-42-23-42-44Z" fill="#ec9961"/>
+        <path d="M521 165q40-6 148 24l-7 7q-66 7-143-16z" fill="#fbc674"/>
+        <path d="M568 205q30 7 64-5" fill="none" stroke="#c97750" stroke-width="2"/>
+        <ellipse cx="511" cy="157" rx="7" ry="8" fill="#283b32" stroke="none"/>
+        <circle cx="513" cy="154" r="2" fill="#fff5de" stroke="none"/>
+        <path d="M465 219q27 12 54-5l4 12q-24 20-56 6z" fill="#e95e4b"/>
+        <path id="scarf" d="M471 228q-37-5-72 9l8-15-11-8q34-14 75 5z" fill="#e95e4b"/>
+        <path id="wing" d="M395 267Q424 246 462 259Q482 270 503 273Q540 287 580 284L589 290Q552 307 511 299Q456 319 408 298Q387 288 395 267Z" fill="#e4dec0"/>
+        <path d="M405 282q18 10 39 10m-32-17q14 8 32 8" fill="none" stroke="#aaa98d" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const toggle = get('toggle');
+  const wheels = [get('rear-wheel'), get('front-wheel')];
+  const feet = [get('near-foot'), get('far-foot')];
+  const legs = [get('near-leg'), get('far-leg')];
+  const scene = get('scene');
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let elapsed = 0;
+  let previous;
+  let frame;
+
+  function paint(time) {
+    const turn = time * 4.8;
+    const distance = time * 164;
+    for (const wheel of wheels) {
+      wheel.setAttribute('transform', `rotate(${distance / 69 * 180 / Math.PI % 360})`);
+    }
+    scene.querySelector('#waves').setAttribute('patternTransform', `translate(${-distance * .19 % 160} 0)`);
+    scene.querySelector('#lane').setAttribute('patternTransform', `translate(${-distance % 144} 0)`);
+    get('crank').setAttribute('transform', `rotate(${turn * 180 / Math.PI % 360} 466 416)`);
+    const bob = Math.sin(turn * 2) * 2;
+    get('bird').setAttribute('transform', `translate(0 ${bob})`);
+    get('scarf').setAttribute('d', `M471 228Q436 ${219 + 6 * Math.sin(time * 9)} 399 ${237 + 5 * Math.sin(time * 9 - 1)}L407 222 396 214Q430 ${200 + 5 * Math.sin(time * 9)} 471 219Z`);
+    for (let i = 0; i < feet.length; i++) {
+      const phase = turn + i * Math.PI;
+      const x = 466 + 20 * Math.cos(phase);
+      const y = 416 + 20 * Math.sin(phase);
+      feet[i].setAttribute('transform', `translate(${x} ${y})`);
+      legs[i].setAttribute('d', `M${439 - 9 * i} ${310 + bob} Q${480 - 25 * i + 10 * Math.cos(phase)} ${350 + 12 * Math.sin(phase)} ${x - 4} ${y - 4}`);
+    }
+  }
+
+  function animate(now) {
+    if (previous !== undefined) elapsed += Math.min(now - previous, 50) / 1000;
+    previous = now;
+    paint(elapsed);
+    frame = requestAnimationFrame(animate);
+  }
+
+  function updatePlayback() {
+    toggle.textContent = playing ? '暂停' : '播放';
+    if (playing) {
+      previous = undefined;
+      frame = requestAnimationFrame(animate);
+    } else {
+      cancelAnimationFrame(frame);
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    updatePlayback();
+  });
+  paint(0);
+  updatePlayback();
+</script>
+</html>

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261028-f745fd1c",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Lighthouse Sprint",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-28T11:43:06.087Z",
+    "model": {
+      "id": "grok-4.7",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "xhigh"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.164.0-alpha.11.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。",
+  "notes": "Multiple turns. Full duration unavailable.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 29560,
+    "sha256": "f745fd1c70d4a8431f4ab90fd18c487eee7a57eaaceb5ff21d0bfd5591ac8d83"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 127124,
+    "sha256": "be58c2854dc302c7df26c597d9b18b62abf38f24f5d387582bc4b1b1f58240f1"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261013-1e0a2dc3",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Sunlit Boulevard",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-13T03:41:05.509Z",
+    "model": {
+      "id": "deepseek-flash",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.162.0-alpha.17.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。",
+  "notes": "Multiple turns. Full duration unavailable.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 18005,
+    "sha256": "1e0a2dc336e991f3523961b62c40edf5852631f00f66c57ca2d1a30ff88f9898"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 259496,
+    "sha256": "e461825248f11eb14ea6ed9e1dfbef4f5cbbfb8ae6c4f46f02f0afff93ac749d"
+  }
+}

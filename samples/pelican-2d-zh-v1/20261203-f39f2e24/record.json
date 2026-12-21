@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261203-f39f2e24",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Crosswind",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-12-03T04:20:01.866Z",
+    "model": {
+      "id": "gpt-6.2-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 129549,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画，不要联网搜索，不要检查，一次直接输出\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7378,
+    "sha256": "f39f2e240e1c3a9a5c478342e2fb7401d0eedaa804a97f0d44af0158af463a9b"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 115359,
+    "sha256": "5737224a99c0985fcf45d47a9c2b2791a2239ee4a31d358a32ab7a657fe66807"
+  }
+}

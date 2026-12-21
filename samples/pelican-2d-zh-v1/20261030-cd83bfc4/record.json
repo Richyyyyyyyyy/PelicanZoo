@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261030-cd83bfc4",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "A Bird in the Wind",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-30T05:02:29.565Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.164.0-alpha.11.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 169700
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 10251,
+    "sha256": "cd83bfc4282eb01ca630a4d9269f81d92c5d2f85d9ef27d5a930223cec2880ed"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 103789,
+    "sha256": "34d7e3f6b079a5912112ea70b0ea199a14cfd17dec223d9502b9699c08861d44"
+  }
+}

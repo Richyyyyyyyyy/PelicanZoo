@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261021-facf36dc",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Along the Coast",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-21T07:47:32.769Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.163.0-alpha.10.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 139478
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 8389,
+    "sha256": "facf36dcaa547aa08ee701f7571be2d3ddcb88f3d6f76d52f252a444146adefa"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 151532,
+    "sha256": "e114ee75ef1bdcf75a51e43ea67038cf6b9156bcd3216a246c7ada2d58cf3178"
+  }
+}

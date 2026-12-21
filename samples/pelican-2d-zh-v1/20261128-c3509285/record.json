@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261128-c3509285",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Along the Rocks",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T12:56:03.133Z",
+    "model": {
+      "id": "gpt-6.2-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 597394,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 15423,
+    "sha256": "c3509285e9e93379614c9218ff516d99219c82634ec4cce8a870e0fc36feeff5"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 236580,
+    "sha256": "f707c54cf93bf66b0d4466a6a1c6225baafd4f5cc9bf33ad3a545d3e80d69445"
+  }
+}

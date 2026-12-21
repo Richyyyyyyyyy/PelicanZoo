@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20260917-93644464",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Pelican Express",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-17T12:08:45.095Z",
+    "model": {
+      "id": "swe-2",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "xhigh"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.154.0-alpha.6.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 433952
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。  \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 13981,
+    "sha256": "936444640527a3f57b198c0d20135ae9be37b8e9ec0a0620f722961a4090d03e"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 146038,
+    "sha256": "f86fcc33ddc3e19cf3d92c2d09e4d63216968239d94394a34ca91409b5176978"
+  }
+}

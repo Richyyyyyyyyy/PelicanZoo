@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261015-61c2f99d",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "Green Helmet",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-15T11:14:45.930Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.162.0-alpha.17.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 133247
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 9587,
+    "sha256": "61c2f99d8d2052574ec8cbac0323737b55a43730220003b5f3dbee83603778fe"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 100516,
+    "sha256": "35d25e7396a8ded0c6f3d3c6b12c3c32bcdcb5d5a4d93525e79e5d166029c653"
+  }
+}

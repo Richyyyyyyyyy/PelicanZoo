@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261013-7f2fca7a",
+  "title": "鹈鹕骑自行车",
+  "title_en": "All Aboard",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-13T08:06:05.494Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.162.0-alpha.17.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 220221,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 6178,
+    "sha256": "7f2fca7a7832cae5a8eef5c14e95768fa18a9abe92506b3a0effd1b69d68536a"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 102444,
+    "sha256": "a7ae5903cc62adf32646da72edb59250862bf2d832248f65b2face75106c2ec6"
+  }
+}

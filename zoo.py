@@ -12,12 +12,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator
+from PIL import Image
 
 from catalog import exports, write_site, write_sqlite
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "samples"
-BENCHMARKS = ("claude-code", "native")
+CODE_TRACKS = ("claude-code", "native")
+BENCHMARKS = (*CODE_TRACKS, "text-to-image")
 
 
 def require(condition, message):
@@ -52,6 +54,10 @@ def check_prompts():
         require(prompt["collection"] in ("pelican", "playground"), f"Bad collection: {key}")
         require(prompt["text"].strip() and prompt["title"].strip(), f"Empty prompt: {key}")
         require(prompt["extension"] in ("svg", "html", None), f"Unknown format: {key}")
+        lang = prompt["language"]
+        require(lang in ("en", "zh") and f"-{lang}-" in key, f"Invalid language: {key}")
+        other = key.replace(f"-{lang}-", "-zh-" if lang == "en" else "-en-")
+        require(other in PROMPTS and prompt["title_zh"].strip(), f"Missing translation: {key}")
 
 
 def describe(path):
@@ -77,6 +83,8 @@ def check_record(record):
         require(url.hostname and not url.username and not url.password and "\\" not in url.netloc,
                 "Use a public HTTPS URL without credentials")
     run = record.get("run", {})
+    require(not (run.get("routing_review_pending") and "routing" in run),
+            "Routing cannot be both pending and attributed")
     if "started_at" in run:
         stamp = datetime.fromisoformat(run["started_at"].replace("Z", "+00:00"))
         require(stamp.tzinfo is not None, "Include timezone")
@@ -90,14 +98,31 @@ def check_record(record):
         return
     require(task and task["collection"] == "pelican", "Only registered pelican tasks are benchmarked")
     require(record["prompt"] == task["text"], "Use the exact registered prompt, including punctuation")
-    model, agent = run["model"], run["agent"]
+    model = run["model"]
+    labels = [record["title"], record["credit"], model["id"], model["provider"]]
+    image_track = record["track"] == "text-to-image"
+    require((task.get("medium") == "image") == image_track, "Use the matching code or image prompt")
+    require(("image" in run) == image_track, "Image settings belong to text-to-image")
+    if image_track:
+        image = run["image"]
+        if image["profile"] == "controlled":
+            require(run["settings"]["seed"] is not None and all(image.get(key) is not None
+                    for key in ("checkpoint", "sampler", "steps", "guidance")),
+                    "Controlled profile requires a seed, checkpoint, sampler, steps and guidance")
+            labels.extend((image["checkpoint"], image["sampler"]))
+        if record["status"] == "completed":
+            require(record["artifact"]["file"].endswith((".png", ".jpg", ".webp")),
+                    "Image benchmark requires PNG, JPEG or WebP")
+    else:
+        agent = run["agent"]
+        labels.extend([model["developer"], model["reasoning_effort"],
+                       agent["name"], agent["publisher"], agent["version"]])
     if record["track"] == "claude-code":
         require((agent["name"], agent["publisher"]) == ("Claude Code", "Anthropic"),
                 "Unified track requires Claude Code by Anthropic")
-    else:
+    elif record["track"] == "native":
         require(agent["publisher"] == model["developer"], "Native agent must be from the model developer")
-    for label in (record["title"], record["credit"], model["id"], model["developer"], model["provider"], model["reasoning_effort"],
-                  agent["name"], agent["publisher"], agent["version"]):
+    for label in labels:
         require(label.strip().lower() not in ("unknown", "custom", "n/a", "latest", "todo", "?"),
                 "Unknown benchmark configuration belongs in archive")
     batch = run["batch"]
@@ -122,6 +147,14 @@ def check_files(folder, record):
         if key == "preview":
             with path.open("rb") as handle:
                 require(handle.read(8) == b"\x89PNG\r\n\x1a\n", "Preview must be a PNG")
+        elif record["track"] == "text-to-image" and record["status"] == "completed":
+            config = record["run"]["image"]
+            with Image.open(path, formats=["PNG", "JPEG", "WEBP"]) as picture:
+                require(picture.size == (config["width"], config["height"]), "Incorrect image dimensions")
+                require(picture.format == {".png": "PNG", ".jpg": "JPEG", ".webp": "WEBP"}[path.suffix],
+                        "Image extension mismatch")
+                require(not getattr(picture, "is_animated", False), "Expected a still image")
+                picture.verify()
         expected.add(path.name)
     require(expected == {p.name for p in folder.iterdir()}, f"Unexpected files in {folder}")
 
@@ -137,7 +170,10 @@ def check_batches(records, complete=True):
         run = record["run"]
         batch = run["batch"]
         key = batch["id"]
-        config = {k: run[k] for k in ("protocol", "agent", "context", "settings")}
+        config = {k: run.get(k) for k in ("protocol", "agent", "context", "settings")}
+        if "image" in run:
+            config["image"] = {k: v for k, v in run["image"].items() if k != "revised_prompt"}
+            config["settings"] = {k: v for k, v in run["settings"].items() if k != "seed"}
         # A failed attempt may have no returned model id. Group on requested settings.
         config["model"] = {k: v for k, v in run["model"].items() if k != "resolved_id"}
         signature = (record["prompt_id"], record["track"], batch["planned"], config)
@@ -208,8 +244,9 @@ def plan(prompt_id, series, count):
     require(task["collection"] == "pelican", "Only pelican tasks have a benchmark plan")
     folder = ROOT / ".local" / "plans" / series
     folder.mkdir(parents=True, exist_ok=False)
-    for track in BENCHMARKS:
-        draft = load(ROOT / "templates/benchmark.json")
+    image_task = task.get("medium") == "image"
+    for track in (("text-to-image",) if image_task else CODE_TRACKS):
+        draft = load(ROOT / "templates" / ("image.json" if image_task else "benchmark.json"))
         draft.update(track=track, prompt_id=prompt_id, prompt=task["text"])
         if track == "native":
             draft["run"]["agent"].update(name="TODO", publisher="TODO")
@@ -229,7 +266,7 @@ def main():
     add_cmd.add_argument("metadata", type=Path)
     add_cmd.add_argument("--file", type=Path)
     add_cmd.add_argument("--preview", type=Path)
-    plan_cmd = commands.add_parser("plan", help="Prepare local drafts for both tracks without calling models")
+    plan_cmd = commands.add_parser("plan", help="Prepare code or image drafts without calling models")
     plan_cmd.add_argument("prompt_id", choices=PROMPTS)
     plan_cmd.add_argument("series")
     plan_cmd.add_argument("--count", type=int, default=5)

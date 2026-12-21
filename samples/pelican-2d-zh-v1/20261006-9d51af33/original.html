@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鹈鹕骑自行车</title>
+  <style>
+    :root{color-scheme:light;--ink:#18323b;--cream:#fff8e8;--coral:#ee765b;--teal:#2e8d8a;--sun:#ffc85b}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#f6d8b5;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px}
+    main{width:min(1040px,100%);background:var(--cream);border:1px solid rgba(24,50,59,.15);box-shadow:0 18px 50px rgba(106,62,44,.18);border-radius:18px;overflow:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:#fffdf5;border-bottom:1px solid rgba(24,50,59,.12)}
+    h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.02em;font-weight:700}.sub{font-size:13px;color:#527078;margin-top:4px}
+    .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls button,.controls label{font:inherit;color:var(--ink);background:#fff;border:1px solid rgba(24,50,59,.2);border-radius:999px;padding:8px 12px}.controls button{cursor:pointer;font-weight:700}.controls button:hover{background:#eef6f2}.controls input{accent-color:var(--coral);vertical-align:middle}
+    .stage{padding:20px;background:linear-gradient(180deg,#f9dfbd 0%,#f4c394 100%)}
+    svg{display:block;width:100%;height:auto;border-radius:12px;background:#f7c982}
+    .road{fill:#a75e4d}.road-line{stroke:#fbe2a6;stroke-width:7;stroke-linecap:round;stroke-dasharray:28 24;animation:road 1.2s linear infinite}.cloud{fill:#fff4da;opacity:.78}.wind{stroke:#fff4da;stroke-width:5;stroke-linecap:round;opacity:.72;stroke-dasharray:32 18;animation:wind 2.2s linear infinite}.hill{fill:#769b78}.hill2{fill:#5b8471}
+    .bike{transform-origin:500px 385px;animation:bob 1.2s ease-in-out infinite}.wheel{fill:none;stroke:#18323b;stroke-width:8}.hub{fill:#ee765b}.spokes{stroke:#18323b;stroke-width:2;opacity:.58}.frame{fill:none;stroke:#ee765b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.handle{fill:none;stroke:#18323b;stroke-width:7;stroke-linecap:round}.seat{stroke:#18323b;stroke-width:9;stroke-linecap:round}.pedal{fill:none;stroke:#18323b;stroke-width:5}.crank{fill:#18323b}.pedal-arm{transform-origin:500px 385px;animation:pedal .8s linear infinite}
+    .pelican{transform-origin:510px 270px;animation:bodybob 1.2s ease-in-out infinite}.wing{transform-origin:544px 248px;animation:flap 1.2s ease-in-out infinite}.leg{stroke:#d06044;stroke-width:8;stroke-linecap:round;fill:none}.foot{stroke:#d06044;stroke-width:6;stroke-linecap:round}.beak{fill:#f19b51;stroke:#aa553c;stroke-width:3}.body{fill:#f8f1da;stroke:#18323b;stroke-width:5}.head{fill:#fff9e9;stroke:#18323b;stroke-width:5}.eye{fill:#18323b}.feather{fill:#dbe7df;stroke:#18323b;stroke-width:4}.scarf{fill:none;stroke:#ee765b;stroke-width:9;stroke-linecap:round}.shadow{fill:#754637;opacity:.25}
+    @keyframes road{to{stroke-dashoffset:-52px}} @keyframes wind{to{stroke-dashoffset:-100px}} @keyframes bob{50%{transform:translateY(-4px)}} @keyframes bodybob{50%{transform:translateY(-5px)}} @keyframes flap{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-12deg)}} @keyframes pedal{to{transform:rotate(360deg)}}
+    .paused *{animation-play-state:paused!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:640px){body{padding:8px}header{padding:15px;align-items:flex-start;flex-direction:column}.stage{padding:10px}.controls{width:100%}.controls label{flex:1}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>鹈鹕骑自行车</h1><div class="sub">沿着海风，慢慢出发</div></div><div class="controls"><button id="toggle" type="button" aria-pressed="false">暂停动画</button><label for="speed">速度 <input id="speed" type="range" min="0.6" max="1.8" value="1" step="0.1" aria-label="动画速度"></label></div></header>
+  <section class="stage"><svg id="scene" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+    <title id="title">一只鹈鹕骑着自行车穿过海边公路</title><desc id="desc">鹈鹕踩着踏板，翅膀轻轻扇动，车轮持续转动，背景风线向后移动。</desc>
+    <rect width="1000" height="560" fill="#f7c982"/><circle cx="820" cy="112" r="58" fill="#ffe6a1"/><circle cx="820" cy="112" r="42" fill="#ffd376"/>
+    <path class="cloud" d="M85 125c18-28 62-30 79-2 28-15 69 4 66 33H70c-3-14 3-24 15-31Z"/><path class="cloud" d="M665 72c14-21 45-22 57-2 22-12 51 3 50 26h-133c-2-11 6-20 26-24Z"/>
+    <path class="hill" d="M0 318Q145 205 286 310t255-2q146-112 271 5t188 1v102H0Z"/><path class="hill2" d="M0 360q140-103 283-10 100 65 203-7 120-84 239 0 130 89 275 4v80H0Z"/>
+    <path class="wind" d="M90 218h125M130 258h95M700 196h120M745 236h90"/><path class="road" d="M0 388Q400 350 1000 390v170H0Z"/><path class="road-line" d="M40 470h130m80-6h130m80-3h130m80 0h130m80 0h130"/>
+    <g class="bike"><ellipse class="shadow" cx="515" cy="467" rx="245" ry="17"/><circle class="wheel" cx="360" cy="405" r="78"/><circle class="wheel" cx="640" cy="405" r="78"/><g class="spokes"><path d="M360 327v156M282 405h156M305 350l110 110M415 350L305 460M640 327v156M562 405h156M585 350l110 110M695 350L585 460"/></g><circle class="hub" cx="360" cy="405" r="8"/><circle class="hub" cx="640" cy="405" r="8"/><path class="frame" d="M360 405l100-92 55 92H360l100-92M515 405l125 0M460 313l-15-38M445 275h47M515 405l-15-33"/><path class="handle" d="M555 275l-8 24 24 13M547 299h-19"/><path class="seat" d="M425 272h52"/><g class="pedal-arm"><path class="pedal" d="M500 385l28 22m-28-22-25-25"/><circle class="crank" cx="500" cy="385" r="8"/></g></g>
+    <g class="pelican"><path class="body" d="M465 242c16-47 88-50 115-8 17 27 7 69-25 82-42 18-96-13-90-74Z"/><path class="head" d="M500 182c-16-33 6-74 45-73 34 1 55 35 42 66-9 22-37 36-61 28Z"/><path class="beak" d="M575 184c50 3 83 17 94 34-26 14-61 8-90-6Z"/><path class="wing" d="M544 237c29-23 67-18 82 14-14 25-48 40-79 27-16-8-15-29-3-41Z" fill="#dbe7df" stroke="#18323b" stroke-width="5"/><circle class="eye" cx="557" cy="166" r="6"/><path class="scarf" d="M492 221c33 11 64 7 92-6"/><path class="leg" d="M505 297l-5 72M556 298l12 73"/><path class="foot" d="M500 369l-23 11m23-11 22 8m-10-8-6 20M568 371l-21 10m21-10 24 6m-24-6-4 19"/></g>
+  </svg></section>
+</main>
+<script>
+  const root=document.querySelector('main'), toggle=document.querySelector('#toggle'), speed=document.querySelector('#speed');
+  toggle.addEventListener('click',()=>{const paused=root.classList.toggle('paused');toggle.textContent=paused?'继续动画':'暂停动画';toggle.setAttribute('aria-pressed',String(paused));});
+  speed.addEventListener('input',()=>{document.querySelector('#scene').style.setProperty('--speed',speed.value);document.querySelector('#scene').style.animationDuration='';document.querySelectorAll('#scene *').forEach(el=>{el.style.animationDuration=`${1/Number(speed.value)}s`;});});
+</script>
+</body>
+</html>

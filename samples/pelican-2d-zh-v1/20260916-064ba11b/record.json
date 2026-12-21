@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "20260916-064ba11b",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Room to Ride",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-16T03:24:45Z",
+    "agent": {
+      "name": "Devin CLI",
+      "publisher": "Cognition"
+    }
+  },
+  "notes": "Matched by session title, working directory and file timestamp. Original prompt and model unavailable.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 4466,
+    "sha256": "064ba11b8e8e4b2ba5ea4b62be3aee9a13ac13b192669af2dd14829797e9bf3c"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 64440,
+    "sha256": "7956532526ee004238214bd2fc008d72b4ec442428ce35c9bd3da5bee6e58fac"
+  }
+}

@@ -1,0 +1,48 @@
+name: Submit artwork
+description: Share a drawing, a model output, a glorious crash or a link
+title: "[Art] "
+body:
+  - type: input
+    id: artwork
+    attributes:
+      label: Title and prompt
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Artist or public credit
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Artwork or public source URL
+      description: Link only if you have no rights to redistribute the work. Omit private logs and credentials.
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: Permission
+      options:
+        - Link only (NOASSERTION)
+        - Archive, display and distribute with PelicanZoo (LicenseRef-ArchiveOnly)
+        - CC0-1.0
+        - CC-BY-4.0
+        - CC-BY-SA-4.0
+        - MIT
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Generation details or a story
+      description: Include model and provider, agent and version, effort, time, duration and edits if known. Hand-drawn art is welcome.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission to publish
+      options:
+        - label: I can share this under the chosen terms or supplied only public attribution and a link.
+          required: true

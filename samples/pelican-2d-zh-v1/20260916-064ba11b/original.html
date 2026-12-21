@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>鹈鹕骑自行车</title>
+<style>
+  html, body { margin: 0; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(#aee2ff, #eaf7ff); }
+  svg { width: 90vmin; height: auto; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .spin   { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .pedal  { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .bob    { animation: bob 0.5s ease-in-out infinite alternate; }
+    .legF   { animation: legF 1s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .legB   { animation: legF 1s ease-in-out infinite reverse; transform-box: fill-box; transform-origin: top center; }
+    .cloud  { animation: drift 18s linear infinite; }
+    .cloud2 { animation: drift 26s linear infinite; }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes bob   { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    @keyframes legF  { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+    @keyframes drift { from { transform: translateX(650px); } to { transform: translateX(-200px); } }
+  </style>
+
+  <!-- background -->
+  <circle cx="520" cy="60" r="35" fill="#ffd94d"/>
+  <g class="cloud"><ellipse cx="0" cy="70" rx="45" ry="18" fill="#fff"/><ellipse cx="30" cy="62" rx="30" ry="14" fill="#fff"/></g>
+  <g class="cloud2"><ellipse cx="0" cy="120" rx="35" ry="14" fill="#fff"/><ellipse cx="25" cy="113" rx="24" ry="11" fill="#fff"/></g>
+  <rect x="0" y="330" width="600" height="70" fill="#8fd18b"/>
+  <rect x="0" y="345" width="600" height="8" fill="#7a7a7a"/>
+
+  <g class="bob">
+    <!-- ===== bicycle ===== -->
+    <g stroke="#333" stroke-width="5" fill="none">
+      <circle cx="200" cy="330" r="55"/>
+      <circle cx="420" cy="330" r="55"/>
+      <path d="M200 330 L300 330 L260 250 L200 330 M300 330 L390 250 L260 250 M390 250 L420 330 M390 250 l15 -25"/>
+      <path d="M260 250 l-8 -15" /> <!-- seat post -->
+    </g>
+    <rect x="235" y="228" width="45" height="10" rx="5" fill="#333"/> <!-- seat -->
+    <path d="M405 225 q20 -15 30 5" stroke="#333" stroke-width="5" fill="none"/> <!-- handlebar -->
+
+    <!-- spokes + crank -->
+    <g class="spin" stroke="#999" stroke-width="2">
+      <line x1="200" y1="275" x2="200" y2="385"/><line x1="145" y1="330" x2="255" y2="330"/>
+      <line x1="161" y1="291" x2="239" y2="369"/><line x1="239" y1="291" x2="161" y2="369"/>
+    </g>
+    <g class="spin" stroke="#999" stroke-width="2">
+      <line x1="420" y1="275" x2="420" y2="385"/><line x1="365" y1="330" x2="475" y2="330"/>
+      <line x1="381" y1="291" x2="459" y2="369"/><line x1="459" y1="291" x2="381" y2="369"/>
+    </g>
+    <g class="pedal">
+      <line x1="300" y1="300" x2="300" y2="360" stroke="#555" stroke-width="5"/>
+      <rect x="285" y="295" width="30" height="8" rx="3" fill="#555"/>
+      <rect x="285" y="357" width="30" height="8" rx="3" fill="#555"/>
+    </g>
+
+    <!-- ===== pelican ===== -->
+    <g>
+      <!-- tail -->
+      <path d="M235 210 q-35 -5 -50 15 q30 5 50 5 z" fill="#f5f5f5" stroke="#ccc"/>
+      <!-- body -->
+      <ellipse cx="290" cy="210" rx="60" ry="45" fill="#ffffff" stroke="#d0d0d0"/>
+      <!-- wing -->
+      <path d="M265 195 q60 -20 95 15 q-40 30 -90 15 z" fill="#eee" stroke="#ccc"/>
+      <!-- legs pedaling -->
+      <g class="legF"><path d="M300 245 q10 30 0 55" stroke="#f4a340" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+      <g class="legB"><path d="M280 245 q-10 30 0 55" stroke="#f4a340" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+      <!-- neck + head -->
+      <path d="M335 190 q20 -50 55 -60" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <circle cx="398" cy="125" r="24" fill="#fff" stroke="#d0d0d0"/>
+      <!-- beak with pouch -->
+      <path d="M415 118 q75 5 95 25 q-40 15 -92 12 z" fill="#f4a340" stroke="#d98a2b"/>
+      <path d="M415 128 q55 20 85 15 q-25 20 -82 10 z" fill="#f7c06a" stroke="#d98a2b"/>
+      <!-- eye -->
+      <circle cx="402" cy="118" r="4" fill="#222"/>
+      <!-- arm to handlebar -->
+      <path d="M340 200 q45 10 70 25" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

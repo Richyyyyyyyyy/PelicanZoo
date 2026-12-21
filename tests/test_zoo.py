@@ -29,13 +29,43 @@ def attempt(track="claude-code"):
 
 
 class Records(unittest.TestCase):
+    def test_attribution_is_separate_from_returned_id(self):
+        row = attempt()
+        row["run"]["routing"] = {"effective_id": "gpt-5.6-luna", "evidence": "owner-review"}
+        zoo.check_record(row)
+        self.assertIsNone(row["run"]["model"]["resolved_id"])
+        row["run"]["routing_review_pending"] = True
+        with self.assertRaisesRegex(ValueError, "pending"):
+            zoo.check_record(row)
+
     def test_tracks(self):
-        for track in zoo.BENCHMARKS:
+        for track in zoo.CODE_TRACKS:
             row = attempt(track)
             zoo.check_record(row)
             row["run"]["agent"]["publisher"] = "Other"
             with self.assertRaises(ValueError):
                 zoo.check_record(row)
+
+    def test_image_benchmark(self):
+        row = zoo.load(zoo.ROOT / "templates/image.json")
+        row.update(title="Sample", credit="Tester", status="completed", artifact=attempt()["artifact"])
+        run = row["run"]
+        run.update(started_at="2026-01-02T09:00:00Z", duration_ms=24)
+        run["model"].update(id="example", provider="Lab")
+        with self.assertRaisesRegex(ValueError, "PNG"):
+            zoo.check_record(row)
+        row["artifact"]["file"] = "original.png"
+        zoo.check_record(row)
+        run["image"].update(profile="controlled", architecture="diffusion")
+        with self.assertRaisesRegex(ValueError, "seed"):
+            zoo.check_record(row)
+        run["settings"]["seed"] = 123
+        run["image"].update(checkpoint="demo-v1", sampler="example", steps=25, guidance=6)
+        zoo.check_record(row)
+        row["prompt_id"] = "pelican-svg-en-v1"
+        row["prompt"] = zoo.PROMPTS[row["prompt_id"]]["text"]
+        with self.assertRaisesRegex(ValueError, "matching"):
+            zoo.check_record(row)
 
     def test_no_guessing_or_history(self):
         for keys, value in [
@@ -131,13 +161,17 @@ class Pipeline(unittest.TestCase):
         zoo.plan("pelican-2d-zh-v1", "pilot", 5)
         cards = [zoo.load(p) for p in (self.root / ".local/plans/pilot").glob("*.json")]
         self.assertEqual(len(cards), 10)
-        for track in zoo.BENCHMARKS:
+        for track in zoo.CODE_TRACKS:
             self.assertEqual({r["run"]["batch"]["attempt"] for r in cards if r["track"] == track},
                              set(range(1, 6)))
         with self.assertRaises(FileExistsError):
             zoo.plan("pelican-2d-zh-v1", "pilot", 1)
         with self.assertRaises(ValueError):
             zoo.plan("pelican-2d-zh-v1", "../pilot", 1)
+        zoo.plan("pelican-image-en-v1", "stills", 3)
+        images = list((self.root / ".local/plans/stills").glob("*.json"))
+        self.assertEqual(len(images), 3)
+        self.assertEqual(zoo.load(images[0])["track"], "text-to-image")
 
     def test_import_preserves_bytes_and_detects_tampering(self):
         source = self.root / "art.svg"

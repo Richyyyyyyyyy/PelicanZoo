@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261128-b2b2080d",
+  "title": "鹈鹕骑自行车",
+  "title_en": "Sunset Boulevard",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T12:56:11.433Z",
+    "model": {
+      "id": "gpt-6-astra",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "high"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 384496,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 13816,
+    "sha256": "b2b2080d4eca096b114133172ae9ba7f6eaf64415e9eb3e6cb2bf6771925edcf"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 203438,
+    "sha256": "da252673215a729bb487647b2386306d3f4d0906dfa1dd8ed93b492e5a5d54a1"
+  }
+}

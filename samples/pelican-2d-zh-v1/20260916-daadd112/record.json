@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20260916-daadd112",
+  "title": "鹈鹕骑自行车",
+  "title_en": "A Hill and a Half",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-09-16T10:34:02.462Z",
+    "model": {
+      "id": "swe-2",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "xhigh"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.154.0-alpha.6.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    }
+  },
+  "prompt": "创建一个 HTML，内容是: SVG 绘制一个鹈鹕骑自行车的 2D 动画。",
+  "notes": "Multiple turns. Full duration unavailable.",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 13590,
+    "sha256": "daadd1129844d765a226620becf36f6765e7703a220fcbcdaf56e8ebec698595"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 104264,
+    "sha256": "e6ad3b6c288342bc137a8f87cc25da45c096cb6c0a544fae7f4b7617d094bde8"
+  }
+}

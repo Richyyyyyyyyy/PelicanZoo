@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "20261128-b896bcd5",
+  "title": "鹈鹕的海岸骑行",
+  "title_en": "An Unexpected Turn",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T15:13:23.262Z",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.169.1",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 438681,
+    "routing": {
+      "effective_id": "gpt-5.6-luna",
+      "evidence": "owner-review",
+      "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    }
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 7418,
+    "sha256": "b896bcd532ade8889589daf3f811dae76425802e27b849736e216c4cbd4cdb35"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 131297,
+    "sha256": "dcaf51b569294ee0a2ccd61f40061ceaa69d4407ee0f9bd87686ad6e86ce04fc"
+  }
+}

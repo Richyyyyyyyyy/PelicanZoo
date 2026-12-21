@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "20261005-6314f66f",
+  "title": "鹈鹕的海边骑行",
+  "title_en": "Sunday Ride",
+  "credit": "PelicanZoo",
+  "license": "LicenseRef-ArchiveOnly",
+  "prompt_id": "pelican-2d-zh-v1",
+  "track": "archive",
+  "status": "completed",
+  "run": {
+    "started_at": "2026-10-05T09:55:40.083Z",
+    "model": {
+      "id": "gpt-6.1-sol",
+      "developer": null,
+      "provider": null,
+      "route": "custom",
+      "resolved_id": null,
+      "reasoning_effort": "low"
+    },
+    "agent": {
+      "name": "Codex Desktop",
+      "publisher": "OpenAI",
+      "version": "0.159.2",
+      "version_source": "cli_version"
+    },
+    "context": {
+      "session": "unknown"
+    },
+    "duration_ms": 217900
+  },
+  "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。   \n",
+  "artifact": {
+    "file": "original.html",
+    "bytes": 9451,
+    "sha256": "6314f66f7c527d4ebe97a536332739d2a4ceb169302836e6890e418de8b0051a"
+  },
+  "preview": {
+    "file": "preview.png",
+    "bytes": 95946,
+    "sha256": "7d874ff9f11af961cc5ff9c2aa1b1b3ebe59a56f8034f95d33ec84d40796a0d0"
+  }
+}
