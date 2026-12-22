@@ -6,7 +6,7 @@
 
 **一家收藏赛博艺术品的动物园，常驻居民是一只正在考自行车驾照的鹈鹕。**
 
-[逛在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh) · [认领一道题](prompts/registry.json) · [查馆藏](dataset/coverage.zh-CN.md) · [下载数据](https://richyyyyyyyyy.github.io/PelicanZoo/dataset/results.jsonl) · [送一只进来](CONTRIBUTING.zh-CN.md)
+[逛在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh) · [认领一道题](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/prompts/registry.json) · [查馆藏](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/dataset/coverage.zh-CN.md) · [下载数据](https://richyyyyyyyyy.github.io/PelicanZoo/dataset/results.jsonl) · [送一只进来](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/CONTRIBUTING.zh-CN.md)
 
 [![GitHub Pages](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml/badge.svg)](https://github.com/Richyyyyyyyyy/PelicanZoo/actions/workflows/pages.yml)
 
@@ -24,7 +24,7 @@
 
 ## 逛画廊
 
-打开[在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh)，点卡片看档案，勾选两张并排看。每件作品都有独立链接，例如[《海风骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261212-seabreeze)。想离线逛园，可以下载或克隆仓库，双击根目录的 [`index.html`](index.html)。
+打开[在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh)，点卡片看档案，勾选两张并排看。每件作品都有独立链接，例如[《海风骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261212-seabreeze)。想离线逛园，可以下载或克隆仓库，双击根目录的 [`index.html`](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html)。
 
 展柜里的鹈鹕会自己蹬车。点开[《鹈鹕骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh#art/20261119-coast)，可以放大、重播，试试作品自带的变速按钮。全馆的 HTML、动态 SVG、动图和视频进入视野后自动播放，关掉自动播放即可看静帧。下载后运行原件前请先审查代码。
 
@@ -32,7 +32,7 @@
 
 | 九月 · 晴天，出发 | 十一月 · 鹈鹕骑行 | 十二月 · 海风骑行 |
 | :---: | :---: | :---: |
-| [![晴天，出发](samples/pelican-svg-en-v1/20260915-sunshine/preview.png)](samples/pelican-svg-en-v1/20260915-sunshine/) | [![鹈鹕骑行](samples/pelican-2d-zh-v1/20261119-coast/preview.png)](samples/pelican-2d-zh-v1/20261119-coast/) | [![海风骑行](samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png)](samples/pelican-svg-zh-v1/20261212-seabreeze/) |
+| [![晴天，出发](samples/pelican-svg-en-v1/20260915-sunshine/preview.png)](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/samples/pelican-svg-en-v1/20260915-sunshine) | [![鹈鹕骑行](samples/pelican-2d-zh-v1/20261119-coast/preview.png)](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/samples/pelican-2d-zh-v1/20261119-coast) | [![海风骑行](samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png)](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/samples/pelican-svg-zh-v1/20261212-seabreeze) |
 | `swe-2` · SVG | `gpt-6.2-sol` · HTML 动画 | `gpt-6.3-astra` · SVG |
 | 367.491 秒 | 394.476 秒 | 286.985 秒 |
 
@@ -46,7 +46,7 @@
 - **孙悟空开飞机**。会筋斗云，为什么还要考飞行执照？请把你的答案画下来。
 - **秦始皇骑北极熊**。车同轨，书同文，熊同意了吗？
 
-番外题欢迎提案，暂时没有集齐历代皇帝的打算。所有题面见[题库](prompts/registry.json)，画廊里可以一键复制。
+番外题欢迎提案，暂时没有集齐历代皇帝的打算。所有题面见[题库](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/prompts/registry.json)，画廊里可以一键复制。
 
 ## 三条赛道，各回答一个问题
 
@@ -56,14 +56,14 @@
 | `native` · 原生工具 | 模型配上自家的 Agent，整套产品能交出什么？ | 使用模型开发方的官方 Agent，记录版本和实际条件。 |
 | `text-to-image` · 文生图 | 直接出图时，鸟、车和动作画对了吗？ | 扩散模型与其他生图模型均可参加。原生出图与可控采样分组报告。 |
 
-同一道代码题、同一个模型尽量用两种 Agent 各跑一遍。每轨默认先跑五次，保留每一次，包括翻车。没有官方 Agent 或无法接入时，诚实留白。三条赛道分开统计，历史记录和社区创作单独展出。详见[基准协议](docs/benchmark.zh-CN.md)和[覆盖表](dataset/coverage.zh-CN.md)。
+同一道代码题、同一个模型尽量用两种 Agent 各跑一遍。每轨默认先跑五次，保留每一次，包括翻车。没有官方 Agent 或无法接入时，诚实留白。三条赛道分开统计，历史记录和社区创作单独展出。详见[基准协议](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/benchmark.zh-CN.md)和[覆盖表](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/dataset/coverage.zh-CN.md)。
 
 ## 把你的作品送进来
 
 **人画的也收。** 手绘、水彩、鼠标画、程序生成、模型一发入魂、你帮它补了两只脚，都欢迎。手画的朋友可以跳过模型参数，交一张图、一个名字、署名和许可就行。
 
 - 不熟悉 Git？填一张[作品投稿单](https://github.com/Richyyyyyyyyy/PelicanZoo/issues/new?template=submission.yml)，附图或原作链接，讲一句这只鸟的故事。
-- 会提 PR？照着[投稿指南](CONTRIBUTING.zh-CN.md)填一张卡片。原件按字节保存，PNG 预览单独放。
+- 会提 PR？照着[投稿指南](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/CONTRIBUTING.zh-CN.md)填一张卡片。原件按字节保存，PNG 预览单独放。
 - 只知道别人画过？给原链接和作者即可。授权不清楚时只登记链接。
 
 ## 想研究这群鸟
@@ -76,16 +76,16 @@ python zoo.py check
 python zoo.py db
 ```
 
-[JSONL 数据](dataset/results.jsonl)可直接逐行读取。`db` 生成本地 `dataset/zoo.sqlite`，其中 `results` 是全馆，`benchmark` 视图只含三条基准轨道。见[字段、目录和查询示例](docs/records.zh-CN.md)。
+[JSONL 数据](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/dataset/results.jsonl)可直接逐行读取。`db` 生成本地 `dataset/zoo.sqlite`，其中 `results` 是全馆，`benchmark` 视图只含三条基准轨道。见[字段、目录和查询示例](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/records.zh-CN.md)。
 
-`usage_costs` 视图单列 token 总数、缓存命中、请求模型的 API 估价、可能路由模型的估价及已知实付。见[计价方法](docs/records.zh-CN.md#token-用量与-api-估价)。
+`usage_costs` 视图单列 token 总数、缓存命中、请求模型的 API 估价、可能路由模型的估价及已知实付。见[计价方法](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/records.zh-CN.md#token-用量与-api-估价)。
 
-想动手改造动物园？[画廊前端](web/src/)用 TypeScript 和浏览器原生 API 编写，构建步骤见[开发指南](CONTRIBUTING.zh-CN.md#开发画廊)。
+想动手改造动物园？[画廊前端](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/web/src)用 TypeScript 和浏览器原生 API 编写，构建步骤见[开发指南](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/CONTRIBUTING.zh-CN.md#开发画廊)。
 
 ## 致谢与许可
 
 向 [Simon Willison 的鹈鹕骑车实验](https://github.com/simonw/pelican-bicycle)致意。还可以去 [Pelican Benchmark](https://pelicanbenchmark.com/) 和 [PelicanMap](https://pelicanmap.aveniqa.com/) 串门。
 
-工具、文档和画廊代码采用 [MIT](LICENSE)。[作品和预览](docs/artwork-terms.md)按各自的 `license` 与署名处理，收录不代表可以任意转载。请先审查下载的 HTML、SVG 或其他源码，再在隔离环境里运行。
+工具、文档和画廊代码采用 [MIT](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/LICENSE)。[作品和预览](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/artwork-terms.md)按各自的 `license` 与署名处理，收录不代表可以任意转载。请先审查下载的 HTML、SVG 或其他源码，再在隔离环境里运行。
 
 *离园前请检查随身物品，尤其是自行车。*

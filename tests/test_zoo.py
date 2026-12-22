@@ -7,9 +7,12 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
 
+from markdown_it import MarkdownIt
 from PIL import Image
 
 import zoo
@@ -18,8 +21,10 @@ from pricing import check_usage, estimate
 
 
 class Documentation(unittest.TestCase):
+    repository_url = "https://github.com/Richyyyyyyyyy/PelicanZoo"
+
     def test_readme_language_switches_follow_main(self):
-        base = "https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/"
+        base = self.repository_url + "/blob/main/"
         switches = {
             "README.md": f"English · [简体中文]({base}README.zh-CN.md)",
             "README.zh-CN.md": f"[English]({base}README.md) · 简体中文",
@@ -28,6 +33,40 @@ class Documentation(unittest.TestCase):
             with self.subTest(readme=filename):
                 lines = (zoo.ROOT / filename).read_text(encoding="utf-8").splitlines()
                 self.assertTrue(expected in lines, f"{filename} must use this language switch: {expected}")
+
+    def test_readme_navigation_follows_main(self):
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.targets = set()
+
+            def handle_starttag(self, tag, attrs):
+                href = dict(attrs).get("href") if tag == "a" else None
+                if href:
+                    self.targets.add(href)
+
+        markdown = MarkdownIt("commonmark", {"html": True}).enable("table")
+        prefix = urlsplit(self.repository_url).path.lower() + "/"
+        for filename in ("README.md", "README.zh-CN.md"):
+            links = Links()
+            links.feed(markdown.render((zoo.ROOT / filename).read_text(encoding="utf-8")))
+            links.close()
+            for target in sorted(links.targets):
+                with self.subTest(readme=filename, href=target):
+                    if target.startswith("#"):
+                        continue
+                    url = urlsplit(target)
+                    self.assertTrue(url.scheme, "Use an absolute URL to avoid inheriting the current commit")
+                    if url.hostname != "github.com" or not url.path.lower().startswith(prefix):
+                        continue
+                    kind, _, destination = url.path[len(prefix):].partition("/")
+                    if kind not in ("blob", "tree"):
+                        continue
+                    ref, _, path = destination.partition("/")
+                    self.assertEqual(ref, "main")
+                    checkout_path = zoo.ROOT / unquote(path)
+                    self.assertTrue(checkout_path.is_file() if kind == "blob" else checkout_path.is_dir(),
+                                    f"Missing {kind} target in the checkout: {path}")
 
 
 class Metering(unittest.TestCase):

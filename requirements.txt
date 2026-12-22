@@ -1,2 +1,3 @@
 jsonschema==4.25.1
 Pillow>=12.1,<14
+markdown-it-py==4.0.0
