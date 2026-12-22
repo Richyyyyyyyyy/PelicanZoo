@@ -184,7 +184,10 @@ def check_gallery(browser, url, width):
         expect(page.locator("#details .usage")).to_contain_text("$0.4005")
         page.locator(".player-tools button").last.click()
         expect(page.locator(".art-player.expanded")).to_have_count(1)
-        page.locator(".player-tools button").last.click()
+        page.keyboard.press("Escape")
+        expect(page.locator(".art-player.expanded")).to_have_count(0)
+        expect(page.locator("dialog")).to_be_visible()
+        expect(page).to_have_url(urljoin(url, "#art/20261119-coast"))
         page.locator(".player-tools button").first.click()
         expect(frame).to_have_count(0)
         page.locator(".player-tools button").first.click()
@@ -213,7 +216,16 @@ def check_gallery(browser, url, width):
         page.keyboard.press("Escape")
         expect(page.locator("dialog")).not_to_be_visible()
         page.goto(urljoin(url, "#/art/" + row["id"]))
+        expect(page.locator("dialog")).to_be_visible()
         expect(page.locator("dialog article h2")).to_have_text(row.get("title_en", row["title"]))
+        # Reopen the very same URL before the queued close event is dispatched.
+        page.evaluate("""() => {
+            const link = location.hash;
+            document.querySelector("#close").click();
+            location.hash = link;
+        }""")
+        expect(page.locator("dialog")).to_be_visible()
+        expect(page).to_have_url(urljoin(url, "#/art/" + row["id"]))
         page.locator("#close").click()
         expect(page).to_have_url(url)
         break

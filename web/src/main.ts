@@ -44,14 +44,24 @@ function visit(row: Entry) {
   else location.hash = "art/" + row.id;
 }
 
+// The browser queues the close event. Clear the old route on dismissal so a
+// link opened immediately afterwards cannot be erased by a late close event.
+function clearArtworkRoute() {
+  if (!offline && /^#\/?art\//.test(location.hash)) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
 window.addEventListener("hashchange", openFromLink);
+get("dialog form", HTMLFormElement).addEventListener("submit", clearArtworkRoute);
+dialog.addEventListener("cancel", event => {
+  if (playback.shrinkExpanded()) event.preventDefault();
+  else clearArtworkRoute();
+});
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
   playback.reset(details);
   playback.update();
-  if (!offline && /^#\/?art\//.test(location.hash)) {
-    history.replaceState(null, "", location.pathname + location.search);
-  }
 });
 
 function selection() {

@@ -299,13 +299,12 @@
     update();
   });
   document.addEventListener("visibilitychange", update);
-  dialog.addEventListener("cancel", (event) => {
+  function shrinkExpanded() {
     const shrink = dialog.querySelector(".art-player.expanded .player-tools button:last-child");
-    if (shrink) {
-      event.preventDefault();
-      shrink.click();
-    }
-  });
+    if (!shrink) return false;
+    shrink.click();
+    return true;
+  }
 
   // web/src/usage.ts
   var countTokens = (n) => n == null ? "—" : n.toLocaleString("en-US");
@@ -760,14 +759,21 @@
     if (offline) openDetails([row]);
     else location.hash = "art/" + row.id;
   }
+  function clearArtworkRoute() {
+    if (!offline && /^#\/?art\//.test(location.hash)) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
   window.addEventListener("hashchange", openFromLink);
+  get("dialog form", HTMLFormElement).addEventListener("submit", clearArtworkRoute);
+  dialog2.addEventListener("cancel", (event) => {
+    if (shrinkExpanded()) event.preventDefault();
+    else clearArtworkRoute();
+  });
   dialog2.addEventListener("close", () => {
     if (dialog2.open) return;
     reset(details);
     update();
-    if (!offline && /^#\/?art\//.test(location.hash)) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
   });
   function selection() {
     get("#clear").hidden = !chosen.size;

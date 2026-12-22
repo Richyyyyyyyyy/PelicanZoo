@@ -206,10 +206,9 @@ motion.addEventListener("change", () => {
 });
 
 document.addEventListener("visibilitychange", update);
-dialog.addEventListener("cancel", event => {
+export function shrinkExpanded() {
   const shrink = dialog.querySelector<HTMLButtonElement>(".art-player.expanded .player-tools button:last-child");
-  if (shrink) {
-    event.preventDefault();
-    shrink.click();
-  }
-});
+  if (!shrink) return false;
+  shrink.click();
+  return true;
+}
