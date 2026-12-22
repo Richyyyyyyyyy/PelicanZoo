@@ -65,3 +65,28 @@ FROM routing GROUP BY model_id, effective_id, evidence;
 SELECT profile, architecture, count(*) FROM image_benchmark
 GROUP BY profile, architecture;
 ```
+
+## Token usage and API prices
+
+The public record contains aggregate `run.usage` counters only. For Codex, sum one fresh `last_token_usage` per increase of the cumulative counter and reconcile against the final counter. Use the whole recorded session for multi-turn works. For MiniMax, sum the first coding turn's message usage and include cache reads in input. Exclude unrelated deployment work. The two image records cover only the orchestrating agent during the generation turn.
+
+| Field | Meaning |
+| --- | --- |
+| `source`, `scope` | Origin of the counts. `agent` covers the recorded run. `partial-agent` stops at an interruption. `image-agent-only` excludes the image endpoint and uses `agent_model`. `image` has no text estimate. |
+| `requests`, `peak_request_input_tokens` | Metered calls and largest single input including cache hits. |
+| `input_tokens`, `cached_input_tokens` | All input and the cached subset. Report zero only for a known zero. |
+| `output_tokens`, `reasoning_tokens` | All output and the reasoning subset. Do not add reasoning a second time. |
+| `total_tokens`, `unreconciled` | Client total. Set the flag when input plus output disagrees. Such records keep the original counters without an estimate. |
+| `off_peak` | The off-peak subset of input, cached input and output. DeepSeek uses the timestamp of each recorded usage event as an approximation of billing time. |
+| `cost_usd` | Actual measured charge only. Unknown stays null. |
+
+[Published rates](../pricing.json) are a dated reference for repricing, independent of subscriptions and historical invoices. Sources are [OpenAI Standard](https://developers.openai.com/api/docs/pricing.md), [Grok](https://docs.grok.com/developers/models/grok-4.7), [MiniMax](https://platform.minimax.io/docs/pricing/overview) and [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/).
+
+Calculate `((input − cached) × input rate + cached × cache rate + output × output rate) / 1,000,000` in USD, separately for each time band. Check the largest single request against the short-context limit. Leave the estimate blank for unsupported or mixed long contexts, missing inputs, unknown prices or inconsistent totals. No separate tool fees, cache writes, discounts, taxes or image-generation charges are included.
+
+In the JSONL export, `api_estimate.usd` uses the requested ID, or the agent ID for image orchestration. `route_usd` is a second scenario using the same counts under the attributed model's tariff. Do not sum those columns. See the SQLite view `usage_costs` for both estimates alongside `paid_usd`.
+
+```sql
+SELECT id, total_tokens, priced_model, estimated_usd, route_model, route_usd, paid_usd
+FROM usage_costs ORDER BY estimated_usd DESC;
+```

@@ -11,7 +11,46 @@ from pathlib import Path
 from unittest.mock import patch
 
 import zoo
-from catalog import exports, write_sqlite
+from catalog import exports, players, write_sqlite
+from pricing import check_usage, estimate
+
+
+class Metering(unittest.TestCase):
+    def setUp(self):
+        self.run_data = {"model": {"id": "gpt-6.2-sol"}, "usage": {
+            "input_tokens": 1_000_000, "cached_input_tokens": 800_000,
+            "output_tokens": 10_000, "reasoning_tokens": 2_000, "total_tokens": 1_010_000,
+            "peak_request_input_tokens": 200_000, "cost_usd": 0.04}}
+
+    def test_cache_reasoning_and_route_hypothesis(self):
+        self.run_data["routing"] = {"effective_id": "gpt-5.6-luna", "evidence": "owner-review"}
+        result = estimate(self.run_data)
+        self.assertEqual(result["usd"], 0.58)
+        self.assertEqual(result["route_usd"], 0.068)
+        self.assertEqual(self.run_data["usage"]["cost_usd"], 0.04)
+
+    def test_no_guessing_incomplete_or_long_context(self):
+        for change in ({"peak_request_input_tokens": 272001}, {"cached_input_tokens": None},
+                       {"scope": "image"}, {"unreconciled": True}):
+            row = copy.deepcopy(self.run_data)
+            row["usage"].update(change)
+            self.assertIsNone(estimate(row))
+        self.run_data["model"]["id"] = "unknown"
+        self.assertIsNone(estimate(self.run_data))
+
+    def test_mismatch_and_impossible_breakdowns(self):
+        for change in ({"output_tokens": 500}, {"total_tokens": 1000}, {"cached_input_tokens": 1000001}):
+            with self.assertRaises(ValueError):
+                check_usage({**self.run_data["usage"], **change})
+        check_usage({**self.run_data["usage"], "total_tokens": 1000, "unreconciled": True})
+
+    def test_off_peak_split(self):
+        self.run_data["model"]["id"] = "deepseek-flash"
+        self.assertIsNone(estimate(self.run_data))
+        self.run_data["usage"]["off_peak"] = {"input_tokens": 500000,
+                                             "cached_input_tokens": 400000, "output_tokens": 5000}
+        check_usage(self.run_data["usage"])
+        self.assertAlmostEqual(estimate(self.run_data)["usd"], 0.0576)
 
 
 def attempt(track="claude-code"):
@@ -156,6 +195,15 @@ class Pipeline(unittest.TestCase):
                        patch("sys.stdout", new_callable=io.StringIO)):
             target.start()
             self.addCleanup(target.stop)
+
+    def test_unreviewed_html_and_stale_approval(self):
+        row = attempt()
+        row["artifact"]["file"] = "original.html"
+        self.assertEqual(players(self.root, [row]), ({}, {}))
+        (self.root / "web").mkdir()
+        (self.root / "web/playback.json").write_text('{"demo-1": "old"}')
+        with self.assertRaisesRegex(ValueError, "stale playback"):
+            players(self.root, [row])
 
     def test_plan_both_tracks(self):
         zoo.plan("pelican-2d-zh-v1", "pilot", 5)

@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+&lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--sky:#bfe9ff;--sun:#ffd76b;--ink:#17324d;--road:#4f6b7a;--grass:#8fcf7b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(#dff6ff,#f8fdff);font-family:system-ui,&quot;Microsoft YaHei&quot;,sans-serif;color:var(--ink);display:grid;place-items:center;min-height:100vh;padding:20px}
+.scene{width:min(1000px,100%);aspect-ratio:16/10;background:var(--sky);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #17324d22;position:relative}
+svg{display:block;width:100%;height:100%}.title{position:absolute;left:26px;top:20px;font-size:clamp(18px,3vw,30px);font-weight:700;letter-spacing:.08em;text-shadow:0 2px 0 #ffffff99}.hint{position:absolute;right:26px;top:25px;font-size:12px;background:#ffffff99;padding:7px 10px;border-radius:99px}
+#pelican{animation:bob 1.2s ease-in-out infinite}#bike{animation:roll 1.2s linear infinite;transform-origin:500px 350px}.wing{animation:flap 1.2s ease-in-out infinite;transform-origin:440px 220px}.cloud{animation:drift 18s linear infinite}.cloud.slow{animation-duration:25s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes flap{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-10deg)}}@keyframes roll{to{transform:translateX(38px)}}@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(1000px)}}
+@media (prefers-reduced-motion:reduce){#pelican,#bike,.wing,.cloud{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;scene&quot; aria-label=&quot;一只鹈鹕骑着自行车穿过海边小路的2D动画&quot;&gt;
+&lt;div class=&quot;title&quot;&gt;鹈鹕的海风单车&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;SVG 2D 动画&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 1000 625&quot; role=&quot;img&quot; aria-labelledby=&quot;t d&quot;&gt;
+&lt;title id=&quot;t&quot;&gt;鹈鹕骑自行车&lt;/title&gt;&lt;desc id=&quot;d&quot;&gt;鹈鹕踩着自行车沿海边小路前进，车轮旋转，翅膀轻轻扇动。&lt;/desc&gt;
+&lt;defs&gt;
+&lt;linearGradient id=&quot;sea&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#9be4f7&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#59bdd8&quot;/&gt;&lt;/linearGradient&gt;
+&lt;linearGradient id=&quot;sand&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#ffe8a4&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#f5bd67&quot;/&gt;&lt;/linearGradient&gt;
+&lt;filter id=&quot;shadow&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;7&quot;/&gt;&lt;/filter&gt;
+&lt;/defs&gt;
+&lt;rect width=&quot;1000&quot; height=&quot;625&quot; fill=&quot;#bfe9ff&quot;/&gt;&lt;circle cx=&quot;850&quot; cy=&quot;100&quot; r=&quot;48&quot; fill=&quot;#ffd76b&quot; opacity=&quot;.85&quot;/&gt;
+&lt;g class=&quot;cloud&quot; fill=&quot;#fff&quot; opacity=&quot;.8&quot;&gt;&lt;ellipse cx=&quot;150&quot; cy=&quot;120&quot; rx=&quot;70&quot; ry=&quot;24&quot;/&gt;&lt;ellipse cx=&quot;215&quot; cy=&quot;113&quot; rx=&quot;45&quot; ry=&quot;30&quot;/&gt;&lt;ellipse cx=&quot;270&quot; cy=&quot;124&quot; rx=&quot;58&quot; ry=&quot;22&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;cloud slow&quot; fill=&quot;#fff&quot; opacity=&quot;.55&quot;&gt;&lt;ellipse cx=&quot;670&quot; cy=&quot;170&quot; rx=&quot;65&quot; ry=&quot;18&quot;/&gt;&lt;ellipse cx=&quot;735&quot; cy=&quot;164&quot; rx=&quot;38&quot; ry=&quot;25&quot;/&gt;&lt;ellipse cx=&quot;778&quot; cy=&quot;172&quot; rx=&quot;48&quot; ry=&quot;17&quot;/&gt;&lt;/g&gt;
+&lt;path d=&quot;M0 300 Q180 250 360 305 T720 295 T1000 300 V430 H0Z&quot; fill=&quot;url(#sea)&quot;/&gt;
+&lt;path d=&quot;M0 385 Q170 350 340 390 T680 380 T1000 390 V625 H0Z&quot; fill=&quot;url(#sand)&quot;/&gt;
+&lt;path d=&quot;M0 495 Q240 450 500 500 T1000 490 V625 H0Z&quot; fill=&quot;#6e9b74&quot; opacity=&quot;.5&quot;/&gt;
+&lt;path d=&quot;M0 540 Q220 500 470 535 T1000 520&quot; fill=&quot;none&quot; stroke=&quot;#4f6b7a&quot; stroke-width=&quot;42&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path d=&quot;M0 540 Q220 500 470 535 T1000 520&quot; fill=&quot;none&quot; stroke=&quot;#dbe8e8&quot; stroke-width=&quot;4&quot; stroke-dasharray=&quot;18 18&quot; opacity=&quot;.9&quot;/&gt;
+&lt;ellipse cx=&quot;510&quot; cy=&quot;492&quot; rx=&quot;175&quot; ry=&quot;22&quot; fill=&quot;#17324d&quot; opacity=&quot;.16&quot; filter=&quot;url(#shadow)&quot;/&gt;
+&lt;g id=&quot;bike&quot; fill=&quot;none&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+&lt;circle cx=&quot;390&quot; cy=&quot;470&quot; r=&quot;70&quot; fill=&quot;#eaf8ff&quot; stroke=&quot;#2e6f85&quot;/&gt;&lt;circle cx=&quot;650&quot; cy=&quot;470&quot; r=&quot;70&quot; fill=&quot;#eaf8ff&quot; stroke=&quot;#2e6f85&quot;/&gt;
+&lt;path d=&quot;M390 470 L490 355 L650 470 L540 470 Z&quot; stroke=&quot;#ef6d5b&quot;/&gt;&lt;path d=&quot;M490 355 L540 470 M490 355 L450 330 M540 470 L570 400&quot;/&gt;&lt;path d=&quot;M450 330 h-32 M570 400 h32&quot;/&gt;
+&lt;circle cx=&quot;540&quot; cy=&quot;470&quot; r=&quot;14&quot; fill=&quot;#ffd76b&quot;/&gt;&lt;path d=&quot;M540 470 l-34 24 M540 470 l30 25&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;pelican&quot;&gt;
+&lt;ellipse cx=&quot;505&quot; cy=&quot;305&quot; rx=&quot;85&quot; ry=&quot;98&quot; fill=&quot;#f5f7f4&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;ellipse class=&quot;wing&quot; cx=&quot;440&quot; cy=&quot;300&quot; rx=&quot;32&quot; ry=&quot;86&quot; fill=&quot;#d6e4e6&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;6&quot; transform=&quot;rotate(20 440 300)&quot;/&gt;
+&lt;path d=&quot;M560 275 Q620 286 660 320 Q617 335 565 316Z&quot; fill=&quot;#ffd76b&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;path d=&quot;M615 297 Q681 315 642 352 Q590 334 563 313Z&quot; fill=&quot;#ffad58&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;circle cx=&quot;558&quot; cy=&quot;240&quot; r=&quot;44&quot; fill=&quot;#f5f7f4&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;6&quot;/&gt;&lt;circle cx=&quot;572&quot; cy=&quot;233&quot; r=&quot;7&quot; fill=&quot;#17324d&quot;/&gt;&lt;path d=&quot;M545 258 Q560 268 577 258&quot; fill=&quot;none&quot; stroke=&quot;#ef6d5b&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;path d=&quot;M470 381 Q500 400 530 382&quot; fill=&quot;none&quot; stroke=&quot;#ef6d5b&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;path d=&quot;M470 382 L452 430 M530 382 L552 430&quot; stroke=&quot;#ef6d5b&quot; stroke-width=&quot;8&quot;/&gt;
+&lt;path d=&quot;M452 430 l-22 15 M552 430 l22 15&quot; stroke=&quot;#17324d&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;/g&gt;
+&lt;g fill=&quot;#f4c95d&quot; opacity=&quot;.8&quot;&gt;&lt;circle cx=&quot;105&quot; cy=&quot;455&quot; r=&quot;5&quot;/&gt;&lt;circle cx=&quot;145&quot; cy=&quot;430&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;870&quot; cy=&quot;450&quot; r=&quot;4&quot;/&gt;&lt;circle cx=&quot;920&quot; cy=&quot;420&quot; r=&quot;3&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;&lt;/main&gt;
+&lt;/body&gt;&lt;/html&gt;&#13;
+"></iframe></body></html>

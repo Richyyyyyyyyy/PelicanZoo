@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+&lt;style&gt;
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: #1b2a41;
+    font-family: &quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+  }
+  .stage { width: min(92vw, 960px); }
+  svg { width: 100%; height: auto; display: block; border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+
+  /* ---------- 动画 ---------- */
+  @keyframes spin       { to { transform: rotate(360deg); } }
+  @keyframes scrollDash { to { transform: translateX(-160px); } }
+  @keyframes driftSlow  { from { transform: translateX(-220px); } to { transform: translateX(980px); } }
+  @keyframes driftFast  { from { transform: translateX(-320px); } to { transform: translateX(1020px); } }
+  @keyframes bob        { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes flap       { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+  @keyframes headBob    { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
+  @keyframes tailWag    { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+  @keyframes raySpin    { to { transform: rotate(360deg); } }
+  @keyframes dashMove   { 0% { transform: translateX(0); opacity: 0; }
+                          15% { opacity: .9; }
+                          100% { transform: translateX(-140px); opacity: 0; } }
+
+  .wheel  { animation: spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .crank  { animation: spin 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .dashes { animation: scrollDash .8s linear infinite; }
+  .cloud-slow { animation: driftSlow 46s linear infinite; }
+  .cloud-fast { animation: driftFast 30s linear infinite; }
+  .bird   { animation: driftFast 24s linear infinite; }
+  .pelican{ animation: bob .8s ease-in-out infinite; }
+  .wing   { animation: flap .8s ease-in-out infinite; transform-box: fill-box; transform-origin: 12% 18%; }
+  .head   { animation: headBob .8s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 80%; }
+  .tail   { animation: tailWag .8s ease-in-out infinite; transform-box: fill-box; transform-origin: 90% 60%; }
+  .rays   { animation: raySpin 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .speed  { animation: dashMove .9s linear infinite; }
+  .speed.s2 { animation-delay: .3s; }
+  .speed.s3 { animation-delay: .6s; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 800 500&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; role=&quot;img&quot; aria-label=&quot;一只鹈鹕骑着自行车的动画&quot;&gt;
+  &lt;defs&gt;
+    &lt;linearGradient id=&quot;sky&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+      &lt;stop offset=&quot;0&quot; stop-color=&quot;#8ed4f5&quot;/&gt;
+      &lt;stop offset=&quot;.7&quot; stop-color=&quot;#cdeefb&quot;/&gt;
+      &lt;stop offset=&quot;1&quot; stop-color=&quot;#e8f9e8&quot;/&gt;
+    &lt;/linearGradient&gt;
+    &lt;linearGradient id=&quot;ground&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+      &lt;stop offset=&quot;0&quot; stop-color=&quot;#a5d68f&quot;/&gt;
+      &lt;stop offset=&quot;1&quot; stop-color=&quot;#7fb96a&quot;/&gt;
+    &lt;/linearGradient&gt;
+  &lt;/defs&gt;
+
+  &lt;!-- 天空 --&gt;
+  &lt;rect width=&quot;800&quot; height=&quot;500&quot; fill=&quot;url(#sky)&quot;/&gt;
+
+  &lt;!-- 太阳 --&gt;
+  &lt;g transform=&quot;translate(690,80)&quot;&gt;
+    &lt;g class=&quot;rays&quot; stroke=&quot;#ffd34d&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;&gt;
+      &lt;line x1=&quot;0&quot; y1=&quot;-46&quot; x2=&quot;0&quot; y2=&quot;-60&quot;/&gt;&lt;line x1=&quot;0&quot; y1=&quot;46&quot; x2=&quot;0&quot; y2=&quot;60&quot;/&gt;
+      &lt;line x1=&quot;-46&quot; y1=&quot;0&quot; x2=&quot;-60&quot; y2=&quot;0&quot;/&gt;&lt;line x1=&quot;46&quot; y1=&quot;0&quot; x2=&quot;60&quot; y2=&quot;0&quot;/&gt;
+      &lt;line x1=&quot;-32&quot; y1=&quot;-32&quot; x2=&quot;-42&quot; y2=&quot;-42&quot;/&gt;&lt;line x1=&quot;32&quot; y1=&quot;32&quot; x2=&quot;42&quot; y2=&quot;42&quot;/&gt;
+      &lt;line x1=&quot;32&quot; y1=&quot;-32&quot; x2=&quot;42&quot; y2=&quot;-42&quot;/&gt;&lt;line x1=&quot;-32&quot; y1=&quot;32&quot; x2=&quot;-42&quot; y2=&quot;42&quot;/&gt;
+    &lt;/g&gt;
+    &lt;circle r=&quot;34&quot; fill=&quot;#ffd34d&quot;/&gt;
+    &lt;circle r=&quot;34&quot; fill=&quot;#ffe27a&quot; opacity=&quot;.5&quot;/&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 云 --&gt;
+  &lt;g class=&quot;cloud-slow&quot;&gt;&lt;g transform=&quot;translate(120,90)&quot; fill=&quot;#ffffff&quot; opacity=&quot;.95&quot;&gt;
+    &lt;ellipse cx=&quot;0&quot; cy=&quot;0&quot; rx=&quot;46&quot; ry=&quot;20&quot;/&gt;&lt;ellipse cx=&quot;34&quot; cy=&quot;-10&quot; rx=&quot;34&quot; ry=&quot;18&quot;/&gt;
+    &lt;ellipse cx=&quot;-34&quot; cy=&quot;-6&quot; rx=&quot;30&quot; ry=&quot;15&quot;/&gt;
+  &lt;/g&gt;&lt;/g&gt;
+  &lt;g class=&quot;cloud-slow&quot; style=&quot;animation-delay:-22s&quot;&gt;&lt;g transform=&quot;translate(420,140)&quot; fill=&quot;#ffffff&quot; opacity=&quot;.85&quot;&gt;
+    &lt;ellipse cx=&quot;0&quot; cy=&quot;0&quot; rx=&quot;38&quot; ry=&quot;16&quot;/&gt;&lt;ellipse cx=&quot;28&quot; cy=&quot;-9&quot; rx=&quot;26&quot; ry=&quot;14&quot;/&gt;
+  &lt;/g&gt;&lt;/g&gt;
+  &lt;g class=&quot;cloud-fast&quot;&gt;&lt;g transform=&quot;translate(260,55)&quot; fill=&quot;#ffffff&quot; opacity=&quot;.9&quot;&gt;
+    &lt;ellipse cx=&quot;0&quot; cy=&quot;0&quot; rx=&quot;30&quot; ry=&quot;12&quot;/&gt;&lt;ellipse cx=&quot;22&quot; cy=&quot;-7&quot; rx=&quot;20&quot; ry=&quot;10&quot;/&gt;
+  &lt;/g&gt;&lt;/g&gt;
+
+  &lt;!-- 远处飞鸟 --&gt;
+  &lt;g class=&quot;bird&quot; stroke=&quot;#5b7d99&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;path d=&quot;M0 110 q8 -8 16 0 q8 -8 16 0&quot;/&gt;
+    &lt;path d=&quot;M46 128 q6 -6 12 0 q6 -6 12 0&quot;/&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 远山 --&gt;
+  &lt;path d=&quot;M0 430 L140 330 L280 430 Z&quot; fill=&quot;#9bc7a9&quot; opacity=&quot;.8&quot;/&gt;
+  &lt;path d=&quot;M180 430 L360 300 L540 430 Z&quot; fill=&quot;#8ab99b&quot; opacity=&quot;.85&quot;/&gt;
+  &lt;path d=&quot;M470 430 L640 335 L800 430 Z&quot; fill=&quot;#9bc7a9&quot; opacity=&quot;.8&quot;/&gt;
+
+  &lt;!-- 地面 --&gt;
+  &lt;rect y=&quot;430&quot; width=&quot;800&quot; height=&quot;70&quot; fill=&quot;url(#ground)&quot;/&gt;
+  &lt;rect y=&quot;430&quot; width=&quot;800&quot; height=&quot;8&quot; fill=&quot;#e6d7ae&quot;/&gt;
+  &lt;g class=&quot;dashes&quot; stroke=&quot;#c9b98a&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;line x1=&quot;0&quot; y1=&quot;434&quot; x2=&quot;34&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;80&quot; y1=&quot;434&quot; x2=&quot;104&quot; y2=&quot;434&quot;/&gt;
+    &lt;line x1=&quot;160&quot; y1=&quot;434&quot; x2=&quot;194&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;240&quot; y1=&quot;434&quot; x2=&quot;264&quot; y2=&quot;434&quot;/&gt;
+    &lt;line x1=&quot;320&quot; y1=&quot;434&quot; x2=&quot;354&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;400&quot; y1=&quot;434&quot; x2=&quot;424&quot; y2=&quot;434&quot;/&gt;
+    &lt;line x1=&quot;480&quot; y1=&quot;434&quot; x2=&quot;514&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;560&quot; y1=&quot;434&quot; x2=&quot;584&quot; y2=&quot;434&quot;/&gt;
+    &lt;line x1=&quot;640&quot; y1=&quot;434&quot; x2=&quot;674&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;720&quot; y1=&quot;434&quot; x2=&quot;744&quot; y2=&quot;434&quot;/&gt;
+    &lt;line x1=&quot;800&quot; y1=&quot;434&quot; x2=&quot;834&quot; y2=&quot;434&quot;/&gt;&lt;line x1=&quot;880&quot; y1=&quot;434&quot; x2=&quot;904&quot; y2=&quot;434&quot;/&gt;
+  &lt;/g&gt;
+  &lt;!-- 草丛点缀 --&gt;
+  &lt;g class=&quot;dashes&quot; stroke=&quot;#5f9e4e&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot; fill=&quot;none&quot;&gt;
+    &lt;path d=&quot;M30 468 q3 -10 6 0 M40 468 q3 -12 7 0&quot;/&gt;
+    &lt;path d=&quot;M190 478 q3 -10 6 0 M200 478 q3 -12 7 0&quot;/&gt;
+    &lt;path d=&quot;M350 466 q3 -10 6 0 M360 466 q3 -12 7 0&quot;/&gt;
+    &lt;path d=&quot;M510 480 q3 -10 6 0 M520 480 q3 -12 7 0&quot;/&gt;
+    &lt;path d=&quot;M670 470 q3 -10 6 0 M680 470 q3 -12 7 0&quot;/&gt;
+    &lt;path d=&quot;M830 468 q3 -10 6 0 M840 468 q3 -12 7 0&quot;/&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 影子 --&gt;
+  &lt;ellipse cx=&quot;300&quot; cy=&quot;442&quot; rx=&quot;62&quot; ry=&quot;8&quot; fill=&quot;#00000022&quot;/&gt;
+  &lt;ellipse cx=&quot;520&quot; cy=&quot;442&quot; rx=&quot;62&quot; ry=&quot;8&quot; fill=&quot;#00000022&quot;/&gt;
+
+  &lt;!-- 速度线 --&gt;
+  &lt;g stroke=&quot;#ffffff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;line class=&quot;speed&quot;    x1=&quot;200&quot; y1=&quot;300&quot; x2=&quot;255&quot; y2=&quot;300&quot;/&gt;
+    &lt;line class=&quot;speed s2&quot; x1=&quot;180&quot; y1=&quot;345&quot; x2=&quot;245&quot; y2=&quot;345&quot;/&gt;
+    &lt;line class=&quot;speed s3&quot; x1=&quot;205&quot; y1=&quot;390&quot; x2=&quot;260&quot; y2=&quot;390&quot;/&gt;
+  &lt;/g&gt;
+
+  &lt;!-- ================= 自行车 + 鹈鹕 ================= --&gt;
+
+  &lt;!-- 后轮 --&gt;
+  &lt;g class=&quot;wheel&quot;&gt;
+    &lt;g transform=&quot;translate(300,380)&quot;&gt;
+      &lt;circle r=&quot;58&quot; fill=&quot;none&quot; stroke=&quot;#2e3440&quot; stroke-width=&quot;9&quot;/&gt;
+      &lt;circle r=&quot;50&quot; fill=&quot;none&quot; stroke=&quot;#d8dee9&quot; stroke-width=&quot;3&quot;/&gt;
+      &lt;g stroke=&quot;#8a94a6&quot; stroke-width=&quot;2.5&quot;&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;-50&quot; x2=&quot;0&quot; y2=&quot;50&quot;/&gt;&lt;line x1=&quot;-50&quot; y1=&quot;0&quot; x2=&quot;50&quot; y2=&quot;0&quot;/&gt;
+        &lt;line x1=&quot;-35&quot; y1=&quot;-35&quot; x2=&quot;35&quot; y2=&quot;35&quot;/&gt;&lt;line x1=&quot;35&quot; y1=&quot;-35&quot; x2=&quot;-35&quot; y2=&quot;35&quot;/&gt;
+        &lt;line x1=&quot;-19&quot; y1=&quot;-46&quot; x2=&quot;19&quot; y2=&quot;46&quot;/&gt;&lt;line x1=&quot;19&quot; y1=&quot;-46&quot; x2=&quot;-19&quot; y2=&quot;46&quot;/&gt;
+        &lt;line x1=&quot;-46&quot; y1=&quot;-19&quot; x2=&quot;46&quot; y2=&quot;19&quot;/&gt;&lt;line x1=&quot;46&quot; y1=&quot;-19&quot; x2=&quot;-46&quot; y2=&quot;19&quot;/&gt;
+      &lt;/g&gt;
+      &lt;circle r=&quot;8&quot; fill=&quot;#4c566a&quot;/&gt;
+      &lt;rect x=&quot;-6&quot; y=&quot;-56&quot; width=&quot;12&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#ebcb8b&quot;/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 前轮 --&gt;
+  &lt;g class=&quot;wheel&quot;&gt;
+    &lt;g transform=&quot;translate(520,380)&quot;&gt;
+      &lt;circle r=&quot;58&quot; fill=&quot;none&quot; stroke=&quot;#2e3440&quot; stroke-width=&quot;9&quot;/&gt;
+      &lt;circle r=&quot;50&quot; fill=&quot;none&quot; stroke=&quot;#d8dee9&quot; stroke-width=&quot;3&quot;/&gt;
+      &lt;g stroke=&quot;#8a94a6&quot; stroke-width=&quot;2.5&quot;&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;-50&quot; x2=&quot;0&quot; y2=&quot;50&quot;/&gt;&lt;line x1=&quot;-50&quot; y1=&quot;0&quot; x2=&quot;50&quot; y2=&quot;0&quot;/&gt;
+        &lt;line x1=&quot;-35&quot; y1=&quot;-35&quot; x2=&quot;35&quot; y2=&quot;35&quot;/&gt;&lt;line x1=&quot;35&quot; y1=&quot;-35&quot; x2=&quot;-35&quot; y2=&quot;35&quot;/&gt;
+        &lt;line x1=&quot;-19&quot; y1=&quot;-46&quot; x2=&quot;19&quot; y2=&quot;46&quot;/&gt;&lt;line x1=&quot;19&quot; y1=&quot;-46&quot; x2=&quot;-19&quot; y2=&quot;46&quot;/&gt;
+        &lt;line x1=&quot;-46&quot; y1=&quot;-19&quot; x2=&quot;46&quot; y2=&quot;19&quot;/&gt;&lt;line x1=&quot;46&quot; y1=&quot;-19&quot; x2=&quot;-46&quot; y2=&quot;19&quot;/&gt;
+      &lt;/g&gt;
+      &lt;circle r=&quot;8&quot; fill=&quot;#4c566a&quot;/&gt;
+      &lt;rect x=&quot;-6&quot; y=&quot;-56&quot; width=&quot;12&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#ebcb8b&quot;/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 车架 --&gt;
+  &lt;g stroke=&quot;#e05d5d&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; fill=&quot;none&quot;&gt;
+    &lt;line x1=&quot;300&quot; y1=&quot;380&quot; x2=&quot;410&quot; y2=&quot;380&quot;/&gt;          &lt;!-- 下管后段(链) --&gt;
+    &lt;line x1=&quot;410&quot; y1=&quot;380&quot; x2=&quot;368&quot; y2=&quot;272&quot;/&gt;          &lt;!-- 立管 --&gt;
+    &lt;line x1=&quot;368&quot; y1=&quot;272&quot; x2=&quot;498&quot; y2=&quot;290&quot;/&gt;          &lt;!-- 上管 --&gt;
+    &lt;line x1=&quot;410&quot; y1=&quot;380&quot; x2=&quot;498&quot; y2=&quot;290&quot;/&gt;          &lt;!-- 下管 --&gt;
+    &lt;line x1=&quot;300&quot; y1=&quot;380&quot; x2=&quot;368&quot; y2=&quot;272&quot;/&gt;          &lt;!-- 后叉上 --&gt;
+  &lt;/g&gt;
+  &lt;!-- 前叉 + 车把 --&gt;
+  &lt;line x1=&quot;520&quot; y1=&quot;380&quot; x2=&quot;498&quot; y2=&quot;290&quot; stroke=&quot;#e05d5d&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;line x1=&quot;498&quot; y1=&quot;290&quot; x2=&quot;492&quot; y2=&quot;248&quot; stroke=&quot;#4c566a&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M492 248 q-14 -8 -26 2&quot; stroke=&quot;#4c566a&quot; stroke-width=&quot;7&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;circle cx=&quot;466&quot; cy=&quot;250&quot; r=&quot;6&quot; fill=&quot;#2e3440&quot;/&gt;
+  &lt;!-- 车座 --&gt;
+  &lt;line x1=&quot;368&quot; y1=&quot;272&quot; x2=&quot;362&quot; y2=&quot;258&quot; stroke=&quot;#4c566a&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M338 254 q30 -12 56 0 q-6 10 -30 10 q-22 0 -26 -10 Z&quot; fill=&quot;#3b4252&quot;/&gt;
+
+  &lt;!-- 远侧腿（深色，在车身后面） --&gt;
+  &lt;path fill=&quot;none&quot; stroke=&quot;#d68a2e&quot; stroke-width=&quot;11&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;animate attributeName=&quot;d&quot; dur=&quot;1.6s&quot; repeatCount=&quot;indefinite&quot;
+      values=&quot;M376 296 Q404 322 404 380;
+              M376 296 Q414 330 404 400;
+              M376 296 Q420 348 404 408;
+              M376 296 Q414 346 404 400;
+              M376 296 Q404 336 404 380;
+              M376 296 Q394 330 404 360;
+              M376 296 Q388 348 404 352;
+              M376 296 Q394 346 404 360;
+              M376 296 Q404 322 404 380&quot;/&gt;
+  &lt;/path&gt;
+  &lt;path fill=&quot;#d68a2e&quot;&gt;
+    &lt;animate attributeName=&quot;d&quot; dur=&quot;1.6s&quot; repeatCount=&quot;indefinite&quot;
+      values=&quot;M394 372 h22 v10 h-22 Z;
+              M394 392 h22 v10 h-22 Z;
+              M394 400 h22 v10 h-22 Z;
+              M394 392 h22 v10 h-22 Z;
+              M394 372 h22 v10 h-22 Z;
+              M394 352 h22 v10 h-22 Z;
+              M394 344 h22 v10 h-22 Z;
+              M394 352 h22 v10 h-22 Z;
+              M394 372 h22 v10 h-22 Z&quot;/&gt;
+  &lt;/path&gt;
+
+  &lt;!-- ============ 鹈鹕身体（整体轻微上下浮动） ============ --&gt;
+  &lt;g class=&quot;pelican&quot;&gt;
+    &lt;!-- 尾巴 --&gt;
+    &lt;g class=&quot;tail&quot;&gt;
+      &lt;path d=&quot;M318 262 q-34 -6 -46 14 q22 4 48 8 Z&quot; fill=&quot;#f4f6f8&quot;/&gt;
+      &lt;path d=&quot;M320 276 q-30 2 -40 18 q20 0 44 -2 Z&quot; fill=&quot;#e4e9ee&quot;/&gt;
+    &lt;/g&gt;
+
+    &lt;!-- 身体 --&gt;
+    &lt;ellipse cx=&quot;376&quot; cy=&quot;272&quot; rx=&quot;62&quot; ry=&quot;44&quot; fill=&quot;#ffffff&quot;/&gt;
+    &lt;ellipse cx=&quot;366&quot; cy=&quot;286&quot; rx=&quot;44&quot; ry=&quot;26&quot; fill=&quot;#eef2f5&quot;/&gt;
+
+    &lt;!-- 翅膀（握着车把，轻微扇动） --&gt;
+    &lt;g class=&quot;wing&quot;&gt;
+      &lt;path d=&quot;M352 250 q52 -10 84 22 q10 12 2 20 q-52 8 -86 -18 q-8 -14 0 -24 Z&quot; fill=&quot;#f4f6f8&quot; stroke=&quot;#d9dfe6&quot; stroke-width=&quot;2&quot;/&gt;
+      &lt;path d=&quot;M436 270 q22 -14 30 -20&quot; stroke=&quot;#f4f6f8&quot; stroke-width=&quot;12&quot; stroke-linecap=&quot;round&quot; fill=&quot;none&quot;/&gt;
+      &lt;circle cx=&quot;466&quot; cy=&quot;250&quot; r=&quot;7&quot; fill=&quot;#f4f6f8&quot;/&gt;
+    &lt;/g&gt;
+
+    &lt;!-- 脖子 --&gt;
+    &lt;path d=&quot;M414 258 q34 -10 44 -52 q4 -22 18 -30&quot; fill=&quot;none&quot; stroke=&quot;#ffffff&quot; stroke-width=&quot;26&quot; stroke-linecap=&quot;round&quot;/&gt;
+
+    &lt;!-- 头 --&gt;
+    &lt;g class=&quot;head&quot;&gt;
+      &lt;circle cx=&quot;486&quot; cy=&quot;176&quot; r=&quot;26&quot; fill=&quot;#ffffff&quot;/&gt;
+      &lt;!-- 头顶羽冠 --&gt;
+      &lt;path d=&quot;M470 156 q-6 -14 4 -18 q2 8 6 12 q4 -12 12 -12 q-2 10 -6 16 Z&quot; fill=&quot;#ffe08a&quot;/&gt;
+      &lt;!-- 眼睛 --&gt;
+      &lt;circle cx=&quot;494&quot; cy=&quot;170&quot; r=&quot;4.5&quot; fill=&quot;#2e3440&quot;/&gt;
+      &lt;circle cx=&quot;495.5&quot; cy=&quot;168.5&quot; r=&quot;1.5&quot; fill=&quot;#ffffff&quot;/&gt;
+      &lt;!-- 长喙 + 喉囊 --&gt;
+      &lt;path d=&quot;M506 168 q56 -2 74 12 q-52 6 -74 2 Z&quot; fill=&quot;#f5a623&quot;/&gt;
+      &lt;path d=&quot;M508 176 q50 4 66 8 q-16 22 -44 20 q-20 -2 -22 -28 Z&quot; fill=&quot;#f7b84b&quot;/&gt;
+      &lt;path d=&quot;M508 176 q50 4 66 8&quot; fill=&quot;none&quot; stroke=&quot;#e09112&quot; stroke-width=&quot;2&quot;/&gt;
+      &lt;circle cx=&quot;572&quot; cy=&quot;180&quot; r=&quot;3&quot; fill=&quot;#e09112&quot;/&gt;
+    &lt;/g&gt;
+
+    &lt;!-- 近侧腿（踩着脚踏，SMIL 变形跟随曲柄） --&gt;
+    &lt;path fill=&quot;none&quot; stroke=&quot;#f5a623&quot; stroke-width=&quot;12&quot; stroke-linecap=&quot;round&quot;&gt;
+      &lt;animate attributeName=&quot;d&quot; dur=&quot;1.6s&quot; repeatCount=&quot;indefinite&quot;
+        values=&quot;M384 298 Q412 350 416 352;
+                M384 298 Q424 344 416 360;
+                M384 298 Q428 330 416 380;
+                M384 298 Q424 348 416 400;
+                M384 298 Q412 352 416 408;
+                M384 298 Q400 352 416 400;
+                M384 298 Q396 336 416 380;
+                M384 298 Q400 344 416 360;
+                M384 298 Q412 350 416 352&quot;/&gt;
+    &lt;/path&gt;
+    &lt;!-- 近侧脚蹼（踩在脚踏上） --&gt;
+    &lt;path fill=&quot;#f5a623&quot;&gt;
+      &lt;animate attributeName=&quot;d&quot; dur=&quot;1.6s&quot; repeatCount=&quot;indefinite&quot;
+        values=&quot;M406 344 h24 v10 h-24 Z;
+                M406 352 h24 v10 h-24 Z;
+                M406 372 h24 v10 h-24 Z;
+                M406 392 h24 v10 h-24 Z;
+                M406 400 h24 v10 h-24 Z;
+                M406 392 h24 v10 h-24 Z;
+                M406 372 h24 v10 h-24 Z;
+                M406 352 h24 v10 h-24 Z;
+                M406 344 h24 v10 h-24 Z&quot;/&gt;
+    &lt;/path&gt;
+  &lt;/g&gt;
+
+  &lt;!-- 曲柄 + 脚踏（旋转） --&gt;
+  &lt;g class=&quot;crank&quot;&gt;
+    &lt;g transform=&quot;translate(410,380)&quot;&gt;
+      &lt;line x1=&quot;0&quot; y1=&quot;-28&quot; x2=&quot;0&quot; y2=&quot;28&quot; stroke=&quot;#3b4252&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;/&gt;
+      &lt;rect x=&quot;-13&quot; y=&quot;-34&quot; width=&quot;26&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#2e3440&quot;/&gt;
+      &lt;rect x=&quot;-13&quot; y=&quot;26&quot; width=&quot;26&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#2e3440&quot;/&gt;
+      &lt;circle r=&quot;9&quot; fill=&quot;#3b4252&quot;/&gt;
+      &lt;circle r=&quot;4&quot; fill=&quot;#8a94a6&quot;/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;&#13;
+"></iframe></body></html>

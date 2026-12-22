@@ -72,3 +72,23 @@ GROUP BY batch_id, track, prompt_id, provider, model_id, agent_version, reasonin
 `run.model.id` 保留请求名，`resolved_id` 只填服务返回值。另用 `run.routing.effective_id` 保存归因，`evidence` 可为提供商日志 `provider-log`、指纹 `modeltrace` 或所有者看图判断 `owner-review`。后者属于人工判定，不能视作实测回执。存疑用 `run.routing_review_pending: true`，无证据时两项都省略。SQL 视图 `routing` 区分这几类数据。
 
 文生图用[图像模板](../templates/image.json)，参数见[协议](benchmark.zh-CN.md)。`image_benchmark` 视图可按采样条件和架构查询。
+
+## Token 用量与 API 估价
+
+只公开 `run.usage` 汇总计数。Codex 依据累计数变化逐次取 `last_token_usage`，汇总后与最终累计数核对。多轮作品按相关会话统计，MiniMax 只取首次编程轮的两次模型调用，把缓存读取并入输入，排除后续部署。两条生图记录只统计出图轮中负责调用工具的 Agent。
+
+| 字段 | 含义 |
+| --- | --- |
+| `source`、`scope` | 计数来源与范围。`agent` 为整次记录，`partial-agent` 截至中断，`image-agent-only` 只含 `agent_model` 的调用，`image` 不套用文本单价。 |
+| `requests`、`peak_request_input_tokens` | 已记录的请求数与最大单次输入量，包含命中缓存。 |
+| `input_tokens`、`cached_input_tokens` | 全部输入和其中的缓存命中。确认未命中才填 0。 |
+| `output_tokens`、`reasoning_tokens` | 全部输出和其中的推理 token，避免重复计费。 |
+| `total_tokens`、`unreconciled` | 客户端报告的总数。与输入输出之和不符时标记，保留原始计数并暂停估价。 |
+| `off_peak` | 低峰时段的输入、缓存和输出子集。DeepSeek 按每次用量事件的时间近似划分峰谷。 |
+| `cost_usd` | 只记实付。未知留空。 |
+
+[单价表](../pricing.json)按标注日期的公开价格统一换算，来源为 [OpenAI](https://developers.openai.com/api/docs/pricing.md)、[Grok](https://docs.grok.com/developers/models/grok-4.7)、[MiniMax](https://platform.minimax.io/docs/pricing/overview) 和 [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/)。
+
+美元估价为 `((输入 − 缓存命中) × 输入单价 + 缓存命中 × 缓存单价 + 输出 × 输出单价) / 1,000,000`。峰谷分开计算。用最大单次输入量检查上下文档位，超出当前表支持范围、计数或报价不全时不估价。工具、缓存写入附加费、订阅折扣、税费及生图费用均未计入。
+
+JSONL 的 `api_estimate.usd` 按请求模型估价，生图调度用对应的 Agent 型号。`route_usd` 假设相同 token 用量按另一种路由计价，两列不要相加。可查 SQLite 的 `usage_costs` 视图，实付另存 `paid_usd`。

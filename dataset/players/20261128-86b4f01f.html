@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;鹈鹕的海岸骑行&lt;/title&gt;
+  &lt;style&gt;
+    :root { color-scheme: dark; --ink: #14304b; --foam: #e9fbff; --sun: #ffd36b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      overflow-x: hidden;
+      font-family: &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, system-ui, sans-serif;
+      background: #09253b;
+      color: var(--foam);
+    }
+    .scene-shell {
+      width: min(1180px, 100%);
+      border: 1px solid rgba(233,251,255,.18);
+      border-radius: 26px;
+      padding: clamp(14px, 2.5vw, 30px);
+      background: linear-gradient(145deg, rgba(21,64,91,.96), rgba(8,33,54,.97));
+      box-shadow: 0 26px 70px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.12);
+    }
+    .scene-header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 4px 16px; }
+    h1 { margin: 0; font-size: clamp(22px, 4vw, 38px); letter-spacing: .05em; font-weight: 700; }
+    .tagline { margin: 6px 0 0; color: #b9d9e5; font-size: clamp(12px, 1.6vw, 15px); }
+    .badge { padding: 7px 11px; border-radius: 999px; background: rgba(255,211,107,.13); color: #ffd36b; font-size: 12px; white-space: nowrap; }
+    .stage { position: relative; overflow: hidden; border-radius: 20px; background: #7cd9ef; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    svg { display: block; width: 100%; height: auto; }
+    .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 13px 4px 0; }
+    .button-row { display: flex; gap: 8px; }
+    button { border: 0; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 13px; color: var(--ink); background: #e9fbff; cursor: pointer; transition: transform .2s, background .2s; }
+    button:hover { transform: translateY(-1px); background: #fff; }
+    button:focus-visible { outline: 3px solid #ffd36b; outline-offset: 3px; }
+    .motion-note { color: #a9c9d6; font-size: 12px; }
+    .stage.is-paused .animated, .stage.is-paused .drift, .stage.is-paused .pelican, .stage.is-paused .bubble, .stage.is-reduced .animated { animation-play-state: paused !important; }
+    .stage.is-reduced .drift { animation: none !important; }
+    .stage.is-reduced .pelican { animation: none !important; }
+    .pelican { transform-box: fill-box; transform-origin: center bottom; animation: body-bob 1.15s ease-in-out infinite; }
+    .wing { transform-box: fill-box; transform-origin: 70% 82%; animation: wing-flap .58s ease-in-out infinite; }
+    .leg-front { transform-box: fill-box; transform-origin: 50% 12%; animation: pedal-front .72s linear infinite; }
+    .leg-back { transform-box: fill-box; transform-origin: 50% 12%; animation: pedal-back .72s linear infinite; }
+    .pedal-crank { transform-box: fill-box; transform-origin: center; animation: crank .72s linear infinite; }
+    .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheel-spin .85s linear infinite; }
+    .drift { animation: drift 22s linear infinite; }
+    .drift.slow { animation-duration: 34s; }
+    .bubble { animation: bubble 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .bubble:nth-child(2) { animation-delay: -1.5s; }
+    .bubble:nth-child(3) { animation-delay: -2.8s; }
+    @keyframes body-bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+    @keyframes wing-flap { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-13deg); } }
+    @keyframes pedal-front { 0%,100% { transform: rotate(19deg); } 50% { transform: rotate(-24deg); } }
+    @keyframes pedal-back { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(19deg); } }
+    @keyframes crank { to { transform: rotate(360deg); } }
+    @keyframes wheel-spin { to { transform: rotate(360deg); } }
+    @keyframes drift { from { transform: translateX(-90px); } to { transform: translateX(90px); } }
+    @keyframes bubble { 0%,100% { opacity: .25; transform: translateY(0) scale(.9); } 50% { opacity: .8; transform: translateY(-10px) scale(1.1); } }
+    @media (max-width: 620px) { body { padding: 10px; } .scene-shell { border-radius: 18px; padding: 12px; } .scene-header { align-items: start; flex-direction: column; gap: 8px; } .badge { align-self: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { .animated, .drift, .pelican { animation-play-state: paused !important; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;scene-shell&quot; aria-labelledby=&quot;title&quot;&gt;
+    &lt;header class=&quot;scene-header&quot;&gt;
+      &lt;div&gt;
+        &lt;h1 id=&quot;title&quot;&gt;鹈鹕的海岸骑行&lt;/h1&gt;
+        &lt;p class=&quot;tagline&quot;&gt;海风、浪花，还有一只坚持练习平衡的鹈鹕。&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;badge&quot;&gt;SVG · 2D 动画&lt;/span&gt;
+    &lt;/header&gt;
+
+    &lt;section class=&quot;stage&quot; id=&quot;stage&quot; aria-label=&quot;鹈鹕骑自行车沿海岸前进的动画&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 1200 760&quot; role=&quot;img&quot; aria-labelledby=&quot;svg-title svg-desc&quot;&gt;
+        &lt;title id=&quot;svg-title&quot;&gt;鹈鹕骑自行车&lt;/title&gt;
+        &lt;desc id=&quot;svg-desc&quot;&gt;一只戴着黄色头盔的鹈鹕踩着蓝色自行车，沿着海岸线前进。&lt;/desc&gt;
+        &lt;defs&gt;
+          &lt;linearGradient id=&quot;sky&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#73d8ef&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b6f1ef&quot;/&gt;&lt;/linearGradient&gt;
+          &lt;linearGradient id=&quot;sea&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#229cc5&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#0f6f9d&quot;/&gt;&lt;/linearGradient&gt;
+          &lt;linearGradient id=&quot;sand&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#f7d58c&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#d99b58&quot;/&gt;&lt;/linearGradient&gt;
+          &lt;linearGradient id=&quot;body&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#fff8dc&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e7cf9b&quot;/&gt;&lt;/linearGradient&gt;
+          &lt;filter id=&quot;softShadow&quot; x=&quot;-30%&quot; y=&quot;-30%&quot; width=&quot;160%&quot; height=&quot;180%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;10&quot;/&gt;&lt;/filter&gt;
+          &lt;filter id=&quot;tinyShadow&quot; x=&quot;-30%&quot; y=&quot;-30%&quot; width=&quot;160%&quot; height=&quot;180%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3&quot;/&gt;&lt;/filter&gt;
+        &lt;/defs&gt;
+
+        &lt;rect width=&quot;1200&quot; height=&quot;760&quot; fill=&quot;url(#sky)&quot;/&gt;
+        &lt;circle cx=&quot;1010&quot; cy=&quot;128&quot; r=&quot;76&quot; fill=&quot;#ffe7a1&quot; opacity=&quot;.88&quot;/&gt;
+        &lt;circle cx=&quot;1010&quot; cy=&quot;128&quot; r=&quot;108&quot; fill=&quot;#ffe7a1&quot; opacity=&quot;.12&quot;/&gt;
+
+        &lt;g class=&quot;drift&quot; opacity=&quot;.72&quot; fill=&quot;#f7ffff&quot;&gt;
+          &lt;path d=&quot;M112 145c20-34 68-34 82 0 28-24 75-7 78 27H72c0-23 18-42 40-42z&quot;/&gt;
+          &lt;path d=&quot;M790 104c15-24 48-24 59 0 22-18 54-4 56 20H760c0-16 13-30 30-30z&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g class=&quot;drift slow&quot; opacity=&quot;.45&quot; fill=&quot;#f7ffff&quot;&gt;
+          &lt;path d=&quot;M390 196c16-28 54-28 65 0 21-19 56-5 58 22H360c0-18 14-33 30-33z&quot;/&gt;
+        &lt;/g&gt;
+
+        &lt;path d=&quot;M0 430 Q160 382 330 438 T670 425 T1000 430 T1200 404 V760 H0Z&quot; fill=&quot;url(#sea)&quot;/&gt;
+        &lt;path d=&quot;M0 452 Q155 413 316 459 T645 449 T995 455 T1200 428&quot; fill=&quot;none&quot; stroke=&quot;#b8f6f3&quot; stroke-width=&quot;9&quot; opacity=&quot;.75&quot;/&gt;
+        &lt;path d=&quot;M0 485 Q165 451 322 489 T650 478 T1010 490 T1200 462&quot; fill=&quot;none&quot; stroke=&quot;#d8ffff&quot; stroke-width=&quot;4&quot; opacity=&quot;.6&quot;/&gt;
+        &lt;path d=&quot;M0 554 Q152 517 315 556 T648 549 T1002 555 T1200 531 V760 H0Z&quot; fill=&quot;url(#sand)&quot;/&gt;
+        &lt;path d=&quot;M0 586 Q170 548 350 592 T710 579 T1200 566&quot; fill=&quot;none&quot; stroke=&quot;#fff0bd&quot; stroke-width=&quot;13&quot; opacity=&quot;.65&quot;/&gt;
+        &lt;g class=&quot;drift slow&quot; fill=&quot;#fff&quot; opacity=&quot;.7&quot;&gt;
+          &lt;path d=&quot;M160 515 q22-18 44 0 q20-15 39 1 q-2 13-28 13h-67q-3-8 12-14z&quot;/&gt;
+          &lt;path d=&quot;M925 509 q20-16 39 0 q20-13 36 2 q-4 12-26 12h-64q0-8 15-14z&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g fill=&quot;#f7ffff&quot; opacity=&quot;.65&quot;&gt;
+          &lt;circle class=&quot;bubble&quot; cx=&quot;76&quot; cy=&quot;638&quot; r=&quot;5&quot;/&gt;&lt;circle class=&quot;bubble&quot; cx=&quot;1070&quot; cy=&quot;626&quot; r=&quot;7&quot;/&gt;&lt;circle class=&quot;bubble&quot; cx=&quot;1120&quot; cy=&quot;668&quot; r=&quot;4&quot;/&gt;
+        &lt;/g&gt;
+
+        &lt;ellipse cx=&quot;605&quot; cy=&quot;651&quot; rx=&quot;292&quot; ry=&quot;27&quot; fill=&quot;#0d3d58&quot; opacity=&quot;.28&quot; filter=&quot;url(#softShadow)&quot;/&gt;
+
+        &lt;!-- bicycle --&gt;
+        &lt;g aria-label=&quot;自行车&quot;&gt;
+          &lt;g class=&quot;animated wheel-spin&quot; fill=&quot;none&quot; stroke=&quot;#123b55&quot; stroke-width=&quot;9&quot;&gt;
+            &lt;circle cx=&quot;455&quot; cy=&quot;593&quot; r=&quot;74&quot; fill=&quot;#dceef0&quot; fill-opacity=&quot;.28&quot;/&gt;
+            &lt;path d=&quot;M455 519v148M381 593h148M403 541l104 104M507 541L403 645&quot; stroke-width=&quot;3&quot; opacity=&quot;.8&quot;/&gt;
+          &lt;/g&gt;
+          &lt;g class=&quot;animated wheel-spin&quot; fill=&quot;none&quot; stroke=&quot;#123b55&quot; stroke-width=&quot;9&quot;&gt;
+            &lt;circle cx=&quot;774&quot; cy=&quot;593&quot; r=&quot;74&quot; fill=&quot;#dceef0&quot; fill-opacity=&quot;.28&quot;/&gt;
+            &lt;path d=&quot;M774 519v148M700 593h148M722 541l104 104M826 541L722 645&quot; stroke-width=&quot;3&quot; opacity=&quot;.8&quot;/&gt;
+          &lt;/g&gt;
+          &lt;path d=&quot;M455 593 L564 503 L657 593 L455 593 L610 593 L774 593 L657 593 L697 486&quot; fill=&quot;none&quot; stroke=&quot;#195e86&quot; stroke-width=&quot;13&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M697 486 l-18-40 M669 445h56&quot; stroke=&quot;#195e86&quot; stroke-width=&quot;11&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M560 504 l-9-28 h50&quot; fill=&quot;none&quot; stroke=&quot;#195e86&quot; stroke-width=&quot;11&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;circle cx=&quot;610&quot; cy=&quot;593&quot; r=&quot;19&quot; fill=&quot;#195e86&quot;/&gt;
+          &lt;g class=&quot;animated pedal-crank&quot; stroke=&quot;#195e86&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M610 593l28-27&quot;/&gt;&lt;path d=&quot;M638 566h25&quot;/&gt;&lt;path d=&quot;M610 593l-31 28&quot;/&gt;&lt;path d=&quot;M579 621h-25&quot;/&gt;&lt;/g&gt;
+        &lt;/g&gt;
+
+        &lt;!-- pelican --&gt;
+        &lt;g class=&quot;pelican&quot; aria-label=&quot;鹈鹕&quot;&gt;
+          &lt;path d=&quot;M520 408 Q525 325 605 288 Q694 247 765 303 Q813 340 785 417 Q766 466 687 478 L584 471 Q516 455 520 408Z&quot; fill=&quot;url(#body)&quot; stroke=&quot;#7d6c50&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M546 350 Q616 291 704 329 Q733 343 746 385 Q694 360 636 375 Q583 391 548 419Z&quot; fill=&quot;#c4aa76&quot; opacity=&quot;.8&quot;/&gt;
+          &lt;path class=&quot;animated wing&quot; d=&quot;M635 340 Q703 313 772 356 Q744 424 673 446 Q630 427 616 387Z&quot; fill=&quot;#d9c18d&quot; stroke=&quot;#7d6c50&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M679 357 Q725 354 751 369 Q721 382 687 388&quot; fill=&quot;none&quot; stroke=&quot;#a4895d&quot; stroke-width=&quot;6&quot; opacity=&quot;.75&quot;/&gt;
+          &lt;path d=&quot;M692 390 Q734 385 754 400 Q721 415 691 418&quot; fill=&quot;none&quot; stroke=&quot;#a4895d&quot; stroke-width=&quot;5&quot; opacity=&quot;.7&quot;/&gt;
+          &lt;ellipse cx=&quot;565&quot; cy=&quot;304&quot; rx=&quot;84&quot; ry=&quot;67&quot; fill=&quot;#f7edca&quot; stroke=&quot;#7d6c50&quot; stroke-width=&quot;6&quot; transform=&quot;rotate(-17 565 304)&quot;/&gt;
+          &lt;path d=&quot;M500 313 Q566 264 632 296 Q617 257 552 246 Q490 240 468 288Z&quot; fill=&quot;#f5c84c&quot; stroke=&quot;#8e6b2f&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M495 288 Q557 255 620 289&quot; fill=&quot;none&quot; stroke=&quot;#fff1a0&quot; stroke-width=&quot;8&quot; opacity=&quot;.7&quot;/&gt;
+          &lt;circle cx=&quot;548&quot; cy=&quot;302&quot; r=&quot;8&quot; fill=&quot;#17364d&quot;/&gt;
+          &lt;circle cx=&quot;551&quot; cy=&quot;299&quot; r=&quot;2.8&quot; fill=&quot;#fff&quot;/&gt;
+          &lt;path d=&quot;M486 326 Q421 334 379 363 Q422 392 492 369 Q530 356 544 337Z&quot; fill=&quot;#f0aa5c&quot; stroke=&quot;#8b5f3a&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M386 364 Q442 363 499 345&quot; fill=&quot;none&quot; stroke=&quot;#ffdc86&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M426 380 Q486 383 521 355&quot; fill=&quot;none&quot; stroke=&quot;#bf7549&quot; stroke-width=&quot;5&quot;/&gt;
+          &lt;path class=&quot;animated leg-front&quot; d=&quot;M598 443 Q583 495 573 540&quot; fill=&quot;none&quot; stroke=&quot;#d87542&quot; stroke-width=&quot;11&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path class=&quot;animated leg-back&quot; d=&quot;M666 444 Q638 497 634 540&quot; fill=&quot;none&quot; stroke=&quot;#d87542&quot; stroke-width=&quot;11&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M565 540 q25 8 43 0&quot; fill=&quot;none&quot; stroke=&quot;#d87542&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M625 540 q25 8 43 0&quot; fill=&quot;none&quot; stroke=&quot;#d87542&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M565 456 Q552 474 548 488&quot; fill=&quot;none&quot; stroke=&quot;#f0aa5c&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M548 486 Q568 497 590 495&quot; fill=&quot;none&quot; stroke=&quot;#f0aa5c&quot; stroke-width=&quot;9&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;/g&gt;
+
+        &lt;g fill=&quot;#fff&quot; opacity=&quot;.9&quot; font-family=&quot;Microsoft YaHei, sans-serif&quot;&gt;
+          &lt;text x=&quot;66&quot; y=&quot;92&quot; font-size=&quot;20&quot; letter-spacing=&quot;3&quot;&gt;COASTAL RIDE&lt;/text&gt;
+          &lt;text x=&quot;66&quot; y=&quot;119&quot; font-size=&quot;14&quot; opacity=&quot;.8&quot;&gt;慢一点，也能抵达海风吹来的地方&lt;/text&gt;
+        &lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/section&gt;
+    &lt;div class=&quot;controls&quot;&gt;
+      &lt;div class=&quot;button-row&quot;&gt;
+        &lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;暂停动画&lt;/button&gt;
+        &lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;重新出发&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;motion-note&quot; id=&quot;status&quot; aria-live=&quot;polite&quot;&gt;正在沿着海岸线前进&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const stage = document.getElementById(&#x27;stage&#x27;);
+    const toggle = document.getElementById(&#x27;toggle&#x27;);
+    const reset = document.getElementById(&#x27;reset&#x27;);
+    const status = document.getElementById(&#x27;status&#x27;);
+    toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+      const paused = stage.classList.toggle(&#x27;is-paused&#x27;);
+      toggle.textContent = paused ? &#x27;继续动画&#x27; : &#x27;暂停动画&#x27;;
+      toggle.setAttribute(&#x27;aria-pressed&#x27;, String(paused));
+      status.textContent = paused ? &#x27;动画已暂停&#x27; : &#x27;正在沿着海岸线前进&#x27;;
+    });
+    reset.addEventListener(&#x27;click&#x27;, () =&gt; {
+      stage.classList.remove(&#x27;is-paused&#x27;);
+      toggle.textContent = &#x27;暂停动画&#x27;;
+      toggle.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;);
+      status.textContent = &#x27;重新出发，正在沿着海岸线前进&#x27;;
+      stage.querySelectorAll(&#x27;.animated, .drift, .pelican&#x27;).forEach((el) =&gt; {
+        el.style.animation = &#x27;none&#x27;;
+        void el.offsetWidth;
+        el.style.animation = &#x27;&#x27;;
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&#13;
+"></iframe></body></html>

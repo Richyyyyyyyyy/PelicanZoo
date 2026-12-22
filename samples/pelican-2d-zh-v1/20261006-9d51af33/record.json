@@ -32,6 +32,18 @@
       "effective_id": "gpt-5.6-luna",
       "evidence": "owner-review",
       "note": "Attributed by the archive owner from a visual review of the output. No upstream receipt."
+    },
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "agent",
+      "requests": 10,
+      "peak_request_input_tokens": 54636,
+      "input_tokens": 430678,
+      "cached_input_tokens": 335360,
+      "output_tokens": 4106,
+      "reasoning_tokens": 297,
+      "total_tokens": 434784,
+      "cost_usd": null
     }
   },
   "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。     \n",

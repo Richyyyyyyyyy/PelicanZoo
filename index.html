@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a3631">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://giscus.app/client.js; style-src 'self' https://giscus.app; frame-src https://giscus.app; img-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://giscus.app/client.js; style-src 'self' https://giscus.app; frame-src 'self' https://giscus.app; img-src 'self'; object-src 'none'; base-uri 'none'">
   <title>PelicanZoo · An open collection of AI art</title>
   <meta name="description" content="See how different models draw a pelican riding a bicycle. Compare artwork, explore prompts, and submit your own ride.">
   <meta name="giscus:backlink" content="">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="web/gallery.css">
   <script defer src="dataset/gallery.js"></script>
   <script defer src="web/ride.js"></script>
+  <script defer src="web/playback.js"></script>
   <script defer src="web/gallery.js"></script>
 </head>
 <body>
@@ -61,6 +62,7 @@
       <div class="section-title">
         <h2 data-zh="动物园图鉴">The collection</h2>
         <output id="found"></output>
+        <button id="autoplay" type="button" aria-pressed="false"></button>
         <button id="shuffle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg><span data-zh="随机探访">Surprise me</span></button>
       </div>
       <div class="controls">
@@ -87,7 +89,7 @@
     </section>
     <noscript>Enable JavaScript to browse PelicanZoo. 开启 JavaScript 浏览画廊。</noscript>
   </main>
-  <footer><a href="https://github.com/Richyyyyyyyyy/PelicanZoo"><b>PelicanZoo ↗</b></a><span data-zh="展柜使用静态预览。下载原件后，请先审查代码。">Static previews only. Inspect downloaded code before running it.</span></footer>
+  <footer><a href="https://github.com/Richyyyyyyyyy/PelicanZoo"><b>PelicanZoo ↗</b></a><span data-zh="已审核的 HTML 在沙盒中播放。下载原件后，请先审查代码。">Reviewed HTML runs in a sandbox. Inspect downloads before running them.</span></footer>
   <dialog aria-label="Artwork">
     <form method="dialog"><span id="sheet"></span><button id="close" data-zh="关闭 ×">Close ×</button></form>
     <div id="details"></div>

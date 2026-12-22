@@ -27,7 +27,19 @@
     "context": {
       "session": "unknown"
     },
-    "duration_ms": 273138
+    "duration_ms": 273138,
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "agent",
+      "requests": 8,
+      "peak_request_input_tokens": 43644,
+      "input_tokens": 313203,
+      "cached_input_tokens": 233728,
+      "output_tokens": 8705,
+      "reasoning_tokens": 327,
+      "total_tokens": 321908,
+      "cost_usd": null
+    }
   },
   "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画。\n",
   "artifact": {

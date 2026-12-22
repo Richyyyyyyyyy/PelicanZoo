@@ -1,10 +1,14 @@
 """Deterministic derived files. Only samples and prompt definitions are inputs."""
 from datetime import datetime, timezone
+from html import escape
 import json
 from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
+
+from PIL import Image
+from pricing import estimate
 
 
 def as_json(value):
@@ -20,6 +24,7 @@ def entries(records, prompts):
         yield {
             **r, "path": f"samples/{prompt_id}/{r['id']}",
             "collection": task["collection"], "task": task["title"], "task_zh": task["title_zh"],
+            "api_estimate": estimate(r.get("run", {})),
             "utc": utc.isoformat(timespec="microseconds") if utc else None,
         }
 
@@ -50,11 +55,46 @@ def coverage(rows, prompts, zh=False):
     return "\n".join(lines) + "\n"
 
 
+def players(root, rows):
+    """Generate isolated documents only for the exact HTML revisions reviewed."""
+    manifest = root / "web/playback.json"
+    allowed = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    sizes, files = {}, {}
+    for row in rows:
+        ident = row["id"]
+        if ident not in allowed:
+            continue
+        art = row.get("artifact", {})
+        if (art.get("file") != "original.html" or art["sha256"] != allowed.pop(ident)
+                or row["status"] != "completed" or not row.get("preview")):
+            raise ValueError(f"{ident}: remove stale playback approval or review the new HTML")
+        folder = root / row["path"]
+        with Image.open(folder / "preview.png") as image:
+            sizes[ident] = image.size
+        source = (folder / art["file"]).read_bytes().decode("utf-8-sig")
+        # Keep the nested sandbox even when the player URL is visited directly.
+        files[root / "dataset/players" / (ident + ".html")] = (
+            '<!doctype html><html><head><meta charset="utf-8">\n'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+            'script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; '
+            'frame-src \'self\'; base-uri \'none\'; form-action \'none\'">\n'
+            '<meta name="referrer" content="no-referrer">'
+            '<style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style>'
+            '</head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="'
+            + escape(source, quote=True).replace("\r", "&#13;") +
+            '"></iframe></body></html>\n')
+    if allowed:
+        raise ValueError(f"Unknown playback approvals: {sorted(allowed)}")
+    return sizes, files
+
+
 def exports(root, records, prompts):
     rows = sorted(entries(records, prompts), key=lambda r: (r["utc"] or "", r["id"]), reverse=True)
     dataset = root / "dataset"
-    gallery = {"prompts": prompts, "entries": rows}
+    sizes, files = players(root, rows)
+    gallery = {"prompts": prompts, "entries": rows, "players": sizes}
     return {
+        **files,
         dataset / "results.jsonl": "".join(as_json(r) + "\n" for r in rows),
         dataset / "coverage.md": coverage(rows, prompts),
         dataset / "coverage.zh-CN.md": coverage(rows, prompts, True),
@@ -74,8 +114,11 @@ def write_site(root, records, output):
         shutil.copyfile(source, target)
 
     for path in ("index.html", "web/gallery.css", "web/gallery.js", "web/ride.js", "web/park.svg",
+                 "web/playback.js",
                  "dataset/gallery.js", "dataset/results.jsonl"):
         include(path)
+    for ident in json.loads((root / "web/playback.json").read_text(encoding="utf-8")):
+        include("dataset/players/" + ident + ".html")
     # Direct URLs to untrusted HTML and SVG must not execute in the gallery origin.
     with (output / "dataset/gallery.js").open("ab") as data:
         data.write(b'window.ZOO.downloadSuffix = ".bin";\n')
@@ -112,6 +155,20 @@ def write_sqlite(root, records, prompts):
                     art.get("bytes"), art.get("sha256"), r["path"], as_json(r)))
             db.execute("CREATE INDEX timeline ON results(prompt_id, track, model_id, started_utc)")
             db.execute("CREATE VIEW benchmark AS SELECT * FROM results WHERE track IN ('claude-code','native','text-to-image')")
+            db.execute("""CREATE VIEW usage_costs AS SELECT id, model_id, track,
+                json_extract(record_json, '$.run.usage.scope') AS scope,
+                json_extract(record_json, '$.run.usage.input_tokens') AS input_tokens,
+                json_extract(record_json, '$.run.usage.cached_input_tokens') AS cached_input_tokens,
+                json_extract(record_json, '$.run.usage.output_tokens') AS output_tokens,
+                json_extract(record_json, '$.run.usage.reasoning_tokens') AS reasoning_tokens,
+                json_extract(record_json, '$.run.usage.total_tokens') AS total_tokens,
+                json_extract(record_json, '$.run.usage.unreconciled') AS unreconciled,
+                json_extract(record_json, '$.api_estimate.model') AS priced_model,
+                json_extract(record_json, '$.api_estimate.usd') AS estimated_usd,
+                json_extract(record_json, '$.api_estimate.route_model') AS route_model,
+                json_extract(record_json, '$.api_estimate.route_usd') AS route_usd,
+                json_extract(record_json, '$.run.usage.cost_usd') AS paid_usd
+                FROM results""")
             db.execute("""CREATE VIEW routing AS SELECT id, model_id, resolved_id,
                 json_extract(record_json, '$.run.routing.effective_id') AS effective_id,
                 json_extract(record_json, '$.run.routing.evidence') AS evidence,

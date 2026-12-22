@@ -41,6 +41,9 @@ h1 span{color:var(--light)}
 #bell{background:#ffda5e}
 #motion{justify-content:center;width:37px;padding:0}
 .section-title{gap:14px;margin:37px 0 19px}
+#autoplay{margin-left:auto;padding:6px 12px;border:1px solid #9db1a0;border-radius:22px;font-size:14px;font-weight:650}
+#autoplay[aria-pressed=true]{background:var(--light);border-color:var(--ink)}
+#autoplay+#shuffle{margin-left:8px}
 h2{font-size:clamp(26px,2.35vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.2}
 output{font:600 14px var(--mono);background:#e0ebd7;padding:5px 11px;border-radius:22px;color:#245743}
 #shuffle{margin-left:auto;gap:8px;font-weight:700;font-size:15px}
@@ -60,7 +63,11 @@ select{flex:0 1 164px;text-overflow:ellipsis}
 .selections{text-align:right}
 #clear{margin-bottom:12px;text-decoration:underline;font-size:14px}
 .grid{display:grid;gap:clamp(18px,1.8vw,30px);grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{border:1.5px solid #9db1a0;border-radius:17px;overflow:hidden;background:var(--white);display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card{position:relative;border:1.5px solid #9db1a0;border-radius:17px;overflow:hidden;background:var(--white);display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card .open::after{content:"";position:absolute;inset:0}
+.card .open:active{transform:none!important}
+.card .bottom{position:relative}
+.card .preview{pointer-events:none}
 .card:hover{border-color:var(--ink);box-shadow:0 4px 0 #0c353226}
 .card:has(:checked){box-shadow:0 0 0 2px #0b6455;border-color:#0b6455}
 .open{display:block;text-align:left;width:100%;flex:1}
@@ -68,6 +75,23 @@ select{flex:0 1 164px;text-overflow:ellipsis}
 .preview{display:grid;place-items:center;aspect-ratio:1.54;position:relative;isolation:isolate;overflow:hidden;background:#f1f2e6;color:#466562}
 .preview img{object-fit:contain;width:100%;height:100%;min-height:0;display:block;position:absolute;inset:0}
 .preview .serial{position:absolute;left:12px;top:12px;padding:4px 8px;border-radius:6px;background:#0a3531ee;color:white;font:600 11px var(--mono);letter-spacing:1px}
+.preview .serial,.live-label{z-index:1}
+.art-frame{position:absolute;top:50%;left:50%;border:0;visibility:hidden}
+.preview.live .art-frame{visibility:visible}
+.preview.live img{visibility:hidden}
+.live-label{display:none;position:absolute;top:12px;right:12px;padding:4px 8px;color:var(--light);background:var(--dark);border-radius:6px;font:600 11px var(--mono)}
+.live .live-label{display:block}
+.live-label::before{content:"● ";font-size:10px}
+.player-tools{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:14px}
+.player-tools button{padding:5px 0}
+.player-tools button:last-child{margin-left:auto}
+.player-tools button:disabled{opacity:.45}
+.player-tools button:enabled:hover{color:#a9401a}
+.art-player.expanded{position:fixed;inset:0;z-index:6;background:#062f2eef;padding:2vh 3vw;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff}
+.art-player.expanded .preview{width:100%;height:calc(96dvh - 65px)}
+.art-player.expanded .player-tools{width:100%;justify-content:center;gap:32px}
+.art-player.expanded .player-tools button:last-child{margin-left:0;color:var(--light)}
+.art-player.expanded .player-tools button:enabled:hover{color:var(--light)}
 .caption{border-top:1px solid var(--faint);padding:15px 18px 14px}
 .subject-line,.caption-line,.bottom,footer,dialog form{justify-content:space-between;gap:8px}
 .caption h3{font-size:21px;letter-spacing:-.035em;line-height:1.3;overflow-wrap:anywhere}
@@ -75,6 +99,14 @@ select{flex:0 1 164px;text-overflow:ellipsis}
 .medium.html{background:#d4f2ee}
 .medium.png{background:#ffddbc}
 .caption-line{margin-top:8px;flex-wrap:wrap;font:13px var(--mono);color:#3d605c}
+.caption-line.costs{color:#145b4c;font-size:12px;line-height:1.35}
+#details .usage{padding:16px;border-radius:12px;background:#edf3e3;margin-top:8px}
+#details .usage h3{font-size:16px;margin:0 0 10px}
+#details .usage dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+#details .usage dd{font:600 14px/1.5 var(--mono);text-align:right}
+#details .usage dt{margin:0}
+.usage p{font-size:12px;color:var(--muted);margin-top:9px}
+.usage a{text-decoration:underline}
 .model{overflow-wrap:anywhere}
 .bottom{border-top:1px dashed #bacbbd;font-size:13px;font-weight:550;color:var(--muted);padding:12px 18px}
 .bottom label{display:flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
@@ -96,7 +128,8 @@ footer b{font-size:19px;letter-spacing:-.04em;color:var(--ink)}
 dialog{width:min(1120px,95vw);max-height:94dvh;background:var(--white);color:var(--ink);border:1px solid var(--ink);border-radius:18px;padding:0 24px 25px;overscroll-behavior:contain}
 dialog::backdrop{background:#05251fd6}
 dialog form{position:sticky;top:0;background:var(--white);z-index:3;padding:16px 0}
-dialog form span{font:700 14px var(--mono);color:var(--muted)}
+dialog form span{font:700 14px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+#close{white-space:nowrap}
 dialog button{font-weight:700}
 #details{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #details article{min-width:0;overflow-wrap:anywhere}
@@ -155,6 +188,9 @@ dialog button{font-weight:700}
   .ride-tools button{font-size:11px;height:28px;padding:3px 8px;border-width:1.5px;box-shadow:0 2px var(--ink)}
   #motion{width:28px}
   .section-title{margin:24px 0 14px;gap:8px}
+  #gallery .section-title{flex-wrap:wrap}
+  #autoplay{font-size:12px;padding:4px 8px}
+  #autoplay+#shuffle{margin-left:auto}
   h2{font-size:23px}
   #shuffle{font-size:13px;gap:5px}
   #shuffle svg{width:16px}
@@ -171,6 +207,12 @@ dialog button{font-weight:700}
   #details dl{display:block;font-size:13px}
   #details dt{font-size:12px;font-weight:600;margin-top:6px}
   #details h2{font-size:19px}
+  #details:has(article+article) .usage{padding:8px}
+  #details:has(article+article) .usage dl{display:block}
+  #details:has(article+article) .usage dd{text-align:left;margin-bottom:5px}
+  #details:has(article+article) .art-player:not(.expanded) .player-tools{gap:3px;justify-content:space-between}
+  #details:has(article+article) .art-player:not(.expanded) .player-tools button{font-size:0;width:34px;height:34px;margin:0;background:#edf3e3;border-radius:50%}
+  #details:has(article+article) .art-player:not(.expanded) .player-tools button::before{content:attr(data-icon);font-size:16px}
   .actions{font-size:12px;gap:8px}
   .question{padding:12px}
   .question code{font-size:12px;overflow-wrap:anywhere}

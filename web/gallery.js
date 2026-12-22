@@ -43,7 +43,7 @@ function preview(r, badge = false) {
     box.append(img);
   } else box.textContent = r.artifact ? t("No preview", "暂无预览") : t(...states[r.status]);
   if (badge) box.append(el("span", "#" + num(r), "serial"));
-  return box;
+  return playback.watch(box, r, badge, t);
 }
 function mark(r, parent) {
   if (route(r) === "luna") {
@@ -53,6 +53,46 @@ function mark(r, parent) {
   }
   if (route(r) === "pending") parent.append(el("span", t("Route under review", "路由待定"), "mark pending"));
 }
+
+const countTokens = n => n == null ? "—" : n.toLocaleString("en-US");
+const usd = n => n == null ? "—" : n > 0 && n < .0001 ? "< $0.0001" : "$" + n.toFixed(4);
+function usagePanel(row) {
+  const usage = row.run.usage;
+  const price = row.api_estimate;
+  const panel = el("section", null, "usage");
+  const stats = el("dl");
+  function line(name, value) {
+    stats.append(el("dt", name), el("dd", value));
+  }
+  panel.append(el("h3", t("Token usage", "Token 消耗")));
+  line(t("Total", "总计"), countTokens(usage.total_tokens));
+  line(t("Input", "输入"), countTokens(usage.input_tokens));
+  line(t("↳ Cached", "↳ 其中缓存命中"), countTokens(usage.cached_input_tokens));
+  line(t("Output", "输出"), countTokens(usage.output_tokens));
+  line(t("↳ Reasoning", "↳ 其中推理"), countTokens(usage.reasoning_tokens));
+  if (usage.requests) line(t("Requests", "请求次数"), countTokens(usage.requests));
+  const imageAgent = usage.scope === "image-agent-only";
+  const caption = imageAgent ? t("Agent estimate", "Agent 估价") : t("API estimate", "请求模型估价");
+  line(caption, usd(price?.usd));
+  if (price?.route_usd != null) line(t("If routed to ", "若路由至 ") + price.route_model, usd(price.route_usd));
+  if (usage.cost_usd != null) line(t("Actual cost", "实际费用"), usd(usage.cost_usd));
+  panel.append(stats);
+  if (usage.unreconciled) panel.append(el("p", t("Reported totals disagree with the breakdown. No estimate.",
+    "日志总数与分项不符，保留原始计数，暂不估价。")));
+  if (usage.scope === "partial-agent") panel.append(el("p", t("Recorded before interruption only.", "仅统计中断前有记录的部分。")));
+  if (imageAgent) panel.append(el("p", t("Agent tokens only, excluding image generation.", "仅含 Agent 用量，不含图像生成费用。")));
+  if (price) {
+    const source = el("a", t("API rates ↗", "API 单价 ↗"));
+    source.href = price.source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    const note = el("p", price.model + " · " + price.as_of + " · ");
+    note.append(source, t(" · Estimated USD, before discounts.", " · 美元估算，不代表实际扣费。"));
+    panel.append(note);
+  }
+  return panel;
+}
+
 function copier(label, value, css) {
   const button = el("button", label, css);
   button.onclick = async () => {
@@ -101,7 +141,6 @@ function detail(r) {
       field("Sampler", "采样器", image.sampler);
       field("Seed", "种子", r.run.settings?.seed);
     }
-    if (usage) field("Usage", "用量", JSON.stringify(usage));
   }
   if (r.prompt) field("Original text", "原始题面", r.prompt);
   if (r.reason) field("Reason", "原因", r.reason);
@@ -130,6 +169,7 @@ function detail(r) {
   if (isZoo(r)) link(t("Visit this very zoo ↻", "回到这座动物园 ↻"), r.source_url);
   else if (r.source_url?.startsWith("https://")) link(t("Source ↗", "查看出处 ↗"), r.source_url);
   left.append(preview(r), links);
+  if (usage) left.append(usagePanel(r));
   mark(r, right);
   right.append(el("h2", title(r)), fields);
   item.append(left, right);
@@ -180,9 +220,11 @@ function comments(r) {
   panel.append(script);
 }
 function openDetails(records) {
+  playback.reset($("details"));
   $("sheet").textContent = records.map(r => "PZ / " + r.id).join("   +   ");
   $("details").replaceChildren(...records.map(detail));
   if (!dialog.open) dialog.showModal();
+  playback.update();
   dialog.scrollTop = 0;
   comments(records.length === 1 && records[0]);
 }
@@ -198,6 +240,8 @@ function visit(r) {
 window.addEventListener("hashchange", openFromLink);
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
+  playback.reset($("details"));
+  playback.update();
   if (!fileMode && location.hash.startsWith("#art/")) history.replaceState(null, "", location.pathname + location.search);
 });
 function selection() {
@@ -217,8 +261,17 @@ function card(r) {
   meta.append(el("span", run.model?.id || agentName(run.agent) || r.credit, "model"),
     el("span", [run.model?.reasoning_effort, run.duration_ms && (run.duration_ms/1000).toFixed(1)+"s"].filter(Boolean).join(" · ")));
   body.append(line, meta);
+  if (run.usage) {
+    const metrics = el("div",null,"caption-line costs");
+    const scope = run.usage.scope === "image-agent-only" ? "Agent " : "";
+    const total = countTokens(run.usage.total_tokens);
+    const partial = run.usage.scope === "partial-agent" ? t("partial · ", "部分 · ") : "";
+    const price = r.api_estimate ? "API ≈ " + usd(r.api_estimate.usd) : t("No estimate", "暂无估价");
+    metrics.append(el("span",partial + scope + total + " tokens"),el("span",price));
+    body.append(metrics);
+  }
   mark(r, body);
-  open.append(preview(r,true), body);
+  open.append(body);
   open.onclick = () => visit(r);
   const bottom = el("div", null, "bottom"), label = el("label"), box = el("input");
   box.type = "checkbox";
@@ -231,7 +284,7 @@ function card(r) {
   };
   label.append(box, t("Compare", "对比"));
   bottom.append(el("span", [run.started_at?.slice(0, 10), run.agent?.name || t(...tracks[r.track])].filter(Boolean).join(" · ")), label);
-  article.append(open, bottom);
+  article.append(preview(r,true), open, bottom);
   return article;
 }
 function render() {
@@ -244,6 +297,7 @@ function render() {
         m?.developer, m?.provider, m?.id, m?.resolved_id, r.run?.routing?.effective_id,
         m?.reasoning_effort, agentName(r.run?.agent)].join(" ").toLowerCase().includes(q);
   });
+  playback.reset($("cards"));
   $("cards").replaceChildren(...visible.map(card));
   $("empty").hidden = visible.length !== 0;
   $("shuffle").disabled = !visible.length;
@@ -255,6 +309,7 @@ function showTopics(state) {
   $("questions").hidden = !state;
   $("home").setAttribute("aria-pressed", String(!state));
   $("topics").setAttribute("aria-pressed", String(state));
+  playback.update();
 }
 function options(id, label, pairs) {
   const select = $(id), previous = select.value;
@@ -263,6 +318,7 @@ function options(id, label, pairs) {
 }
 function translate() {
   document.documentElement.lang = t("en","zh-CN");
+  playback.labelAutoplay();
   document.title = t("PelicanZoo · An open collection of AI art","PelicanZoo · 鹈鹕动物园");
   for (const node of document.querySelectorAll("[data-zh]")) {
     node.dataset.en ||= node.textContent;

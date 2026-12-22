@@ -27,7 +27,19 @@
     "context": {
       "session": "unknown"
     },
-    "duration_ms": 1139596
+    "duration_ms": 1139596,
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "agent",
+      "requests": 21,
+      "peak_request_input_tokens": 69957,
+      "input_tokens": 1088748,
+      "cached_input_tokens": 941696,
+      "output_tokens": 30979,
+      "reasoning_tokens": 4849,
+      "total_tokens": 1119727,
+      "cost_usd": null
+    }
   },
   "prompt": "生成一个html网页，内容是*鹈鹕骑自行车*的 SVG\n",
   "notes": "Custom HTML prompt. Assigned to the nearest format.",

@@ -59,4 +59,10 @@ python zoo.py add .local/plans/mymodel-high-dec/mymodel-high-dec-claude-code-01.
 
 PR 会运行 [CI](.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。
 
-本地用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。站点只打包画廊、数据、记录、静态预览和原件下载。原件网址在文件名后附加 `.bin`，避免网页直接执行投稿源码。下载时恢复原扩展名，内容与馆藏哈希一致。
+本地用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。站点打包画廊、数据、记录、预览、已审核的播放器和原件下载。原件下载网址附加 `.bin`，保存时恢复原扩展名，内容与馆藏哈希一致。
+
+### HTML 播放审核
+
+新投稿默认展示静帧。维护者检查单文件 HTML 的外部请求、页面跳转、存储访问、混淆和资源占用，并在隔离环境里试播。作品已交付、附有 PNG 且通过审查后，将 ID 和核对过的原件 SHA-256 加入 [web/playback.json](web/playback.json)，运行 `python zoo.py build` 并检查、提交生成的播放器和目录。原件变动时撤销原授权并移除旧播放器。审核清单的任何改动都需要按代码变更检查。
+
+在线和离线使用相同的沙盒播放器。播放窗口参照 PNG 尺寸，只加载可见卡片。滚出屏幕后会卸载，再次出现时从头播放。系统开启减少动态效果时默认关闭自动播放，也可以随时切换静帧。

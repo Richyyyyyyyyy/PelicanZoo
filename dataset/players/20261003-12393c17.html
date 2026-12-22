@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+&lt;title&gt;鹈鹕骑自行车 · SVG 2D 动画&lt;/title&gt;
+&lt;style&gt;
+  :root { color-scheme: light; --ink:#18324a; --cream:#fff7e7; --sky:#bfe9f5; --grass:#6fb46b; --sun:#ffd46b; }
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;background:linear-gradient(#a8dff0,#f8f1dc 68%);font-family:system-ui,-apple-system,&quot;Microsoft YaHei&quot;,sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px}
+  .scene{width:min(980px,100%);background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.65);border-radius:24px;padding:18px 18px 14px;box-shadow:0 22px 60px rgba(34,83,105,.18);backdrop-filter:blur(5px)}
+  header{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:4px 8px 12px} h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:.04em} .hint{font-size:13px;opacity:.72}
+  .stage{position:relative;overflow:hidden;border-radius:18px;background:#bfe9f5;border:2px solid rgba(24,50,74,.12)}
+  svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .controls{display:flex;align-items:center;gap:10px;padding:12px 8px 2px;flex-wrap:wrap}button{border:0;border-radius:999px;padding:9px 15px;background:#18324a;color:#fff;font:inherit;cursor:pointer}button.secondary{background:rgba(24,50,74,.12);color:var(--ink)}label{font-size:13px;display:flex;align-items:center;gap:8px}.speed{width:120px}
+  .cloud{fill:#fff;opacity:.72}.outline{stroke:#18324a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:#18324a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}.wheel{fill:none;stroke:#18324a;stroke-width:6}.spoke{stroke:#5c8aa0;stroke-width:2}.pelican{transform-box:fill-box;transform-origin:center bottom;animation:bodyBob 1s ease-in-out infinite}.leg{transform-box:fill-box;transform-origin:top center;animation:pedal 1s linear infinite}.leg.back{animation-delay:-.5s}.wing{transform-box:fill-box;transform-origin:bottom left;animation:wing 1s ease-in-out infinite}.wheelSpin{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}.roadDash{animation:road 1.2s linear infinite}.feather{animation:feather 1s ease-in-out infinite}
+  .paused *{animation-play-state:paused!important}
+  @keyframes bodyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}} @keyframes pedal{0%{transform:rotate(20deg)}50%{transform:rotate(-35deg)}100%{transform:rotate(20deg)}} @keyframes wing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-12deg)}} @keyframes spin{to{transform:rotate(360deg)}} @keyframes road{to{transform:translateX(-90px)}} @keyframes feather{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;scene&quot; aria-label=&quot;鹈鹕骑自行车 SVG 动画&quot;&gt;
+&lt;header&gt;&lt;h1&gt;鹈鹕骑自行车&lt;/h1&gt;&lt;div class=&quot;hint&quot;&gt;SVG 2D 循环动画 · 点击暂停或调整速度&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 960 540&quot; role=&quot;img&quot; aria-labelledby=&quot;title desc&quot;&gt;
+&lt;title id=&quot;title&quot;&gt;一只鹈鹕骑着自行车沿海边前进&lt;/title&gt;&lt;desc id=&quot;desc&quot;&gt;鹈鹕踩动脚踏，翅膀轻摆，自行车轮子旋转，背景云朵和道路虚线移动。&lt;/desc&gt;
+&lt;defs&gt;&lt;linearGradient id=&quot;sea&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#c9f0f8&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#9bd5e3&quot;/&gt;&lt;/linearGradient&gt;&lt;linearGradient id=&quot;sand&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#f8e8ba&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e9c981&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;
+&lt;rect width=&quot;960&quot; height=&quot;540&quot; fill=&quot;url(#sea)&quot;/&gt;&lt;circle cx=&quot;815&quot; cy=&quot;105&quot; r=&quot;48&quot; fill=&quot;#ffd46b&quot; opacity=&quot;.9&quot;/&gt;
+&lt;g class=&quot;cloud&quot;&gt;&lt;path d=&quot;M100 120c18-31 58-33 78-5 24-16 62 0 64 31H75c-3-16 7-26 25-26z&quot;/&gt;&lt;path d=&quot;M660 78c13-23 43-25 59-3 20-12 49 0 51 25h-125c-2-12 5-22 15-22z&quot;/&gt;&lt;/g&gt;
+&lt;path d=&quot;M0 320 Q160 280 310 318 T650 314 T960 310 V540 H0Z&quot; fill=&quot;url(#sand)&quot;/&gt;&lt;path d=&quot;M0 382 H960&quot; stroke=&quot;#c6a45b&quot; stroke-width=&quot;5&quot; opacity=&quot;.65&quot;/&gt;
+&lt;g opacity=&quot;.65&quot; fill=&quot;none&quot; stroke=&quot;#6aa46d&quot; stroke-width=&quot;5&quot;&gt;&lt;path d=&quot;M70 385q-8-30 2-48M78 385q13-28 31-38M180 386q-7-24 2-44M188 386q17-24 30-28M870 387q-8-26 0-45M878 387q15-22 28-28&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;roadDash&quot; stroke=&quot;#9a7a42&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M20 460h65M145 460h65M270 460h65M395 460h65M520 460h65M645 460h65M770 460h65M895 460h65&quot;/&gt;&lt;/g&gt;
+&lt;!-- bicycle --&gt;
+&lt;g class=&quot;wheelSpin&quot;&gt;&lt;circle class=&quot;wheel&quot; cx=&quot;345&quot; cy=&quot;404&quot; r=&quot;62&quot;/&gt;&lt;path class=&quot;spoke&quot; d=&quot;M345 342v124M283 404h124M301 360l88 88M389 360l-88 88&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;wheelSpin&quot;&gt;&lt;circle class=&quot;wheel&quot; cx=&quot;610&quot; cy=&quot;404&quot; r=&quot;62&quot;/&gt;&lt;path class=&quot;spoke&quot; d=&quot;M610 342v124M548 404h124M566 360l88 88M654 360l-88 88&quot;/&gt;&lt;/g&gt;
+&lt;path class=&quot;thin&quot; d=&quot;M345 404l92-72 76 72h-168l92-72 18 72M513 332h72l25 72M585 332l-7-35M568 297h37&quot;/&gt;
+&lt;circle cx=&quot;437&quot; cy=&quot;404&quot; r=&quot;11&quot; fill=&quot;#ffd46b&quot; class=&quot;outline&quot;/&gt;&lt;path class=&quot;thin&quot; d=&quot;M437 404l-30-21M437 404l29 20&quot;/&gt;
+&lt;!-- pelican --&gt;
+&lt;g class=&quot;pelican&quot;&gt;
+ &lt;ellipse cx=&quot;482&quot; cy=&quot;228&quot; rx=&quot;92&quot; ry=&quot;112&quot; fill=&quot;#f4f0e6&quot; class=&quot;outline&quot;/&gt;
+ &lt;path d=&quot;M430 198q-2-77 60-99 62 19 58 91-9 68-63 68-50-4-55-60z&quot; fill=&quot;#fffaf0&quot; class=&quot;outline&quot;/&gt;
+ &lt;path d=&quot;M486 112q41 7 54 45-26-12-54-2z&quot; fill=&quot;#e4ddd0&quot;/&gt;
+ &lt;ellipse cx=&quot;504&quot; cy=&quot;145&quot; rx=&quot;8&quot; ry=&quot;11&quot; fill=&quot;#18324a&quot;/&gt;&lt;circle cx=&quot;507&quot; cy=&quot;141&quot; r=&quot;2.5&quot; fill=&quot;#fff&quot;/&gt;
+ &lt;path d=&quot;M545 164q68 8 128 42-49 29-127 4z&quot; fill=&quot;#f2a95c&quot; class=&quot;outline&quot;/&gt;
+ &lt;path d=&quot;M545 177q64 11 120 29&quot; stroke=&quot;#d27b3f&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/&gt;
+ &lt;path d=&quot;M453 250q-34 24-54 75 48-5 85-47z&quot; fill=&quot;#d7e0e2&quot; class=&quot;outline wing&quot;/&gt;
+ &lt;path d=&quot;M471 313l-11 65M523 313l15 65&quot; class=&quot;outline leg&quot; fill=&quot;none&quot;/&gt;
+ &lt;path d=&quot;M459 378l-27 4M536 378l28 4&quot; class=&quot;outline&quot; fill=&quot;none&quot;/&gt;
+ &lt;path d=&quot;M450 178q-18-34-32-45&quot; class=&quot;thin feather&quot;/&gt;&lt;path d=&quot;M461 173q-14-34-18-52&quot; class=&quot;thin feather&quot;/&gt;
+&lt;/g&gt;
+&lt;g fill=&quot;#fff&quot; opacity=&quot;.8&quot;&gt;&lt;circle cx=&quot;120&quot; cy=&quot;275&quot; r=&quot;4&quot;/&gt;&lt;circle cx=&quot;145&quot; cy=&quot;260&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;805&quot; cy=&quot;245&quot; r=&quot;4&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;暂停动画&lt;/button&gt;&lt;button id=&quot;reset&quot; class=&quot;secondary&quot; type=&quot;button&quot;&gt;重新开始&lt;/button&gt;&lt;label&gt;速度 &lt;input id=&quot;speed&quot; class=&quot;speed&quot; type=&quot;range&quot; min=&quot;0.5&quot; max=&quot;2&quot; value=&quot;1&quot; step=&quot;0.1&quot;&gt;&lt;output id=&quot;speedVal&quot;&gt;1.0×&lt;/output&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const stage=document.getElementById(&#x27;stage&#x27;),toggle=document.getElementById(&#x27;toggle&#x27;),reset=document.getElementById(&#x27;reset&#x27;),speed=document.getElementById(&#x27;speed&#x27;),speedVal=document.getElementById(&#x27;speedVal&#x27;);
+function setSpeed(v){document.documentElement.style.setProperty(&#x27;--anim-speed&#x27;,v);document.querySelectorAll(&#x27;.stage *,.stage .roadDash&#x27;).forEach(el=&gt;{const d=getComputedStyle(el).animationDuration;if(d&amp;&amp;d!==&#x27;0s&#x27;)el.style.animationDuration=(parseFloat(d)/v)+&#x27;s&#x27;});speedVal.value=v.toFixed(1)+&#x27;×&#x27;;speedVal.textContent=v.toFixed(1)+&#x27;×&#x27;}
+toggle.addEventListener(&#x27;click&#x27;,()=&gt;{const p=stage.classList.toggle(&#x27;paused&#x27;);toggle.textContent=p?&#x27;继续动画&#x27;:&#x27;暂停动画&#x27;;toggle.setAttribute(&#x27;aria-pressed&#x27;,String(p))});
+reset.addEventListener(&#x27;click&#x27;,()=&gt;{stage.classList.remove(&#x27;paused&#x27;);toggle.textContent=&#x27;暂停动画&#x27;;toggle.setAttribute(&#x27;aria-pressed&#x27;,&#x27;false&#x27;);document.querySelectorAll(&#x27;.stage *&#x27;).forEach(el=&gt;{el.style.animation=&#x27;none&#x27;;void el.offsetWidth;el.style.animation=&#x27;&#x27;});setSpeed(parseFloat(speed.value))});
+speed.addEventListener(&#x27;input&#x27;,e=&gt;setSpeed(parseFloat(e.target.value)));setSpeed(1);
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;&#13;
+"></iframe></body></html>

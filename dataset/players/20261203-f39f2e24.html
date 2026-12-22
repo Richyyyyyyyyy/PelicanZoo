@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+  &lt;title&gt;鹈鹕的海岸骑行&lt;/title&gt;
+  &lt;style&gt;
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d2031; font-family: &quot;Trebuchet MS&quot;, &quot;Microsoft YaHei&quot;, sans-serif; overflow: hidden; }
+    .card { width: min(100vw, 1100px); aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: #8dd9e7; border: 3px solid #17364a; border-radius: 24px; box-shadow: 0 24px 70px #06121dcc; }
+    svg { display: block; width: 100%; height: 100%; }
+    .title { position: absolute; top: 22px; left: 28px; color: #10364b; letter-spacing: .12em; font-size: clamp(14px, 2vw, 22px); font-weight: 800; text-shadow: 0 1px #ffffff66; }
+    .sub { position: absolute; top: 52px; left: 30px; color: #24566a; font-size: clamp(10px, 1.25vw, 14px); }
+    .controls { position: absolute; right: 22px; bottom: 18px; display:flex; gap:8px; }
+    button { border: 0; border-radius: 999px; padding: 9px 14px; background:#10364b; color:#e6fbff; font: inherit; cursor:pointer; box-shadow: 0 4px 0 #082232; }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #082232; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1.2s linear infinite; }
+    .body-bob { animation: bob .6s ease-in-out infinite alternate; }
+    .pedal { transform-box: fill-box; transform-origin: center; animation: spin 1.2s linear infinite reverse; }
+    .wing { transform-box: fill-box; transform-origin: 18% 75%; animation: flap .6s ease-in-out infinite alternate; }
+    .beak { transform-box: fill-box; transform-origin: 100% 40%; animation: peck 1.2s ease-in-out infinite; }
+    .cloud { animation: drift 18s linear infinite; }
+    .cloud.slow { animation-duration: 26s; animation-delay: -8s; }
+    .wave { animation: wave 2.8s ease-in-out infinite alternate; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { to { transform: translateY(-5px); } }
+    @keyframes flap { to { transform: rotate(-7deg); } }
+    @keyframes peck { 0%,100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+    @keyframes drift { from { transform: translateX(-140px); } to { transform: translateX(1100px); } }
+    @keyframes wave { to { transform: translateX(24px); } }
+    .paused * { animation-play-state: paused !important; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;card&quot; id=&quot;scene&quot;&gt;
+    &lt;div class=&quot;title&quot;&gt;鹈鹕的海岸骑行&lt;/div&gt;
+    &lt;div class=&quot;sub&quot;&gt;海风、浪花和一段轻快的旅程&lt;/div&gt;
+    &lt;svg viewBox=&quot;0 0 1100 619&quot; role=&quot;img&quot; aria-label=&quot;一只鹈鹕骑着自行车沿海岸前进的2D动画&quot;&gt;
+      &lt;defs&gt;
+        &lt;linearGradient id=&quot;sky&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#b9f0f0&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#80cfe0&quot;/&gt;&lt;/linearGradient&gt;
+        &lt;linearGradient id=&quot;sand&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#f6d89a&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#dba466&quot;/&gt;&lt;/linearGradient&gt;
+        &lt;filter id=&quot;soft&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;7&quot;/&gt;&lt;/filter&gt;
+      &lt;/defs&gt;
+      &lt;rect width=&quot;1100&quot; height=&quot;619&quot; fill=&quot;url(#sky)&quot;/&gt;
+      &lt;circle cx=&quot;870&quot; cy=&quot;125&quot; r=&quot;60&quot; fill=&quot;#ffe6a0&quot; opacity=&quot;.85&quot;/&gt;
+      &lt;g class=&quot;cloud&quot; fill=&quot;#fff&quot; opacity=&quot;.72&quot;&gt;&lt;ellipse cx=&quot;160&quot; cy=&quot;126&quot; rx=&quot;76&quot; ry=&quot;26&quot;/&gt;&lt;ellipse cx=&quot;220&quot; cy=&quot;115&quot; rx=&quot;56&quot; ry=&quot;31&quot;/&gt;&lt;ellipse cx=&quot;268&quot; cy=&quot;133&quot; rx=&quot;65&quot; ry=&quot;23&quot;/&gt;&lt;/g&gt;
+      &lt;g class=&quot;cloud slow&quot; fill=&quot;#fff&quot; opacity=&quot;.55&quot;&gt;&lt;ellipse cx=&quot;680&quot; cy=&quot;188&quot; rx=&quot;80&quot; ry=&quot;22&quot;/&gt;&lt;ellipse cx=&quot;739&quot; cy=&quot;176&quot; rx=&quot;52&quot; ry=&quot;28&quot;/&gt;&lt;ellipse cx=&quot;786&quot; cy=&quot;190&quot; rx=&quot;65&quot; ry=&quot;20&quot;/&gt;&lt;/g&gt;
+      &lt;path d=&quot;M0 350 Q130 305 260 344 T520 340 T800 346 T1100 330 V619 H0Z&quot; fill=&quot;#3d9db0&quot;/&gt;
+      &lt;g class=&quot;wave&quot; fill=&quot;none&quot; stroke=&quot;#d9ffff&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot;&gt;&lt;path d=&quot;M-20 390 Q100 360 220 390 T460 390 T700 390 T940 390 T1180 390&quot;/&gt;&lt;path d=&quot;M-50 430 Q70 400 190 430 T430 430 T670 430 T910 430 T1150 430&quot;/&gt;&lt;/g&gt;
+      &lt;path d=&quot;M0 464 Q190 418 370 466 T740 458 T1100 450 V619 H0Z&quot; fill=&quot;url(#sand)&quot;/&gt;
+      &lt;g opacity=&quot;.26&quot; filter=&quot;url(#soft)&quot;&gt;&lt;ellipse cx=&quot;560&quot; cy=&quot;551&quot; rx=&quot;320&quot; ry=&quot;30&quot; fill=&quot;#7c4d37&quot;/&gt;&lt;/g&gt;
+      &lt;g fill=&quot;#25705d&quot;&gt;&lt;path d=&quot;M90 475 q-12-80 0-120 q12 40 7 120z&quot;/&gt;&lt;path d=&quot;M75 425 q-45-28-48-5 q28 22 57 30z&quot;/&gt;&lt;path d=&quot;M106 414 q45-35 52-11 q-28 28-57 38z&quot;/&gt;&lt;path d=&quot;M980 470 q-8-76 5-120 q12 45 5 120z&quot;/&gt;&lt;path d=&quot;M964 426 q-42-32-49-8 q26 27 54 35z&quot;/&gt;&lt;/g&gt;
+      &lt;g transform=&quot;translate(275 240)&quot;&gt;
+        &lt;g class=&quot;wheel&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;8&quot; fill=&quot;none&quot;&gt;&lt;circle cx=&quot;75&quot; cy=&quot;293&quot; r=&quot;67&quot; fill=&quot;#dff5e8&quot;/&gt;&lt;circle cx=&quot;470&quot; cy=&quot;293&quot; r=&quot;67&quot; fill=&quot;#dff5e8&quot;/&gt;&lt;path d=&quot;M75 293 L142 170 L300 293 L470 293 L385 150 L300 293 M142 170 L385 150&quot;/&gt;&lt;path d=&quot;M75 293 L470 293&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;3&quot; opacity=&quot;.45&quot;/&gt;&lt;/g&gt;
+        &lt;g class=&quot;pedal&quot;&gt;&lt;circle cx=&quot;300&quot; cy=&quot;293&quot; r=&quot;15&quot; fill=&quot;#e18b3d&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;6&quot;/&gt;&lt;path d=&quot;M300 293 l47-36 M300 293 l-44 35&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;7&quot;/&gt;&lt;path d=&quot;M340 251 h31 M214 328 h-31&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+        &lt;path d=&quot;M380 149 h-30 l-12-38&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;8&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;g class=&quot;body-bob&quot;&gt;
+          &lt;ellipse cx=&quot;265&quot; cy=&quot;160&quot; rx=&quot;112&quot; ry=&quot;78&quot; fill=&quot;#f5f2dc&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;7&quot;/&gt;
+          &lt;path d=&quot;M172 154 Q245 83 331 140 Q294 195 205 205Z&quot; fill=&quot;#d9e0d0&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;g class=&quot;wing&quot;&gt;&lt;path d=&quot;M211 138 Q120 155 152 222 Q202 235 265 181 Q242 154 211 138Z&quot; fill=&quot;#b7c9bc&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;7&quot;/&gt;&lt;path d=&quot;M175 184 q45 8 71-22&quot; fill=&quot;none&quot; stroke=&quot;#6c8d83&quot; stroke-width=&quot;6&quot;/&gt;&lt;/g&gt;
+          &lt;path d=&quot;M325 109 Q358 62 411 83 Q450 97 445 135 Q439 170 379 170 L327 151Z&quot; fill=&quot;#f5f2dc&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;7&quot;/&gt;
+          &lt;circle cx=&quot;392&quot; cy=&quot;111&quot; r=&quot;10&quot; fill=&quot;#17364a&quot;/&gt;&lt;circle cx=&quot;395&quot; cy=&quot;107&quot; r=&quot;3&quot; fill=&quot;#fff&quot;/&gt;
+          &lt;path class=&quot;beak&quot; d=&quot;M433 122 Q525 118 538 149 Q490 188 423 153Z&quot; fill=&quot;#ee9b55&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;7&quot;/&gt;
+          &lt;path d=&quot;M438 153 Q494 158 522 146&quot; fill=&quot;none&quot; stroke=&quot;#b85e3a&quot; stroke-width=&quot;5&quot;/&gt;
+          &lt;path d=&quot;M214 221 L206 286 M290 220 L304 286&quot; stroke=&quot;#17364a&quot; stroke-width=&quot;9&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M190 285 q20-11 40 0 M288 285 q22-11 42 0&quot; stroke=&quot;#e18b3d&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+          &lt;path d=&quot;M205 238 Q300 217 370 237&quot; fill=&quot;none&quot; stroke=&quot;#d87739&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+        &lt;/g&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;toggle&quot; type=&quot;button&quot;&gt;暂停&lt;/button&gt;&lt;button id=&quot;restart&quot; type=&quot;button&quot;&gt;重播&lt;/button&gt;&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const scene = document.getElementById(&#x27;scene&#x27;);
+    const toggle = document.getElementById(&#x27;toggle&#x27;);
+    toggle.addEventListener(&#x27;click&#x27;, () =&gt; { scene.classList.toggle(&#x27;paused&#x27;); toggle.textContent = scene.classList.contains(&#x27;paused&#x27;) ? &#x27;继续&#x27; : &#x27;暂停&#x27;; });
+    document.getElementById(&#x27;restart&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { scene.classList.remove(&#x27;paused&#x27;); toggle.textContent = &#x27;暂停&#x27;; document.querySelectorAll(&#x27;[class*=&quot;wheel&quot;], .body-bob, .pedal, .wing, .beak, .cloud, .wave&#x27;).forEach(el =&gt; { el.style.animation = &#x27;none&#x27;; void el.offsetWidth; el.style.animation = &#x27;&#x27;; }); });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></body></html>

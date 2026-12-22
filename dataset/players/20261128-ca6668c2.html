@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+&lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+&lt;style&gt;
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #071525;
+    font-family: &quot;Atkinson Hyperlegible Next&quot;, &quot;Segoe UI&quot;, sans-serif;
+  }
+  .scene {
+    position: relative;
+    width: min(96vw, 96vh * 1.6, 1120px);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(218, 240, 255, .2);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
+    background: #75c7db;
+  }
+  svg { display: block; width: 100%; height: 100%; }
+  .controls {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(4, 18, 31, .32);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+  }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 12px;
+    color: #f7ffff;
+    background: rgba(255,255,255,.14);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+  }
+  button:hover { background: rgba(255,255,255,.24); }
+  input[type=&quot;range&quot;] { width: 92px; accent-color: #f6bb5c; }
+  .controls output { min-width: 3ch; color: #f7ffff; font-size: 12px; text-align: center; }
+  @media (max-width: 520px) {
+    .scene { border-radius: 16px; }
+    .controls { right: 7px; bottom: 7px; gap: 5px; padding: 4px 6px; }
+    button { padding: 5px 8px; }
+    input[type=&quot;range&quot;] { width: 64px; }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;scene&quot; aria-label=&quot;鹈鹕骑自行车的 SVG 2D 动画&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1120 700&quot; role=&quot;img&quot; aria-labelledby=&quot;title desc&quot;&gt;
+    &lt;title id=&quot;title&quot;&gt;鹈鹕骑自行车&lt;/title&gt;
+    &lt;desc id=&quot;desc&quot;&gt;一只戴着黄色头盔的鹈鹕沿着海边道路骑自行车，云朵飘过，车轮和脚踏持续转动。&lt;/desc&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id=&quot;sky&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+        &lt;stop offset=&quot;0&quot; stop-color=&quot;#4c9fd2&quot; /&gt;
+        &lt;stop offset=&quot;.58&quot; stop-color=&quot;#b7e9e7&quot; /&gt;
+        &lt;stop offset=&quot;1&quot; stop-color=&quot;#f8d993&quot; /&gt;
+      &lt;/linearGradient&gt;
+      &lt;linearGradient id=&quot;sea&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+        &lt;stop offset=&quot;0&quot; stop-color=&quot;#2b9db0&quot; /&gt;
+        &lt;stop offset=&quot;1&quot; stop-color=&quot;#12627f&quot; /&gt;
+      &lt;/linearGradient&gt;
+      &lt;linearGradient id=&quot;road&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+        &lt;stop offset=&quot;0&quot; stop-color=&quot;#566b75&quot; /&gt;
+        &lt;stop offset=&quot;1&quot; stop-color=&quot;#273a48&quot; /&gt;
+      &lt;/linearGradient&gt;
+      &lt;radialGradient id=&quot;sun&quot; cx=&quot;50%&quot; cy=&quot;50%&quot; r=&quot;50%&quot;&gt;
+        &lt;stop offset=&quot;0&quot; stop-color=&quot;#ffeaa7&quot; stop-opacity=&quot;.95&quot; /&gt;
+        &lt;stop offset=&quot;1&quot; stop-color=&quot;#ffd66a&quot; stop-opacity=&quot;0&quot; /&gt;
+      &lt;/radialGradient&gt;
+      &lt;filter id=&quot;soft&quot; x=&quot;-20%&quot; y=&quot;-20%&quot; width=&quot;140%&quot; height=&quot;140%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;12&quot; /&gt;&lt;/filter&gt;
+      &lt;filter id=&quot;shadow&quot; x=&quot;-30%&quot; y=&quot;-30%&quot; width=&quot;160%&quot; height=&quot;160%&quot;&gt;&lt;feGaussianBlur in=&quot;SourceAlpha&quot; stdDeviation=&quot;7&quot; /&gt;&lt;feOffset dy=&quot;8&quot; /&gt;&lt;feComponentTransfer&gt;&lt;feFuncA type=&quot;linear&quot; slope=&quot;.28&quot; /&gt;&lt;/feComponentTransfer&gt;&lt;feMerge&gt;&lt;feMergeNode/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;
+    &lt;/defs&gt;
+
+    &lt;rect width=&quot;1120&quot; height=&quot;700&quot; fill=&quot;url(#sky)&quot; /&gt;
+    &lt;circle cx=&quot;866&quot; cy=&quot;140&quot; r=&quot;170&quot; fill=&quot;url(#sun)&quot; filter=&quot;url(#soft)&quot; /&gt;
+    &lt;circle cx=&quot;866&quot; cy=&quot;140&quot; r=&quot;42&quot; fill=&quot;#ffe59a&quot; opacity=&quot;.85&quot; /&gt;
+
+    &lt;g class=&quot;cloud&quot; transform=&quot;translate(240 0)&quot; opacity=&quot;.72&quot; fill=&quot;#fffdf3&quot;&gt;
+      &lt;path d=&quot;M-80 146c36-28 79-24 103 4 18-52 102-50 113 5 58-20 99 13 95 55H-80z&quot; /&gt;
+    &lt;/g&gt;
+    &lt;g class=&quot;cloud&quot; transform=&quot;translate(1040 0)&quot; opacity=&quot;.48&quot; fill=&quot;#fffdf3&quot;&gt;
+      &lt;path d=&quot;M-100 260c26-22 61-19 80 5 18-39 77-39 90 5 51-15 84 12 81 43h-251z&quot; /&gt;
+    &lt;/g&gt;
+    &lt;g class=&quot;cloud&quot; transform=&quot;translate(680 0)&quot; opacity=&quot;.55&quot; fill=&quot;#fffdf3&quot;&gt;
+      &lt;path d=&quot;M-160 92c24-24 67-23 86 5 18-44 84-43 95 5 39-14 79 8 78 43h-259z&quot; /&gt;
+    &lt;/g&gt;
+
+    &lt;path d=&quot;M0 335 Q115 300 238 336 T485 326 T726 342 T965 324 T1120 340 L1120 507H0Z&quot; fill=&quot;url(#sea)&quot; /&gt;
+    &lt;path d=&quot;M0 363 Q130 337 260 366 T505 355 T760 371 T1010 352 T1120 366&quot; fill=&quot;none&quot; stroke=&quot;#82d5d5&quot; stroke-width=&quot;4&quot; opacity=&quot;.7&quot; /&gt;
+    &lt;path d=&quot;M0 399 Q150 378 300 400 T580 393 T845 404 T1120 394&quot; fill=&quot;none&quot; stroke=&quot;#9ce4de&quot; stroke-width=&quot;3&quot; opacity=&quot;.45&quot; /&gt;
+    &lt;path d=&quot;M0 462 Q180 430 336 465 T670 452 T931 463 T1120 450 L1120 519H0Z&quot; fill=&quot;#d9bd76&quot; /&gt;
+    &lt;path d=&quot;M0 486 Q160 458 342 490 T655 480 T903 491 T1120 477 L1120 537H0Z&quot; fill=&quot;#e8cc83&quot; /&gt;
+
+    &lt;g opacity=&quot;.42&quot; stroke=&quot;#fff4c7&quot; stroke-width=&quot;3&quot;&gt;
+      &lt;path d=&quot;M78 436 l18-9 18 9&quot;/&gt;&lt;path d=&quot;M178 411 l14-7 14 7&quot;/&gt;&lt;path d=&quot;M1000 426 l18-9 18 9&quot;/&gt;&lt;path d=&quot;M939 395 l15-7 15 7&quot;/&gt;
+    &lt;/g&gt;
+
+    &lt;path d=&quot;M0 507 H1120 V700 H0Z&quot; fill=&quot;url(#road)&quot; /&gt;
+    &lt;path d=&quot;M0 529 H1120&quot; stroke=&quot;#8196a0&quot; stroke-width=&quot;3&quot; opacity=&quot;.5&quot; /&gt;
+    &lt;path d=&quot;M0 676 H1120&quot; stroke=&quot;#1b2b38&quot; stroke-width=&quot;7&quot; opacity=&quot;.55&quot; /&gt;
+    &lt;path id=&quot;lane&quot; d=&quot;M-234 613H1354&quot; stroke=&quot;#e4c873&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-dasharray=&quot;128 106&quot; opacity=&quot;.95&quot; /&gt;
+
+    &lt;g filter=&quot;url(#shadow)&quot;&gt;
+      &lt;ellipse cx=&quot;550&quot; cy=&quot;610&quot; rx=&quot;266&quot; ry=&quot;26&quot; fill=&quot;#0b2332&quot; opacity=&quot;.42&quot; /&gt;
+      &lt;g fill=&quot;none&quot; stroke=&quot;#162a39&quot; stroke-width=&quot;9&quot;&gt;
+        &lt;circle cx=&quot;392&quot; cy=&quot;554&quot; r=&quot;78&quot; fill=&quot;#aecbd0&quot; stroke=&quot;#152837&quot; /&gt;
+        &lt;circle cx=&quot;696&quot; cy=&quot;554&quot; r=&quot;78&quot; fill=&quot;#aecbd0&quot; stroke=&quot;#152837&quot; /&gt;
+      &lt;/g&gt;
+      &lt;g fill=&quot;none&quot; stroke=&quot;#6c8a96&quot; stroke-width=&quot;3&quot; opacity=&quot;.9&quot;&gt;
+        &lt;path class=&quot;wheel&quot; d=&quot;M392 482v144M320 554h144M341 503l102 102M341 605l102-102&quot; /&gt;
+        &lt;path class=&quot;wheel&quot; d=&quot;M696 482v144M624 554h144M645 503l102 102M645 605l102-102&quot; /&gt;
+      &lt;/g&gt;
+      &lt;path id=&quot;far-leg&quot; d=&quot;M555 453L580 494L518 555&quot; fill=&quot;none&quot; stroke=&quot;#b16b39&quot; stroke-width=&quot;12&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+      &lt;g fill=&quot;none&quot; stroke=&quot;#e7b64e&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+        &lt;path d=&quot;M392 554L500 486L638 486L548 555L392 554M500 486L548 555M638 486L696 554M500 486L493 458M638 486L625 450H655&quot; /&gt;
+      &lt;/g&gt;
+      &lt;path d=&quot;M479 458h33M642 450h18&quot; fill=&quot;none&quot; stroke=&quot;#203745&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;g transform=&quot;translate(548 555)&quot;&gt;
+        &lt;circle r=&quot;22&quot; fill=&quot;#f6c65d&quot; stroke=&quot;#1d3340&quot; stroke-width=&quot;5&quot; /&gt;
+        &lt;path id=&quot;crank&quot; d=&quot;M-29 0H29&quot; stroke=&quot;#1d3340&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;/g&gt;
+      &lt;path id=&quot;pedals&quot; d=&quot;M510 555h16M569 555h16&quot; stroke=&quot;#1d3340&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; /&gt;
+
+      &lt;path id=&quot;near-leg&quot; d=&quot;M532 447L578 501L577 550&quot; fill=&quot;none&quot; stroke=&quot;#ee9d4e&quot; stroke-width=&quot;13&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+      &lt;path id=&quot;foot&quot; d=&quot;M571 550h18&quot; stroke=&quot;#e9a358&quot; stroke-width=&quot;9&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;g id=&quot;rider&quot; transform=&quot;translate(0 -33)&quot;&gt;
+        &lt;path d=&quot;M493 409Q453 411 429 387Q434 431 484 448Z&quot; fill=&quot;#f7edd0&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;6&quot; stroke-linejoin=&quot;round&quot; /&gt;
+        &lt;path d=&quot;M473 386Q486 346 543 351Q544 305 579 308Q624 304 629 357Q632 395 609 434Q587 481 520 483Q466 476 465 428Q463 405 473 386Z&quot; fill=&quot;#f0d79a&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;6&quot; /&gt;
+        &lt;path d=&quot;M497 384 Q520 325 573 332 Q629 339 644 405 Q615 379 584 390 Q548 407 497 384Z&quot; fill=&quot;#fff4d2&quot; /&gt;
+        &lt;g id=&quot;wing&quot;&gt;
+          &lt;path d=&quot;M505 394Q540 384 554 412Q536 443 490 449Q488 416 505 394Z&quot; fill=&quot;#e8c57e&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;5&quot; /&gt;
+          &lt;path d=&quot;M540 413Q518 433 501 436&quot; fill=&quot;none&quot; stroke=&quot;#bf985d&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; /&gt;
+        &lt;/g&gt;
+        &lt;path d=&quot;M541 321 Q567 289 601 311 Q626 328 622 352 L535 351 Q530 336 541 321Z&quot; fill=&quot;#f6c65d&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;6&quot; /&gt;
+        &lt;path d=&quot;M547 329 Q583 306 615 326&quot; fill=&quot;none&quot; stroke=&quot;#fff2a8&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot; /&gt;
+        &lt;path d=&quot;M614 373Q680 371 767 392Q729 435 671 426Q628 420 614 395Z&quot; fill=&quot;#efab62&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;6&quot; /&gt;
+        &lt;path d=&quot;M620 352Q697 357 767 392Q730 406 622 377Z&quot; fill=&quot;#f7c76d&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;6&quot; stroke-linejoin=&quot;round&quot; /&gt;
+        &lt;circle cx=&quot;605&quot; cy=&quot;356&quot; r=&quot;8&quot; fill=&quot;#27353a&quot; /&gt;
+        &lt;circle cx=&quot;608&quot; cy=&quot;353&quot; r=&quot;2.5&quot; fill=&quot;#fff&quot; /&gt;
+        &lt;path d=&quot;M581 337 Q590 328 600 337&quot; fill=&quot;none&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;/g&gt;
+      &lt;path d=&quot;M558 398Q571 453 648 450&quot; fill=&quot;none&quot; stroke=&quot;#5a3d32&quot; stroke-width=&quot;21&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;path d=&quot;M558 398Q571 453 648 450&quot; fill=&quot;none&quot; stroke=&quot;#f6e5b6&quot; stroke-width=&quot;13&quot; stroke-linecap=&quot;round&quot; /&gt;
+    &lt;/g&gt;
+
+    &lt;g transform=&quot;translate(90 570)&quot; opacity=&quot;.9&quot;&gt;
+      &lt;path d=&quot;M0 54 Q22-7 44 54 M34 54 Q58-15 82 54 M64 54 Q88-4 110 54&quot; fill=&quot;none&quot; stroke=&quot;#315f4e&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;path d=&quot;M-10 60 Q49 37 120 60&quot; fill=&quot;none&quot; stroke=&quot;#274b40&quot; stroke-width=&quot;5&quot; /&gt;
+    &lt;/g&gt;
+    &lt;g transform=&quot;translate(1000 558)&quot; opacity=&quot;.8&quot;&gt;
+      &lt;path d=&quot;M0 56 Q22-8 44 56 M34 56 Q58-16 82 56&quot; fill=&quot;none&quot; stroke=&quot;#315f4e&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot; /&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;button id=&quot;toggle&quot; type=&quot;button&quot;&gt;暂停动画&lt;/button&gt;
+    &lt;input id=&quot;speed&quot; type=&quot;range&quot; min=&quot;0.5&quot; max=&quot;1.8&quot; value=&quot;1&quot; step=&quot;0.1&quot; aria-label=&quot;动画速度&quot;&gt;
+    &lt;output id=&quot;speed-value&quot; for=&quot;speed&quot; aria-hidden=&quot;true&quot;&gt;1×&lt;/output&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  const toggle = document.querySelector(&#x27;#toggle&#x27;);
+  const speed = document.querySelector(&#x27;#speed&#x27;);
+  const speedValue = document.querySelector(&#x27;#speed-value&#x27;);
+  const wheels = document.querySelectorAll(&#x27;.wheel&#x27;);
+  const clouds = document.querySelectorAll(&#x27;.cloud&#x27;);
+  const lane = document.querySelector(&#x27;#lane&#x27;);
+  const crank = document.querySelector(&#x27;#crank&#x27;);
+  const pedals = document.querySelector(&#x27;#pedals&#x27;);
+  const nearLeg = document.querySelector(&#x27;#near-leg&#x27;);
+  const farLeg = document.querySelector(&#x27;#far-leg&#x27;);
+  const foot = document.querySelector(&#x27;#foot&#x27;);
+  const rider = document.querySelector(&#x27;#rider&#x27;);
+  const wing = document.querySelector(&#x27;#wing&#x27;);
+  const cloudOffsets = [240, 1040, 680];
+  const cloudSpeeds = [25, 18, 13];
+  const wheelCenters = [392, 696];
+  let paused = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  let rideTime = 0;
+  let lastTimestamp;
+  let frameId;
+
+  function draw(time) {
+    const pedalAngle = time * Math.PI * 2 / 1.24;
+    const wheelAngle = (time * 210 / 78) * 180 / Math.PI;
+    const bounce = 2 * Math.sin(pedalAngle * 2);
+    const dx = 29 * Math.cos(pedalAngle);
+    const dy = 29 * Math.sin(pedalAngle);
+    const nearX = 548 + dx;
+    const nearY = 555 + dy;
+    const farX = 548 - dx;
+    const farY = 555 - dy;
+
+    wheels.forEach((wheel, index) =&gt; {
+      wheel.setAttribute(&#x27;transform&#x27;, `rotate(${wheelAngle % 360} ${wheelCenters[index]} 554)`);
+    });
+    clouds.forEach((cloud, index) =&gt; {
+      const distance = (1440 + cloudOffsets[index] - time * cloudSpeeds[index] % 1440 + 240) % 1440;
+      cloud.setAttribute(&#x27;transform&#x27;, `translate(${distance - 240} 0)`);
+    });
+    lane.setAttribute(&#x27;stroke-dashoffset&#x27;, (time * 210) % 234);
+    crank.setAttribute(&#x27;transform&#x27;, `rotate(${pedalAngle * 180 / Math.PI % 360})`);
+    pedals.setAttribute(&#x27;d&#x27;, `M${farX - 8} ${farY}h16M${nearX - 8} ${nearY}h16`);
+    farLeg.setAttribute(&#x27;d&#x27;, `M555 ${443 + bounce}L${578 - dx * .35} ${500 - dy * .36}L${farX} ${farY - 4}`);
+    nearLeg.setAttribute(&#x27;d&#x27;, `M532 ${441 + bounce}L${580 + dx * .32} ${500 + dy * .38}L${nearX} ${nearY - 5}`);
+    foot.setAttribute(&#x27;d&#x27;, `M${nearX - 6} ${nearY - 5}h16`);
+    rider.setAttribute(&#x27;transform&#x27;, `translate(0 ${-33 + bounce})`);
+    wing.setAttribute(&#x27;transform&#x27;, `rotate(${3 * Math.sin(pedalAngle)} 535 414)`);
+  }
+
+  function tick(timestamp) {
+    const delta = timestamp - (lastTimestamp ?? timestamp);
+    rideTime += Math.min(delta, 50) / 1000 * speed.valueAsNumber;
+    lastTimestamp = timestamp;
+    draw(rideTime);
+    frameId = requestAnimationFrame(tick);
+  }
+
+  function updatePlayback() {
+    toggle.textContent = paused ? &#x27;继续动画&#x27; : &#x27;暂停动画&#x27;;
+    if (paused) {
+      cancelAnimationFrame(frameId);
+      lastTimestamp = undefined;
+    } else {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+
+  toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+    paused = !paused;
+    updatePlayback();
+  });
+  speed.addEventListener(&#x27;input&#x27;, () =&gt; {
+    speedValue.value = `${speed.value}×`;
+  });
+  draw(rideTime);
+  updatePlayback();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;&#13;
+"></iframe></body></html>

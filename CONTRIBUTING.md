@@ -48,4 +48,10 @@ Check attribution, privacy, permissions, any manual edits and the actual model e
 
 [CI](.github/workflows/check.yml) tests records, builds SQLite and checks the gallery in desktop, tablet and mobile layouts. On `main`, [Pages](.github/workflows/pages.yml) publishes the tested artifact. Reproduce the package locally with `python zoo.py site` using a fresh directory, or specify another destination such as `.local/preview-2`. The site serves original files as inert .bin downloads with the original extension restored on save.
 
+### HTML playback
+
+New submissions start as stills. Maintainers review standalone HTML for external requests, navigation, storage access, obfuscation and resource usage. Test it in isolation. For a reviewed, completed work with a PNG preview, add its ID and exact original SHA-256 to [web/playback.json](web/playback.json). Run `python zoo.py build`, inspect and commit the generated player alongside the catalog. Remove approval and the old generated file if the work changes. Treat any manifest edit as a code review. Reviewers should confirm the hash against the actual file.
+
+The same sandboxed player works offline and online. Only visible cards run, and the preview size comes from the PNG. Offscreen players are unloaded and start over when they reappear. The gallery respects reduced motion by default. Viewers can switch to a still at any time.
+
 For new prompts, submit paired English and Chinese IDs with the same task constraints. Preserve previous versions once used.

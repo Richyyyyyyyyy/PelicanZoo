@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+  &lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+  &lt;style&gt;
+    :root{color-scheme:light;--ink:#18323b;--cream:#fff8e8;--coral:#ee765b;--teal:#2e8d8a;--sun:#ffc85b}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#f6d8b5;font-family:&quot;Microsoft YaHei&quot;,system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px}
+    main{width:min(1040px,100%);background:var(--cream);border:1px solid rgba(24,50,59,.15);box-shadow:0 18px 50px rgba(106,62,44,.18);border-radius:18px;overflow:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:#fffdf5;border-bottom:1px solid rgba(24,50,59,.12)}
+    h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.02em;font-weight:700}.sub{font-size:13px;color:#527078;margin-top:4px}
+    .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls button,.controls label{font:inherit;color:var(--ink);background:#fff;border:1px solid rgba(24,50,59,.2);border-radius:999px;padding:8px 12px}.controls button{cursor:pointer;font-weight:700}.controls button:hover{background:#eef6f2}.controls input{accent-color:var(--coral);vertical-align:middle}
+    .stage{padding:20px;background:linear-gradient(180deg,#f9dfbd 0%,#f4c394 100%)}
+    svg{display:block;width:100%;height:auto;border-radius:12px;background:#f7c982}
+    .road{fill:#a75e4d}.road-line{stroke:#fbe2a6;stroke-width:7;stroke-linecap:round;stroke-dasharray:28 24;animation:road 1.2s linear infinite}.cloud{fill:#fff4da;opacity:.78}.wind{stroke:#fff4da;stroke-width:5;stroke-linecap:round;opacity:.72;stroke-dasharray:32 18;animation:wind 2.2s linear infinite}.hill{fill:#769b78}.hill2{fill:#5b8471}
+    .bike{transform-origin:500px 385px;animation:bob 1.2s ease-in-out infinite}.wheel{fill:none;stroke:#18323b;stroke-width:8}.hub{fill:#ee765b}.spokes{stroke:#18323b;stroke-width:2;opacity:.58}.frame{fill:none;stroke:#ee765b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.handle{fill:none;stroke:#18323b;stroke-width:7;stroke-linecap:round}.seat{stroke:#18323b;stroke-width:9;stroke-linecap:round}.pedal{fill:none;stroke:#18323b;stroke-width:5}.crank{fill:#18323b}.pedal-arm{transform-origin:500px 385px;animation:pedal .8s linear infinite}
+    .pelican{transform-origin:510px 270px;animation:bodybob 1.2s ease-in-out infinite}.wing{transform-origin:544px 248px;animation:flap 1.2s ease-in-out infinite}.leg{stroke:#d06044;stroke-width:8;stroke-linecap:round;fill:none}.foot{stroke:#d06044;stroke-width:6;stroke-linecap:round}.beak{fill:#f19b51;stroke:#aa553c;stroke-width:3}.body{fill:#f8f1da;stroke:#18323b;stroke-width:5}.head{fill:#fff9e9;stroke:#18323b;stroke-width:5}.eye{fill:#18323b}.feather{fill:#dbe7df;stroke:#18323b;stroke-width:4}.scarf{fill:none;stroke:#ee765b;stroke-width:9;stroke-linecap:round}.shadow{fill:#754637;opacity:.25}
+    @keyframes road{to{stroke-dashoffset:-52px}} @keyframes wind{to{stroke-dashoffset:-100px}} @keyframes bob{50%{transform:translateY(-4px)}} @keyframes bodybob{50%{transform:translateY(-5px)}} @keyframes flap{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-12deg)}} @keyframes pedal{to{transform:rotate(360deg)}}
+    .paused *{animation-play-state:paused!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:640px){body{padding:8px}header{padding:15px;align-items:flex-start;flex-direction:column}.stage{padding:10px}.controls{width:100%}.controls label{flex:1}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;header&gt;&lt;div&gt;&lt;h1&gt;鹈鹕骑自行车&lt;/h1&gt;&lt;div class=&quot;sub&quot;&gt;沿着海风，慢慢出发&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;暂停动画&lt;/button&gt;&lt;label for=&quot;speed&quot;&gt;速度 &lt;input id=&quot;speed&quot; type=&quot;range&quot; min=&quot;0.6&quot; max=&quot;1.8&quot; value=&quot;1&quot; step=&quot;0.1&quot; aria-label=&quot;动画速度&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;/header&gt;
+  &lt;section class=&quot;stage&quot;&gt;&lt;svg id=&quot;scene&quot; viewBox=&quot;0 0 1000 560&quot; role=&quot;img&quot; aria-labelledby=&quot;title desc&quot;&gt;
+    &lt;title id=&quot;title&quot;&gt;一只鹈鹕骑着自行车穿过海边公路&lt;/title&gt;&lt;desc id=&quot;desc&quot;&gt;鹈鹕踩着踏板，翅膀轻轻扇动，车轮持续转动，背景风线向后移动。&lt;/desc&gt;
+    &lt;rect width=&quot;1000&quot; height=&quot;560&quot; fill=&quot;#f7c982&quot;/&gt;&lt;circle cx=&quot;820&quot; cy=&quot;112&quot; r=&quot;58&quot; fill=&quot;#ffe6a1&quot;/&gt;&lt;circle cx=&quot;820&quot; cy=&quot;112&quot; r=&quot;42&quot; fill=&quot;#ffd376&quot;/&gt;
+    &lt;path class=&quot;cloud&quot; d=&quot;M85 125c18-28 62-30 79-2 28-15 69 4 66 33H70c-3-14 3-24 15-31Z&quot;/&gt;&lt;path class=&quot;cloud&quot; d=&quot;M665 72c14-21 45-22 57-2 22-12 51 3 50 26h-133c-2-11 6-20 26-24Z&quot;/&gt;
+    &lt;path class=&quot;hill&quot; d=&quot;M0 318Q145 205 286 310t255-2q146-112 271 5t188 1v102H0Z&quot;/&gt;&lt;path class=&quot;hill2&quot; d=&quot;M0 360q140-103 283-10 100 65 203-7 120-84 239 0 130 89 275 4v80H0Z&quot;/&gt;
+    &lt;path class=&quot;wind&quot; d=&quot;M90 218h125M130 258h95M700 196h120M745 236h90&quot;/&gt;&lt;path class=&quot;road&quot; d=&quot;M0 388Q400 350 1000 390v170H0Z&quot;/&gt;&lt;path class=&quot;road-line&quot; d=&quot;M40 470h130m80-6h130m80-3h130m80 0h130m80 0h130&quot;/&gt;
+    &lt;g class=&quot;bike&quot;&gt;&lt;ellipse class=&quot;shadow&quot; cx=&quot;515&quot; cy=&quot;467&quot; rx=&quot;245&quot; ry=&quot;17&quot;/&gt;&lt;circle class=&quot;wheel&quot; cx=&quot;360&quot; cy=&quot;405&quot; r=&quot;78&quot;/&gt;&lt;circle class=&quot;wheel&quot; cx=&quot;640&quot; cy=&quot;405&quot; r=&quot;78&quot;/&gt;&lt;g class=&quot;spokes&quot;&gt;&lt;path d=&quot;M360 327v156M282 405h156M305 350l110 110M415 350L305 460M640 327v156M562 405h156M585 350l110 110M695 350L585 460&quot;/&gt;&lt;/g&gt;&lt;circle class=&quot;hub&quot; cx=&quot;360&quot; cy=&quot;405&quot; r=&quot;8&quot;/&gt;&lt;circle class=&quot;hub&quot; cx=&quot;640&quot; cy=&quot;405&quot; r=&quot;8&quot;/&gt;&lt;path class=&quot;frame&quot; d=&quot;M360 405l100-92 55 92H360l100-92M515 405l125 0M460 313l-15-38M445 275h47M515 405l-15-33&quot;/&gt;&lt;path class=&quot;handle&quot; d=&quot;M555 275l-8 24 24 13M547 299h-19&quot;/&gt;&lt;path class=&quot;seat&quot; d=&quot;M425 272h52&quot;/&gt;&lt;g class=&quot;pedal-arm&quot;&gt;&lt;path class=&quot;pedal&quot; d=&quot;M500 385l28 22m-28-22-25-25&quot;/&gt;&lt;circle class=&quot;crank&quot; cx=&quot;500&quot; cy=&quot;385&quot; r=&quot;8&quot;/&gt;&lt;/g&gt;&lt;/g&gt;
+    &lt;g class=&quot;pelican&quot;&gt;&lt;path class=&quot;body&quot; d=&quot;M465 242c16-47 88-50 115-8 17 27 7 69-25 82-42 18-96-13-90-74Z&quot;/&gt;&lt;path class=&quot;head&quot; d=&quot;M500 182c-16-33 6-74 45-73 34 1 55 35 42 66-9 22-37 36-61 28Z&quot;/&gt;&lt;path class=&quot;beak&quot; d=&quot;M575 184c50 3 83 17 94 34-26 14-61 8-90-6Z&quot;/&gt;&lt;path class=&quot;wing&quot; d=&quot;M544 237c29-23 67-18 82 14-14 25-48 40-79 27-16-8-15-29-3-41Z&quot; fill=&quot;#dbe7df&quot; stroke=&quot;#18323b&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;eye&quot; cx=&quot;557&quot; cy=&quot;166&quot; r=&quot;6&quot;/&gt;&lt;path class=&quot;scarf&quot; d=&quot;M492 221c33 11 64 7 92-6&quot;/&gt;&lt;path class=&quot;leg&quot; d=&quot;M505 297l-5 72M556 298l12 73&quot;/&gt;&lt;path class=&quot;foot&quot; d=&quot;M500 369l-23 11m23-11 22 8m-10-8-6 20M568 371l-21 10m21-10 24 6m-24-6-4 19&quot;/&gt;&lt;/g&gt;
+  &lt;/svg&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+  const root=document.querySelector(&#x27;main&#x27;), toggle=document.querySelector(&#x27;#toggle&#x27;), speed=document.querySelector(&#x27;#speed&#x27;);
+  toggle.addEventListener(&#x27;click&#x27;,()=&gt;{const paused=root.classList.toggle(&#x27;paused&#x27;);toggle.textContent=paused?&#x27;继续动画&#x27;:&#x27;暂停动画&#x27;;toggle.setAttribute(&#x27;aria-pressed&#x27;,String(paused));});
+  speed.addEventListener(&#x27;input&#x27;,()=&gt;{document.querySelector(&#x27;#scene&#x27;).style.setProperty(&#x27;--speed&#x27;,speed.value);document.querySelector(&#x27;#scene&#x27;).style.animationDuration=&#x27;&#x27;;document.querySelectorAll(&#x27;#scene *&#x27;).forEach(el=&gt;{el.style.animationDuration=`${1/Number(speed.value)}s`;});});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></body></html>

@@ -21,6 +21,19 @@
       "version": "0.155.0-alpha.16.4",
       "version_source": "cli_version",
       "publisher": "OpenAI"
+    },
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "image-agent-only",
+      "requests": 13,
+      "peak_request_input_tokens": 61521,
+      "input_tokens": 703209,
+      "cached_input_tokens": 676096,
+      "output_tokens": 10655,
+      "reasoning_tokens": 7406,
+      "total_tokens": 713864,
+      "cost_usd": null,
+      "agent_model": "gpt-6-luna"
     }
   },
   "notes": "Original 1672 × 941 output, before enlargement. The client requested a pelican riding a bicycle in 16:9. The complete prompt is unavailable. Timing covers the agent turn including post-processing.",

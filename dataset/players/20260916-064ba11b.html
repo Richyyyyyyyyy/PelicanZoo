@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+&lt;style&gt;
+  html, body { margin: 0; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(#aee2ff, #eaf7ff); }
+  svg { width: 90vmin; height: auto; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;svg viewBox=&quot;0 0 600 400&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+  &lt;style&gt;
+    .spin   { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .pedal  { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .bob    { animation: bob 0.5s ease-in-out infinite alternate; }
+    .legF   { animation: legF 1s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+    .legB   { animation: legF 1s ease-in-out infinite reverse; transform-box: fill-box; transform-origin: top center; }
+    .cloud  { animation: drift 18s linear infinite; }
+    .cloud2 { animation: drift 26s linear infinite; }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes bob   { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    @keyframes legF  { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+    @keyframes drift { from { transform: translateX(650px); } to { transform: translateX(-200px); } }
+  &lt;/style&gt;
+
+  &lt;!-- background --&gt;
+  &lt;circle cx=&quot;520&quot; cy=&quot;60&quot; r=&quot;35&quot; fill=&quot;#ffd94d&quot;/&gt;
+  &lt;g class=&quot;cloud&quot;&gt;&lt;ellipse cx=&quot;0&quot; cy=&quot;70&quot; rx=&quot;45&quot; ry=&quot;18&quot; fill=&quot;#fff&quot;/&gt;&lt;ellipse cx=&quot;30&quot; cy=&quot;62&quot; rx=&quot;30&quot; ry=&quot;14&quot; fill=&quot;#fff&quot;/&gt;&lt;/g&gt;
+  &lt;g class=&quot;cloud2&quot;&gt;&lt;ellipse cx=&quot;0&quot; cy=&quot;120&quot; rx=&quot;35&quot; ry=&quot;14&quot; fill=&quot;#fff&quot;/&gt;&lt;ellipse cx=&quot;25&quot; cy=&quot;113&quot; rx=&quot;24&quot; ry=&quot;11&quot; fill=&quot;#fff&quot;/&gt;&lt;/g&gt;
+  &lt;rect x=&quot;0&quot; y=&quot;330&quot; width=&quot;600&quot; height=&quot;70&quot; fill=&quot;#8fd18b&quot;/&gt;
+  &lt;rect x=&quot;0&quot; y=&quot;345&quot; width=&quot;600&quot; height=&quot;8&quot; fill=&quot;#7a7a7a&quot;/&gt;
+
+  &lt;g class=&quot;bob&quot;&gt;
+    &lt;!-- ===== bicycle ===== --&gt;
+    &lt;g stroke=&quot;#333&quot; stroke-width=&quot;5&quot; fill=&quot;none&quot;&gt;
+      &lt;circle cx=&quot;200&quot; cy=&quot;330&quot; r=&quot;55&quot;/&gt;
+      &lt;circle cx=&quot;420&quot; cy=&quot;330&quot; r=&quot;55&quot;/&gt;
+      &lt;path d=&quot;M200 330 L300 330 L260 250 L200 330 M300 330 L390 250 L260 250 M390 250 L420 330 M390 250 l15 -25&quot;/&gt;
+      &lt;path d=&quot;M260 250 l-8 -15&quot; /&gt; &lt;!-- seat post --&gt;
+    &lt;/g&gt;
+    &lt;rect x=&quot;235&quot; y=&quot;228&quot; width=&quot;45&quot; height=&quot;10&quot; rx=&quot;5&quot; fill=&quot;#333&quot;/&gt; &lt;!-- seat --&gt;
+    &lt;path d=&quot;M405 225 q20 -15 30 5&quot; stroke=&quot;#333&quot; stroke-width=&quot;5&quot; fill=&quot;none&quot;/&gt; &lt;!-- handlebar --&gt;
+
+    &lt;!-- spokes + crank --&gt;
+    &lt;g class=&quot;spin&quot; stroke=&quot;#999&quot; stroke-width=&quot;2&quot;&gt;
+      &lt;line x1=&quot;200&quot; y1=&quot;275&quot; x2=&quot;200&quot; y2=&quot;385&quot;/&gt;&lt;line x1=&quot;145&quot; y1=&quot;330&quot; x2=&quot;255&quot; y2=&quot;330&quot;/&gt;
+      &lt;line x1=&quot;161&quot; y1=&quot;291&quot; x2=&quot;239&quot; y2=&quot;369&quot;/&gt;&lt;line x1=&quot;239&quot; y1=&quot;291&quot; x2=&quot;161&quot; y2=&quot;369&quot;/&gt;
+    &lt;/g&gt;
+    &lt;g class=&quot;spin&quot; stroke=&quot;#999&quot; stroke-width=&quot;2&quot;&gt;
+      &lt;line x1=&quot;420&quot; y1=&quot;275&quot; x2=&quot;420&quot; y2=&quot;385&quot;/&gt;&lt;line x1=&quot;365&quot; y1=&quot;330&quot; x2=&quot;475&quot; y2=&quot;330&quot;/&gt;
+      &lt;line x1=&quot;381&quot; y1=&quot;291&quot; x2=&quot;459&quot; y2=&quot;369&quot;/&gt;&lt;line x1=&quot;459&quot; y1=&quot;291&quot; x2=&quot;381&quot; y2=&quot;369&quot;/&gt;
+    &lt;/g&gt;
+    &lt;g class=&quot;pedal&quot;&gt;
+      &lt;line x1=&quot;300&quot; y1=&quot;300&quot; x2=&quot;300&quot; y2=&quot;360&quot; stroke=&quot;#555&quot; stroke-width=&quot;5&quot;/&gt;
+      &lt;rect x=&quot;285&quot; y=&quot;295&quot; width=&quot;30&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#555&quot;/&gt;
+      &lt;rect x=&quot;285&quot; y=&quot;357&quot; width=&quot;30&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#555&quot;/&gt;
+    &lt;/g&gt;
+
+    &lt;!-- ===== pelican ===== --&gt;
+    &lt;g&gt;
+      &lt;!-- tail --&gt;
+      &lt;path d=&quot;M235 210 q-35 -5 -50 15 q30 5 50 5 z&quot; fill=&quot;#f5f5f5&quot; stroke=&quot;#ccc&quot;/&gt;
+      &lt;!-- body --&gt;
+      &lt;ellipse cx=&quot;290&quot; cy=&quot;210&quot; rx=&quot;60&quot; ry=&quot;45&quot; fill=&quot;#ffffff&quot; stroke=&quot;#d0d0d0&quot;/&gt;
+      &lt;!-- wing --&gt;
+      &lt;path d=&quot;M265 195 q60 -20 95 15 q-40 30 -90 15 z&quot; fill=&quot;#eee&quot; stroke=&quot;#ccc&quot;/&gt;
+      &lt;!-- legs pedaling --&gt;
+      &lt;g class=&quot;legF&quot;&gt;&lt;path d=&quot;M300 245 q10 30 0 55&quot; stroke=&quot;#f4a340&quot; stroke-width=&quot;8&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+      &lt;g class=&quot;legB&quot;&gt;&lt;path d=&quot;M280 245 q-10 30 0 55&quot; stroke=&quot;#f4a340&quot; stroke-width=&quot;8&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;
+      &lt;!-- neck + head --&gt;
+      &lt;path d=&quot;M335 190 q20 -50 55 -60&quot; stroke=&quot;#fff&quot; stroke-width=&quot;26&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+      &lt;circle cx=&quot;398&quot; cy=&quot;125&quot; r=&quot;24&quot; fill=&quot;#fff&quot; stroke=&quot;#d0d0d0&quot;/&gt;
+      &lt;!-- beak with pouch --&gt;
+      &lt;path d=&quot;M415 118 q75 5 95 25 q-40 15 -92 12 z&quot; fill=&quot;#f4a340&quot; stroke=&quot;#d98a2b&quot;/&gt;
+      &lt;path d=&quot;M415 128 q55 20 85 15 q-25 20 -82 10 z&quot; fill=&quot;#f7c06a&quot; stroke=&quot;#d98a2b&quot;/&gt;
+      &lt;!-- eye --&gt;
+      &lt;circle cx=&quot;402&quot; cy=&quot;118&quot; r=&quot;4&quot; fill=&quot;#222&quot;/&gt;
+      &lt;!-- arm to handlebar --&gt;
+      &lt;path d=&quot;M340 200 q45 10 70 25&quot; stroke=&quot;#fff&quot; stroke-width=&quot;14&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></body></html>

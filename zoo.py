@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 from PIL import Image
 
 from catalog import exports, write_site, write_sqlite
+from pricing import check_usage
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "samples"
@@ -83,6 +84,7 @@ def check_record(record):
         require(url.hostname and not url.username and not url.password and "\\" not in url.netloc,
                 "Use a public HTTPS URL without credentials")
     run = record.get("run", {})
+    check_usage(run.get("usage", {}))
     require(not (run.get("routing_review_pending") and "routing" in run),
             "Routing cannot be both pending and attributed")
     if "started_at" in run:

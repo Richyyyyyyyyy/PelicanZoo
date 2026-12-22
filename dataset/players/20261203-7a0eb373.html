@@ -1,0 +1,179 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;鹈鹕的海岸骑行&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: clamp(16px, 4vw, 52px); background: #f8f3e9; color: #173b3d; font-family: &quot;Microsoft YaHei&quot;, sans-serif }
+main { width: min(100%, 1050px) }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px }
+h1 { margin: 0; font: bold clamp(24px, 4vw, 42px) &quot;Songti SC&quot;, SimSun, serif; letter-spacing: .06em }
+button { border: 1px solid #80938c; border-radius: 99px; background: transparent; color: inherit; font: inherit; padding: 9px 18px; cursor: pointer }
+button:hover { background: #e8eee4 }
+.scene { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 14px 40px #29453c24 }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;h1&gt;鹈鹕的海岸骑行&lt;/h1&gt;&lt;button id=&quot;toggle&quot; type=&quot;button&quot;&gt;暂停动画&lt;/button&gt;&lt;/header&gt;
+&lt;svg class=&quot;scene&quot; viewBox=&quot;0 0 1000 600&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; role=&quot;img&quot; aria-labelledby=&quot;scene-title&quot;&gt;
+&lt;title id=&quot;scene-title&quot;&gt;一只围着红围巾的鹈鹕骑着青绿色自行车沿海岸前行&lt;/title&gt;
+&lt;defs&gt;
+  &lt;linearGradient id=&quot;sky&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+    &lt;stop stop-color=&quot;#85bac4&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#f8dfb4&quot;/&gt;
+  &lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;sea&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+    &lt;stop stop-color=&quot;#599ca4&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#a4cfc2&quot;/&gt;
+  &lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;pouch&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+    &lt;stop stop-color=&quot;#ffc674&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e88665&quot;/&gt;
+  &lt;/linearGradient&gt;
+  &lt;pattern id=&quot;waves&quot; width=&quot;246&quot; height=&quot;56&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+    &lt;path d=&quot;M8 10h37m40 15h80m43 6h24M26 49h76m46-3h20&quot; stroke=&quot;#e7f6de&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.55&quot;/&gt;
+  &lt;/pattern&gt;
+  &lt;pattern id=&quot;road&quot; width=&quot;146&quot; height=&quot;48&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+    &lt;path d=&quot;M8 15h62m27 23h24&quot; stroke=&quot;#fff3c9&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.58&quot;/&gt;
+  &lt;/pattern&gt;
+  &lt;pattern id=&quot;grass&quot; width=&quot;268&quot; height=&quot;66&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+    &lt;path d=&quot;M36 66Q32 40 18 28q20 10 23 38m0 0q3-35 19-47-8 19-12 47m5 0q7-20 19-24m122 24q-3-30-20-37 19 4 26 37m0 0q3-18 14-25&quot; fill=&quot;none&quot; stroke=&quot;#4b7667&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+    &lt;circle cx=&quot;67&quot; cy=&quot;34&quot; r=&quot;3&quot; fill=&quot;#f8d88b&quot;/&gt;&lt;circle cx=&quot;177&quot; cy=&quot;24&quot; r=&quot;3&quot; fill=&quot;#f8d88b&quot;/&gt;
+  &lt;/pattern&gt;
+  &lt;g id=&quot;cloud&quot; fill=&quot;#fff7de&quot;&gt;
+    &lt;path d=&quot;M0 30q9-14 28-13 14-23 44-12 15 3 23 16 24-5 40 9Z&quot;/&gt;
+  &lt;/g&gt;
+  &lt;g id=&quot;wheel&quot;&gt;
+    &lt;circle r=&quot;65&quot; fill=&quot;none&quot; stroke=&quot;#263d3f&quot; stroke-width=&quot;8&quot;/&gt;
+    &lt;circle r=&quot;58&quot; fill=&quot;none&quot; stroke=&quot;#fff0cd&quot; stroke-width=&quot;3&quot;/&gt;
+    &lt;path d=&quot;M0-56V56M-56 0H56M-40-40l80 80m0-80-80 80&quot; stroke=&quot;#637d79&quot; stroke-width=&quot;1.7&quot;/&gt;
+    &lt;path d=&quot;M0-60v-6&quot; stroke=&quot;#f7ce79&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;
+    &lt;circle r=&quot;6&quot; fill=&quot;#24464a&quot;/&gt;
+  &lt;/g&gt;
+&lt;/defs&gt;
+&lt;path fill=&quot;url(#sky)&quot; d=&quot;M0 0h1000v600H0z&quot;/&gt;
+&lt;circle cx=&quot;770&quot; cy=&quot;138&quot; r=&quot;66&quot; fill=&quot;#f7dba2&quot; opacity=&quot;.48&quot;/&gt;
+&lt;circle cx=&quot;770&quot; cy=&quot;138&quot; r=&quot;51&quot; fill=&quot;#ffebbb&quot;/&gt;
+&lt;use href=&quot;#cloud&quot; x=&quot;96&quot; y=&quot;94&quot; opacity=&quot;.73&quot;/&gt;
+&lt;use href=&quot;#cloud&quot; transform=&quot;translate(516 80) scale(.65)&quot; opacity=&quot;.65&quot;/&gt;
+&lt;path d=&quot;M0 289q124-94 249-19 88-47 204 18 131-56 212-15 143-72 335 22v70H0Z&quot; fill=&quot;#7eaaa6&quot;/&gt;
+&lt;path d=&quot;M0 310q173-76 310-19 131-29 272 24 133-50 260-22 87-23 158-7v84H0Z&quot; fill=&quot;#608f91&quot;/&gt;
+&lt;path fill=&quot;url(#sea)&quot; d=&quot;M0 310h1000v154H0z&quot;/&gt;
+&lt;path d=&quot;M0 312h1000&quot; stroke=&quot;#c2e1cc&quot; opacity=&quot;.67&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;rect y=&quot;322&quot; width=&quot;1000&quot; height=&quot;130&quot; fill=&quot;url(#waves)&quot;/&gt;
+&lt;g id=&quot;gulls&quot; fill=&quot;none&quot; stroke=&quot;#42696e&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M135 181q11-9 22 1 11-13 24-10m23 32q7-7 15 0 8-8 17-6&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M0 422q110-28 257-3 144 22 302 0 215-28 441 5v176H0Z&quot; fill=&quot;#f1daa2&quot;/&gt;
+&lt;path d=&quot;M0 421q110-28 257-3 144 22 302 0 215-28 441 5&quot; fill=&quot;none&quot; stroke=&quot;#f4f4d6&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path d=&quot;M0 454h1000v101H0z&quot; fill=&quot;#d9b484&quot;/&gt;
+&lt;path d=&quot;M0 454h1000m-1000 101h1000&quot; stroke=&quot;#eed3a4&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;rect y=&quot;478&quot; width=&quot;1000&quot; height=&quot;70&quot; fill=&quot;url(#road)&quot;/&gt;
+&lt;ellipse cx=&quot;504&quot; cy=&quot;536&quot; rx=&quot;178&quot; ry=&quot;12&quot; fill=&quot;#74593e&quot; opacity=&quot;.22&quot;/&gt;
+&lt;g id=&quot;rear&quot; transform=&quot;translate(398 466)&quot;&gt;&lt;use href=&quot;#wheel&quot;/&gt;&lt;/g&gt;
+&lt;g id=&quot;front&quot; transform=&quot;translate(614 466)&quot;&gt;&lt;use href=&quot;#wheel&quot;/&gt;&lt;/g&gt;
+&lt;path id=&quot;far-leg&quot; d=&quot;M476 385Q510 411 484 454&quot; fill=&quot;none&quot; stroke=&quot;#ab654e&quot; stroke-width=&quot;9&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;g fill=&quot;none&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M398 466 461 397 492 463 398 466m94-3 96-74-127 8m153 69-31-91 9-14 22-4&quot; stroke=&quot;#24474a&quot; stroke-width=&quot;13&quot;/&gt;
+  &lt;path d=&quot;M398 466 461 397 492 463 398 466m94-3 96-74-127 8m153 69-31-91&quot; stroke=&quot;#398c7f&quot; stroke-width=&quot;8&quot;/&gt;
+  &lt;path d=&quot;M460 397l-7-20m-18-3h40m133-16h16&quot; stroke=&quot;#24474a&quot; stroke-width=&quot;9&quot;/&gt;
+&lt;/g&gt;
+&lt;circle cx=&quot;492&quot; cy=&quot;463&quot; r=&quot;18&quot; fill=&quot;#31575a&quot; stroke=&quot;#fff0cd&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;path id=&quot;crank&quot; d=&quot;M470 463H514&quot; stroke=&quot;#263d3f&quot; stroke-width=&quot;5&quot;/&gt;
+&lt;path id=&quot;near-leg&quot; d=&quot;M466 378Q512 405 514 463&quot; fill=&quot;none&quot; stroke=&quot;#da8753&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;path id=&quot;foot&quot; d=&quot;M504 460q16-12 28 0-5 8-27 7Z&quot; fill=&quot;#f6b86e&quot; stroke=&quot;#975a47&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path id=&quot;pedal&quot; d=&quot;M506 469h25&quot; stroke=&quot;#263d3f&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;
+&lt;g id=&quot;bird&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+  &lt;path d=&quot;M444 362q-37 2-71-29 18 43 62 45&quot; fill=&quot;#839c99&quot; stroke=&quot;#315b60&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M412 350c7-25 38-42 70-44 30-3 36-16 35-41-3-36 9-64 40-72 27-7 57 11 56 37l-18 19c-27 3-30 16-28 43 4 55-39 101-104 96-32-2-54-17-51-38Z&quot; fill=&quot;#fff5df&quot; stroke=&quot;#315b60&quot; stroke-width=&quot;3.5&quot;/&gt;
+  &lt;path d=&quot;M544 257q-5 37 5 50c-4 33-30 64-79 73q73 6 94-56 6-19 3-40-1-17 5-28Z&quot; fill=&quot;#daceb5&quot;/&gt;
+  &lt;path d=&quot;M550 199q-10-17-22-17 8 7 10 22m7-4q4-13-2-23&quot; fill=&quot;none&quot; stroke=&quot;#315b60&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M586 238q69 3 151-3-21 13-40 28-30 22-62 14-35-7-49-39Z&quot; fill=&quot;url(#pouch)&quot; stroke=&quot;#975a47&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M585 230q72-9 149 3 9 1 4 7-74 11-150 4Z&quot; fill=&quot;#ffce76&quot; stroke=&quot;#975a47&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M606 233q61-4 108 1&quot; fill=&quot;none&quot; stroke=&quot;#ffe9a9&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;ellipse cx=&quot;579&quot; cy=&quot;219&quot; rx=&quot;7.5&quot; ry=&quot;8.5&quot; fill=&quot;#263d3f&quot;/&gt;
+  &lt;circle cx=&quot;581&quot; cy=&quot;216&quot; r=&quot;2.5&quot; fill=&quot;#fff&quot;/&gt;
+  &lt;path id=&quot;scarf-tail&quot; d=&quot;M528 277q-37-10-76 1-19 6-37 1l10 12-14 8q26 1 46-8 29-9 71-3Z&quot; fill=&quot;#c64f42&quot; stroke=&quot;#943e39&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;path d=&quot;M518 273q26 13 49-3l1 15q-22 17-50 4Z&quot; fill=&quot;#dc6350&quot; stroke=&quot;#943e39&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;path d=&quot;M539 320q25 8 53 29 15 9 24 3 2 9-6 13-13 7-31-1-52-11-78-33-21 29-68 20 17-7 31-22 21-23 49-18&quot; fill=&quot;#e8deca&quot; stroke=&quot;#557775&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M474 339q14-7 28-20m-39 25q12-3 22-8&quot; fill=&quot;none&quot; stroke=&quot;#8da39a&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M0 579q92-16 166-3 120 21 204 8 111-17 216-6 166 15 414-6v28H0Z&quot; fill=&quot;#8ba788&quot;/&gt;
+&lt;rect y=&quot;534&quot; width=&quot;1000&quot; height=&quot;66&quot; fill=&quot;url(#grass)&quot;/&gt;
+&lt;/svg&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const get = id =&gt; document.getElementById(id);
+const rear = get(&#x27;rear&#x27;);
+const front = get(&#x27;front&#x27;);
+const bird = get(&#x27;bird&#x27;);
+const scarf = get(&#x27;scarf-tail&#x27;);
+const gulls = get(&#x27;gulls&#x27;);
+const nearLeg = get(&#x27;near-leg&#x27;);
+const farLeg = get(&#x27;far-leg&#x27;);
+const foot = get(&#x27;foot&#x27;);
+const pedal = get(&#x27;pedal&#x27;);
+const crank = get(&#x27;crank&#x27;);
+const waves = get(&#x27;waves&#x27;);
+const road = get(&#x27;road&#x27;);
+const grass = get(&#x27;grass&#x27;);
+const toggle = get(&#x27;toggle&#x27;);
+const reducedMotion = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let running = !reducedMotion.matches;
+let time = 0;
+let previous;
+let frame;
+
+function draw() {
+  const angle = time * 4.7 - .38;
+  const dx = 22 * Math.cos(angle);
+  const dy = 22 * Math.sin(angle);
+  const x = 492 + dx;
+  const y = 463 + dy;
+  const bob = 1.6 * Math.sin(angle * 2);
+  const rotation = (time * 220 / 65 * 180 / Math.PI) % 360;
+  rear.setAttribute(&#x27;transform&#x27;, &#x27;translate(398 466) rotate(&#x27; + rotation + &#x27;)&#x27;);
+  front.setAttribute(&#x27;transform&#x27;, &#x27;translate(614 466) rotate(&#x27; + rotation + &#x27;)&#x27;);
+  bird.setAttribute(&#x27;transform&#x27;, &#x27;translate(0 &#x27; + bob + &#x27;)&#x27;);
+  scarf.setAttribute(&#x27;transform&#x27;, &#x27;rotate(&#x27; + (4 * Math.sin(time * 9)) + &#x27; 528 282)&#x27;);
+  gulls.setAttribute(&#x27;transform&#x27;, &#x27;translate(&#x27; + (18 * Math.sin(time * .28)) + &#x27; &#x27; + (5 * Math.sin(time * 1.1)) + &#x27;)&#x27;);
+  nearLeg.setAttribute(&#x27;d&#x27;, &#x27;M466 &#x27; + (378 + bob) + &#x27; Q&#x27; + (522 + dx * .23) + &#x27; &#x27; + (414 + dy * .3) + &#x27; &#x27; + x + &#x27; &#x27; + y);
+  farLeg.setAttribute(&#x27;d&#x27;, &#x27;M476 385 Q510 411 &#x27; + (492 - dx) + &#x27; &#x27; + (463 - dy));
+  crank.setAttribute(&#x27;d&#x27;, &#x27;M&#x27; + (492 - dx) + &#x27; &#x27; + (463 - dy) + &#x27;L&#x27; + x + &#x27; &#x27; + y);
+  foot.setAttribute(&#x27;transform&#x27;, &#x27;translate(&#x27; + (x - 514) + &#x27; &#x27; + (y - 463) + &#x27;)&#x27;);
+  pedal.setAttribute(&#x27;transform&#x27;, &#x27;translate(&#x27; + (x - 514) + &#x27; &#x27; + (y - 463) + &#x27;)&#x27;);
+  waves.setAttribute(&#x27;x&#x27;, -(time * 26 % 246));
+  road.setAttribute(&#x27;x&#x27;, -(time * 220 % 146));
+  grass.setAttribute(&#x27;x&#x27;, -(time * 240 % 268));
+}
+
+function tick(now) {
+  if (previous !== undefined) time += Math.min((now - previous) / 1000, .05);
+  previous = now;
+  draw();
+  frame = requestAnimationFrame(tick);
+}
+
+function updatePlayback() {
+  cancelAnimationFrame(frame);
+  previous = undefined;
+  toggle.textContent = running ? &#x27;暂停动画&#x27; : &#x27;播放动画&#x27;;
+  if (running) frame = requestAnimationFrame(tick);
+}
+
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+  running = !running;
+  updatePlayback();
+});
+reducedMotion.addEventListener(&#x27;change&#x27;, event =&gt; {
+  running = !event.matches;
+  updatePlayback();
+});
+draw();
+updatePlayback();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;&#13;
+"></iframe></body></html>

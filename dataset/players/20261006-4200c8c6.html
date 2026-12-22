@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;鹈鹕骑自行车&lt;/title&gt;
+  &lt;style&gt;
+    :root { color-scheme: light; --ink:#17324a; --sky:#dff3f4; --sand:#f4d9a6; --water:#9bd5d4; --coral:#ee8067; --yellow:#f7c85b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:linear-gradient(180deg,#f8f1df,#d5eef0); font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,&quot;Microsoft YaHei&quot;,sans-serif; color:var(--ink); }
+    .scene { width:min(1000px,96vw); padding:18px; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:10px; }
+    h1 { margin:0; font-size:clamp(20px,3vw,30px); font-weight:700; letter-spacing:0; }
+    .controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    button, select { font:inherit; color:var(--ink); background:#fffaf0; border:1px solid #c5a972; border-radius:8px; padding:8px 12px; cursor:pointer; }
+    button:hover, select:hover { background:#fff3d2; }
+    label { font-size:14px; display:flex; align-items:center; gap:6px; }
+    .frame { overflow:hidden; border:2px solid #6c9c9d; border-radius:14px; background:var(--sky); box-shadow:0 14px 30px #5e727322; }
+    svg { display:block; width:100%; height:auto; }
+    .wheel { transform-box:fill-box; transform-origin:center; animation:spin 2.2s linear infinite; }
+    .pedal { transform-box:fill-box; transform-origin:center; animation:spin 1.1s linear infinite; }
+    .pelican { transform-box:fill-box; transform-origin:center bottom; animation:bob 1.1s ease-in-out infinite; }
+    .leg-a,.leg-b { transform-box:fill-box; transform-origin:top center; animation:pedal-leg 1.1s ease-in-out infinite; }
+    .leg-b { animation-delay:-.55s; }
+    .wing { transform-box:fill-box; transform-origin:72% 88%; animation:flap 1.1s ease-in-out infinite; }
+    .cloud { animation:drift 18s linear infinite; }
+    .cloud.two { animation-duration:25s; animation-delay:-9s; }
+    .reed { transform-box:fill-box; transform-origin:bottom center; animation:sway 2.7s ease-in-out infinite; }
+    .reed:nth-child(2n) { animation-delay:-1.2s; }
+    .paused * { animation-play-state:paused !important; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)} }
+    @keyframes flap { 0%,100%{transform:rotate(3deg)}50%{transform:rotate(-10deg)} }
+    @keyframes pedal-leg { 0%,100%{transform:rotate(18deg)}50%{transform:rotate(-20deg)} }
+    @keyframes drift { from{transform:translateX(-170px)} to{transform:translateX(1050px)} }
+    @keyframes sway { 0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)} }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-play-state:paused !important; } }
+    @media (max-width:560px) { .toolbar { align-items:flex-start; flex-direction:column; } .controls { justify-content:flex-start; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;scene&quot;&gt;
+    &lt;div class=&quot;toolbar&quot;&gt;
+      &lt;h1&gt;鹈鹕骑自行车&lt;/h1&gt;
+      &lt;div class=&quot;controls&quot; aria-label=&quot;动画控制&quot;&gt;
+        &lt;button id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;暂停动画&lt;/button&gt;
+        &lt;label for=&quot;speed&quot;&gt;速度
+          &lt;select id=&quot;speed&quot;&gt;&lt;option value=&quot;1&quot;&gt;正常&lt;/option&gt;&lt;option value=&quot;0.65&quot;&gt;慢速&lt;/option&gt;&lt;option value=&quot;1.45&quot;&gt;快速&lt;/option&gt;&lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;frame&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 1000 620&quot; role=&quot;img&quot; aria-labelledby=&quot;title desc&quot;&gt;
+        &lt;title id=&quot;title&quot;&gt;一只鹈鹕骑着红色自行车沿海边前进&lt;/title&gt;
+        &lt;desc id=&quot;desc&quot;&gt;鹈鹕上下摆动，翅膀轻拍，双腿踩踏，车轮持续转动，背景云朵与芦苇缓慢移动。&lt;/desc&gt;
+        &lt;rect width=&quot;1000&quot; height=&quot;620&quot; fill=&quot;#dff3f4&quot;/&gt;
+        &lt;circle cx=&quot;840&quot; cy=&quot;118&quot; r=&quot;56&quot; fill=&quot;#f7c85b&quot; opacity=&quot;.9&quot;/&gt;
+        &lt;g class=&quot;cloud&quot; fill=&quot;#fffaf0&quot; opacity=&quot;.83&quot;&gt;&lt;ellipse cx=&quot;120&quot; cy=&quot;112&quot; rx=&quot;64&quot; ry=&quot;23&quot;/&gt;&lt;ellipse cx=&quot;170&quot; cy=&quot;106&quot; rx=&quot;52&quot; ry=&quot;32&quot;/&gt;&lt;ellipse cx=&quot;215&quot; cy=&quot;116&quot; rx=&quot;60&quot; ry=&quot;22&quot;/&gt;&lt;/g&gt;
+        &lt;g class=&quot;cloud two&quot; fill=&quot;#fffaf0&quot; opacity=&quot;.7&quot;&gt;&lt;ellipse cx=&quot;420&quot; cy=&quot;175&quot; rx=&quot;62&quot; ry=&quot;20&quot;/&gt;&lt;ellipse cx=&quot;470&quot; cy=&quot;169&quot; rx=&quot;46&quot; ry=&quot;29&quot;/&gt;&lt;ellipse cx=&quot;515&quot; cy=&quot;177&quot; rx=&quot;58&quot; ry=&quot;20&quot;/&gt;&lt;/g&gt;
+        &lt;path d=&quot;M0 370 Q160 330 320 372 T640 368 T1000 360 V620 H0Z&quot; fill=&quot;#9bd5d4&quot;/&gt;
+        &lt;path d=&quot;M0 437 Q190 405 360 438 T710 430 T1000 438 V620 H0Z&quot; fill=&quot;#79bfc2&quot; opacity=&quot;.8&quot;/&gt;
+        &lt;path d=&quot;M0 500 Q220 470 420 505 T780 498 T1000 505 V620 H0Z&quot; fill=&quot;#f4d9a6&quot;/&gt;
+        &lt;g fill=&quot;none&quot; stroke=&quot;#4d9692&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot;&gt;
+          &lt;path class=&quot;reed&quot; d=&quot;M82 505 Q73 450 89 405&quot;/&gt;&lt;path class=&quot;reed&quot; d=&quot;M103 508 Q115 448 108 420&quot;/&gt;&lt;path class=&quot;reed&quot; d=&quot;M920 510 Q908 446 930 400&quot;/&gt;&lt;path class=&quot;reed&quot; d=&quot;M946 510 Q957 456 951 420&quot;/&gt;&lt;path class=&quot;reed&quot; d=&quot;M875 509 Q866 460 880 433&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g stroke=&quot;#39767b&quot; stroke-width=&quot;5&quot; fill=&quot;none&quot; opacity=&quot;.62&quot;&gt;&lt;path d=&quot;M30 555 Q130 530 230 552 T430 550&quot;/&gt;&lt;path d=&quot;M590 560 Q730 530 880 554 T1000 548&quot;/&gt;&lt;/g&gt;
+        &lt;!-- bicycle --&gt;
+        &lt;g aria-label=&quot;自行车&quot; stroke=&quot;#17324a&quot; stroke-width=&quot;8&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+          &lt;g class=&quot;wheel&quot;&gt;&lt;circle cx=&quot;340&quot; cy=&quot;470&quot; r=&quot;78&quot; stroke=&quot;#ee8067&quot; stroke-width=&quot;13&quot;/&gt;&lt;path d=&quot;M340 392V548M262 470H418M285 415L395 525M395 415L285 525&quot; stroke=&quot;#f6a08d&quot; stroke-width=&quot;3&quot;/&gt;&lt;/g&gt;
+          &lt;g class=&quot;wheel&quot;&gt;&lt;circle cx=&quot;660&quot; cy=&quot;470&quot; r=&quot;78&quot; stroke=&quot;#ee8067&quot; stroke-width=&quot;13&quot;/&gt;&lt;path d=&quot;M660 392V548M582 470H738M605 415L715 525M715 415L605 525&quot; stroke=&quot;#f6a08d&quot; stroke-width=&quot;3&quot;/&gt;&lt;/g&gt;
+          &lt;path d=&quot;M340 470 L456 470 L520 350 L660 470 L456 470 L410 360 L520 350&quot; stroke=&quot;#17324a&quot;/&gt;
+          &lt;path d=&quot;M410 360 L382 335 M376 335 H430 M650 350 L676 328 M663 329 H695&quot;/&gt;
+          &lt;circle class=&quot;pedal&quot; cx=&quot;456&quot; cy=&quot;470&quot; r=&quot;24&quot; stroke=&quot;#f7c85b&quot; stroke-width=&quot;7&quot;/&gt;&lt;path d=&quot;M456 470 l34 22 M456 470 l-34 -22&quot; stroke=&quot;#f7c85b&quot; stroke-width=&quot;6&quot;/&gt;
+          &lt;path d=&quot;M505 347 L530 332&quot; stroke=&quot;#ee8067&quot; stroke-width=&quot;10&quot;/&gt;
+        &lt;/g&gt;
+        &lt;!-- pelican --&gt;
+        &lt;g class=&quot;pelican&quot; stroke=&quot;#17324a&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+          &lt;ellipse cx=&quot;515&quot; cy=&quot;275&quot; rx=&quot;94&quot; ry=&quot;108&quot; fill=&quot;#fffaf0&quot;/&gt;
+          &lt;path class=&quot;wing&quot; d=&quot;M470 244 Q520 210 578 242 Q550 292 494 316 Q466 296 470 244Z&quot; fill=&quot;#f3c9a3&quot;/&gt;
+          &lt;ellipse cx=&quot;522&quot; cy=&quot;168&quot; rx=&quot;58&quot; ry=&quot;70&quot; fill=&quot;#fffaf0&quot;/&gt;
+          &lt;path d=&quot;M472 170 Q400 150 360 178 Q410 205 478 204Z&quot; fill=&quot;#ee8067&quot;/&gt;
+          &lt;path d=&quot;M474 170 Q418 184 365 178&quot; fill=&quot;none&quot; stroke=&quot;#c95d50&quot; stroke-width=&quot;4&quot;/&gt;
+          &lt;circle cx=&quot;542&quot; cy=&quot;157&quot; r=&quot;8&quot; fill=&quot;#17324a&quot; stroke=&quot;none&quot;/&gt;
+          &lt;path d=&quot;M566 210 Q594 233 603 275&quot; fill=&quot;none&quot;/&gt;
+          &lt;path class=&quot;leg-a&quot; d=&quot;M490 350 L458 430&quot; fill=&quot;none&quot;/&gt;&lt;path class=&quot;leg-b&quot; d=&quot;M550 350 L582 430&quot; fill=&quot;none&quot;/&gt;
+          &lt;path d=&quot;M451 430 l-28 3 M579 430 l28 3&quot; fill=&quot;none&quot;/&gt;
+          &lt;path d=&quot;M470 105 Q510 74 558 103&quot; fill=&quot;none&quot; stroke=&quot;#ee8067&quot; stroke-width=&quot;10&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g fill=&quot;#17324a&quot; font-size=&quot;18&quot; font-weight=&quot;600&quot;&gt;&lt;text x=&quot;42&quot; y=&quot;575&quot;&gt;海风正好，出发！&lt;/text&gt;&lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const root = document.querySelector(&#x27;.frame&#x27;);
+    const toggle = document.getElementById(&#x27;toggle&#x27;);
+    const speed = document.getElementById(&#x27;speed&#x27;);
+    toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+      const paused = root.classList.toggle(&#x27;paused&#x27;);
+      toggle.textContent = paused ? &#x27;继续动画&#x27; : &#x27;暂停动画&#x27;;
+      toggle.setAttribute(&#x27;aria-pressed&#x27;, String(paused));
+    });
+    speed.addEventListener(&#x27;change&#x27;, () =&gt; {
+      root.style.setProperty(&#x27;--speed&#x27;, speed.value);
+      root.querySelectorAll(&#x27;*&#x27;).forEach(el =&gt; {
+        const current = getComputedStyle(el).animationDuration;
+        if (current !== &#x27;0s&#x27; &amp;&amp; current !== &#x27;normal&#x27;) {
+          const seconds = parseFloat(current);
+          if (Number.isFinite(seconds)) el.style.animationDuration = (seconds / Number(speed.value)) + &#x27;s&#x27;;
+        }
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></body></html>

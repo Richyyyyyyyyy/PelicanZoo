@@ -20,6 +20,18 @@
       "developer": "MiniMax",
       "provider": null,
       "reasoning_effort": "high"
+    },
+    "usage": {
+      "source": "minimax-message-usage",
+      "scope": "agent",
+      "requests": 2,
+      "peak_request_input_tokens": 56986,
+      "input_tokens": 86228,
+      "cached_input_tokens": 62380,
+      "output_tokens": 27992,
+      "total_tokens": 114220,
+      "reasoning_tokens": null,
+      "cost_usd": null
     }
   },
   "prompt": "创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画，你不需要任何测试。",

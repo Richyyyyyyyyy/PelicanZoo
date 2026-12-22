@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-22",
+  "unit": "USD per million tokens",
+  "columns": ["uncached_input", "cached_input", "output"],
+  "sources": {
+    "openai": "https://developers.openai.com/api/docs/pricing.md",
+    "grok": "https://docs.grok.com/developers/models/grok-4.7",
+    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "minimax": "https://platform.minimax.io/docs/pricing/overview"
+  },
+  "limits": {"openai": 272000, "grok": 200000},
+  "models": {
+    "gpt-6.3-astra": {"source": "openai", "standard": [8, 0.4, 40]},
+    "gpt-6.2-astra": {"source": "openai", "standard": [8, 0.4, 40]},
+    "gpt-6.2-sol": {"source": "openai", "standard": [2, 0.1, 10]},
+    "gpt-6.1-sol": {"source": "openai", "standard": [2, 0.1, 10]},
+    "gpt-6.1-terra": {"source": "openai", "standard": [1, 0.05, 5]},
+    "gpt-6-astra": {"source": "openai", "standard": [10, 1, 50]},
+    "gpt-6-luna": {"source": "openai", "standard": [0.1, 0.01, 0.5]},
+    "gpt-5.6-sol": {"source": "openai", "standard": [5, 0.5, 30]},
+    "gpt-5.6-terra": {"source": "openai", "standard": [2, 0.2, 12]},
+    "gpt-5.6-luna": {"source": "openai", "standard": [0.2, 0.02, 1.2]},
+    "gpt-5.5": {"source": "openai", "standard": [5, 0.5, 30]},
+    "grok-4.7": {"source": "grok", "standard": [2, 0.5, 6]},
+    "minimax/MiniMax-M4": {"source": "minimax", "standard": [0.8, 0.05, 3.1]},
+    "deepseek-flash": {"source": "deepseek", "standard": [0.3, 0.006, 1.2], "off_peak": [0.15, 0.003, 0.6]}
+  }
+}

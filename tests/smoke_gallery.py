@@ -30,6 +30,17 @@ def local_server(site):
             thread.join()
 
 
+def click_control(page, frame, button):
+    # Playwright reports nested iframe coordinates before the outer CSS scale.
+    rect = frame.bounding_box()
+    scale = rect["width"] / float(frame.get_attribute("width"))
+    x, y = button.evaluate("""e => {
+      const r = e.getBoundingClientRect();
+      return [r.x + r.width / 2, r.y + r.height / 2];
+    }""")
+    page.mouse.click(rect["x"] + x * scale, rect["y"] + y * scale)
+
+
 def check_gallery(browser, url, width):
     page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True, locale="en-US")
     page.set_default_timeout(15000)
@@ -75,7 +86,39 @@ def check_gallery(browser, url, width):
         expect(page.locator("dialog article")).to_have_count(2)
         page.keyboard.press("Escape")
         page.locator("#clear").click()
-    # Exercise one genuine artwork. No submitted HTML/SVG is executed.
+    # Exercise a reviewed original, including its own controls, in both sandbox layers.
+    if any(r["id"] == "20261119-coast" for r in rows):
+        page.locator("#query").fill("20261119-coast")
+        expect(page.locator(".card .preview.live")).to_have_count(1)
+        page.locator("#autoplay").click()
+        expect(page.locator("iframe.art-frame")).to_have_count(0)
+        page.locator("#autoplay").click()
+        page.locator(".open").click()
+        frame = page.locator("#details iframe.art-frame")
+        expect(frame).to_have_attribute("sandbox", "allow-scripts")
+        inner = frame.content_frame.locator("iframe")
+        expect(inner).to_have_attribute("sandbox", "allow-scripts")
+        art = inner.content_frame
+        crank = art.locator("#crank")
+        expect(crank).to_be_visible()
+        expect(crank).not_to_have_attribute("transform", crank.get_attribute("transform"))
+        click_control(page, frame, art.locator("#toggle"))
+        expect(art.locator("#toggle")).to_have_attribute("aria-pressed", "false")
+        click_control(page, frame, art.locator("#restart"))
+        expect(art.locator("#toggle")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#details .usage")).to_contain_text("614,237")
+        expect(page.locator("#details .usage")).to_contain_text("$0.4005")
+        page.locator(".player-tools button").last.click()
+        expect(page.locator(".art-player.expanded")).to_have_count(1)
+        page.locator(".player-tools button").last.click()
+        page.locator(".player-tools button").first.click()
+        expect(frame).to_have_count(0)
+        page.locator(".player-tools button").first.click()
+        expect(frame).to_be_visible()
+        page.locator("#close").click()
+        expect(page.locator("#details .art-frame")).to_have_count(0)
+        page.locator("#query").fill("")
+    # Verify original downloads are still byte-identical.
     for i, row in enumerate(rows):
         if not row.get("artifact") or not row.get("preview"):
             continue

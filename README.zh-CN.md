@@ -26,6 +26,8 @@
 
 打开[在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh)，点卡片看档案，勾选两张并排看。每件作品都有独立链接，例如[《海风骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261212-seabreeze)。想离线逛园，可以下载或克隆仓库，双击根目录的 [`index.html`](index.html)。
 
+展柜里的鹈鹕会自己蹬车。点开[《鹈鹕骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh#art/20261119-coast)，可以放大、重播，试试作品自带的变速按钮。已审核的 HTML 在沙盒中播放，关掉自动播放即可看静帧。下载后运行原件前请先审查代码。
+
 | 九月 · 晴天，出发 | 十一月 · 鹈鹕骑行 | 十二月 · 海风骑行 |
 | :---: | :---: | :---: |
 | [![晴天，出发](samples/pelican-svg-en-v1/20260915-sunshine/preview.png)](samples/pelican-svg-en-v1/20260915-sunshine/) | [![鹈鹕骑行](samples/pelican-2d-zh-v1/20261119-coast/preview.png)](samples/pelican-2d-zh-v1/20261119-coast/) | [![海风骑行](samples/pelican-svg-zh-v1/20261212-seabreeze/preview.png)](samples/pelican-svg-zh-v1/20261212-seabreeze/) |
@@ -73,6 +75,8 @@ python zoo.py db
 ```
 
 [JSONL 数据](dataset/results.jsonl)可直接逐行读取。`db` 生成本地 `dataset/zoo.sqlite`，其中 `results` 是全馆，`benchmark` 视图只含三条基准轨道。见[字段、目录和查询示例](docs/records.zh-CN.md)。
+
+`usage_costs` 视图单列 token 总数、缓存命中、请求模型的 API 估价、可能路由模型的估价及已知实付。见[计价方法](docs/records.zh-CN.md#token-用量与-api-估价)。
 
 ## 致谢与许可
 

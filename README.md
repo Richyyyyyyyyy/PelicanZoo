@@ -29,7 +29,9 @@ Some models remember the reflections in the water and forget the chain. Some dra
 | [![Flower delivery by bicycle](samples/pelican-2d-zh-v1/20261212-5da429f3/preview.png)](samples/pelican-2d-zh-v1/20261212-5da429f3/) | [![Blue bicycle on the beach](samples/pelican-2d-zh-v1/20261206-575c60e1/preview.png)](samples/pelican-2d-zh-v1/20261206-575c60e1/) | [![Pelican cycling on the coast](samples/pelican-image-zh-v1/20260924-f1611d4b/preview.png)](samples/pelican-image-zh-v1/20260924-f1611d4b/) |
 | Codex Desktop · HTML | MiniMax Code · HTML | Image generation · PNG |
 
-[Open the gallery](https://richyyyyyyyyy.github.io/PelicanZoo/) to compare two works, ring the bell or surprise yourself. Each work has its own shareable link, GitHub reactions and discussion via [giscus](https://giscus.app/). For offline browsing, clone the repository and open [index.html](index.html). The gallery displays still previews. Review downloaded source before running it.
+[Open the gallery](https://richyyyyyyyyy.github.io/PelicanZoo/) to compare two works, ring the bell or surprise yourself. Each work has its own shareable link, GitHub reactions and discussion via [giscus](https://giscus.app/). For offline browsing, clone the repository and open [index.html](index.html).
+
+Watch the pedals turn on the gallery cards. Open [Along the Seafront](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261119-coast) to try the artist's speed controls, restart or enlarge the ride. Reviewed HTML plays in sandboxed frames. Switch autoplay off to browse stills. Review downloaded source before running it.
 
 These exhibits are historical. Their model labels come from the generation records. A **5.6 Luna · visual review** badge means the archive owner attributed the output to Luna by inspecting the picture. We preserve the requested ID separately. This judgment has no upstream receipt. An unverified route may also have changed.
 
@@ -61,7 +63,7 @@ python zoo.py check
 python zoo.py db
 ```
 
-The `results` table contains every record. The `benchmark`, `image_benchmark` and `routing` views separate experiments and routing evidence. We record public prompts, tool conditions, timings, effort and measured usage where available. Keep private conversations and hidden reasoning out of the repository.
+The `results` table contains every record. The `benchmark`, `image_benchmark` and `routing` views separate experiments and routing evidence. The `usage_costs` view shows token counts, standard API estimates, alternate route estimates and actual charges when known. See the [pricing method](docs/records.md#token-usage-and-api-prices). Keep private conversations and hidden reasoning out of the repository.
 
 Inspired by [Simon Willison’s bicycle test](https://github.com/simonw/pelican-bicycle). Visit our neighbors at [Pelican Benchmark](https://pelicanbenchmark.com/) and [PelicanMap](https://pelicanmap.aveniqa.com/).
 

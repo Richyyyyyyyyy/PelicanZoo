@@ -27,6 +27,18 @@
     },
     "context": {
       "session": "unknown"
+    },
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "agent",
+      "requests": 14,
+      "peak_request_input_tokens": 49434,
+      "input_tokens": 601519,
+      "cached_input_tokens": 489344,
+      "output_tokens": 12718,
+      "reasoning_tokens": 876,
+      "total_tokens": 614237,
+      "cost_usd": null
     }
   },
   "notes": "原提示词含末尾换行。HTML 内含播放、重播和变速控件。 模型名取自会话配置，上游未核实。耗时为 Agent 整轮记录，版本号为内置 CLI 版本。",

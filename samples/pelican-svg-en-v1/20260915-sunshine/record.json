@@ -27,6 +27,19 @@
     },
     "context": {
       "session": "unknown"
+    },
+    "usage": {
+      "source": "codex-token-count",
+      "scope": "agent",
+      "requests": 4,
+      "peak_request_input_tokens": 3092,
+      "input_tokens": 3968,
+      "cached_input_tokens": 0,
+      "output_tokens": 4557,
+      "reasoning_tokens": 0,
+      "total_tokens": 91341,
+      "cost_usd": null,
+      "unreconciled": true
     }
   },
   "notes": "题名由整理者拟定。原提示词含末尾换行。 模型名取自会话配置，上游未核实。耗时为 Agent 整轮记录，版本号为内置 CLI 版本。",

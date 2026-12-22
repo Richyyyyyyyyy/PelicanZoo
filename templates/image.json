@@ -38,7 +38,10 @@
       "planned": 1
     },
     "usage": {
+      "scope": "image",
+      "total_tokens": null,
       "input_tokens": null,
+      "cached_input_tokens": null,
       "output_tokens": null,
       "reasoning_tokens": null,
       "cost_usd": null

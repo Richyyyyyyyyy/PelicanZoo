@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><style>html,body,iframe{display:block;border:0;width:100%;height:100%;margin:0}</style></head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+&lt;title&gt;鹈鹕骑自行车 · SVG 2D 动画&lt;/title&gt;
+&lt;style&gt;
+  :root{--ink:#18324b;--sky:#bce9f5;--sun:#ffd86b;--road:#27445e;--cream:#fff7e8}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7ead7;font-family:system-ui,&quot;Microsoft YaHei&quot;,sans-serif;color:var(--ink)}
+  .stage{width:min(1120px,96vw);border:4px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--sky);box-shadow:12px 14px 0 #d6a878}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--cream);border-bottom:4px solid var(--ink)}
+  h1{font-size:clamp(20px,3vw,32px);margin:0;letter-spacing:.06em}.badge{background:var(--sun);padding:7px 13px;border:3px solid var(--ink);border-radius:999px;font-weight:800}
+  svg{display:block;width:100%;height:auto;background:linear-gradient(#bce9f5 0 66%,#9edb9b 66% 74%,#2d4b66 74%)}
+  .cloud{animation:drift 18s linear infinite}.cloud.slow{animation-duration:28s;animation-direction:reverse}@keyframes drift{to{transform:translateX(110px)}}
+  .wheel{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .pedal{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}.leg{transform-box:fill-box;transform-origin:top center;animation:pedal 1.2s ease-in-out infinite alternate}@keyframes pedal{to{transform:rotate(24deg)}}
+  .body-bob{animation:bob .6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+  .wing{transform-box:fill-box;transform-origin:20% 20%;animation:flap .72s ease-in-out infinite alternate}@keyframes flap{to{transform:rotate(-13deg) translateY(-3px)}}
+  .roadmark{animation:road 1.2s linear infinite}@keyframes road{to{transform:translateX(-100px)}}
+  .caption{font-weight:700;fill:#18324b}.note{font-size:18px;fill:#18324b}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;stage&quot;&gt;
+&lt;header&gt;&lt;h1&gt;鹈鹕骑自行车&lt;/h1&gt;&lt;span class=&quot;badge&quot;&gt;SVG 2D 动画&lt;/span&gt;&lt;/header&gt;
+&lt;svg viewBox=&quot;0 0 1120 600&quot; role=&quot;img&quot; aria-label=&quot;一只鹈鹕骑着自行车穿过海边&quot;&gt;
+ &lt;defs&gt;&lt;filter id=&quot;shadow&quot;&gt;&lt;feDropShadow dx=&quot;0&quot; dy=&quot;7&quot; stdDeviation=&quot;0&quot; flood-color=&quot;#18324b&quot;/&gt;&lt;/filter&gt;&lt;/defs&gt;
+ &lt;g class=&quot;cloud&quot; fill=&quot;#fff8ef&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;5&quot;&gt;&lt;path d=&quot;M92 133c8-31 51-40 72-9 15-29 68-23 75 14 33-3 48 40 15 56H86c-30-7-25-56 6-61z&quot;/&gt;&lt;/g&gt;
+ &lt;g class=&quot;cloud slow&quot; fill=&quot;#fff8ef&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;5&quot;&gt;&lt;path d=&quot;M784 100c10-25 44-29 59-4 25-24 64-5 59 25 34-5 46 39 12 51H776c-27-6-21-45 8-50z&quot;/&gt;&lt;/g&gt;
+ &lt;circle cx=&quot;962&quot; cy=&quot;91&quot; r=&quot;39&quot; fill=&quot;#ffd86b&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;5&quot;/&gt;&lt;path d=&quot;M958 38v-19M958 162v19M905 91h-19M1011 91h19M921 53l-14-14M995 129l14 14&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;/&gt;
+ &lt;g class=&quot;roadmark&quot; stroke=&quot;#ffd86b&quot; stroke-width=&quot;8&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M0 532h88M165 532h88M330 532h88M495 532h88M660 532h88M825 532h88M990 532h88&quot;/&gt;&lt;/g&gt;
+ &lt;path d=&quot;M0 440 Q180 382 355 430T710 422T1120 404&quot; fill=&quot;none&quot; stroke=&quot;#7bc98f&quot; stroke-width=&quot;8&quot; opacity=&quot;.7&quot;/&gt;
+ &lt;!-- bicycle --&gt;
+ &lt;g filter=&quot;url(#shadow)&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;7&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; fill=&quot;none&quot;&gt;
+  &lt;g class=&quot;wheel&quot;&gt;&lt;circle cx=&quot;398&quot; cy=&quot;468&quot; r=&quot;68&quot; stroke=&quot;#f7f1e3&quot;/&gt;&lt;circle cx=&quot;398&quot; cy=&quot;468&quot; r=&quot;57&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M398 411v114M341 468h114M358 428l80 80M438 428l-80 80&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;3&quot;/&gt;&lt;circle cx=&quot;398&quot; cy=&quot;468&quot; r=&quot;9&quot; fill=&quot;#ff846c&quot;/&gt;&lt;/g&gt;
+  &lt;g class=&quot;wheel&quot;&gt;&lt;circle cx=&quot;700&quot; cy=&quot;468&quot; r=&quot;68&quot; stroke=&quot;#f7f1e3&quot;/&gt;&lt;circle cx=&quot;700&quot; cy=&quot;468&quot; r=&quot;57&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M700 411v114M643 468h114M660 428l80 80M740 428l-80 80&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;3&quot;/&gt;&lt;circle cx=&quot;700&quot; cy=&quot;468&quot; r=&quot;9&quot; fill=&quot;#ff846c&quot;/&gt;&lt;/g&gt;
+  &lt;path d=&quot;M398 468l110-104 94 104H398l62-104h48l42 104M602 364h73l25 104M675 364l26 0&quot; stroke=&quot;#ff846c&quot;/&gt;
+  &lt;path d=&quot;M485 364h-35M736 350h-53&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;10&quot;/&gt;
+  &lt;circle class=&quot;pedal&quot; cx=&quot;508&quot; cy=&quot;468&quot; r=&quot;17&quot; stroke=&quot;#18324b&quot;/&gt;&lt;path d=&quot;M508 468l26 18M508 468l-23-20&quot; stroke=&quot;#ff846c&quot;/&gt;
+ &lt;/g&gt;
+ &lt;!-- pelican --&gt;
+ &lt;g class=&quot;body-bob&quot; stroke=&quot;#18324b&quot; stroke-width=&quot;6&quot; stroke-linejoin=&quot;round&quot;&gt;
+  &lt;path d=&quot;M498 317c-9-65 26-116 91-119 45-2 75 32 69 76-8 57-58 73-113 66z&quot; fill=&quot;#fff8ef&quot;/&gt;
+  &lt;path d=&quot;M547 243c-6-47 19-83 59-87 43-4 72 24 68 61-3 33-31 51-70 49z&quot; fill=&quot;#d8e7e5&quot;/&gt;
+  &lt;path d=&quot;M640 213c35-6 74 7 105 38-31 26-71 27-104 8z&quot; fill=&quot;#f5a46d&quot;/&gt;
+  &lt;path d=&quot;M739 251c-30 29-72 32-104 10&quot; fill=&quot;#ffbe86&quot;/&gt;
+  &lt;circle cx=&quot;637&quot; cy=&quot;203&quot; r=&quot;9&quot; fill=&quot;#18324b&quot; stroke=&quot;none&quot;/&gt;&lt;circle cx=&quot;640&quot; cy=&quot;200&quot; r=&quot;3&quot; fill=&quot;#fff&quot; stroke=&quot;none&quot;/&gt;
+  &lt;path class=&quot;wing&quot; d=&quot;M540 291c18-53 71-60 95-20-18 20-43 38-78 45z&quot; fill=&quot;#9ecbc9&quot;/&gt;
+  &lt;path d=&quot;M531 365c-12 34-8 58 15 74M581 361c-6 38 4 62 26 78&quot; fill=&quot;none&quot;/&gt;
+  &lt;path class=&quot;leg&quot; d=&quot;M546 424l-12 42h-23M607 438l-12 30h-22&quot; fill=&quot;none&quot; stroke=&quot;#f5a46d&quot;/&gt;
+  &lt;path d=&quot;M500 315c-33 3-53 24-55 45 35 3 67-6 91-27&quot; fill=&quot;#f5a46d&quot;/&gt;
+  &lt;path d=&quot;M461 349l-18 15&quot; stroke=&quot;#18324b&quot; fill=&quot;none&quot;/&gt;
+ &lt;/g&gt;
+ &lt;g class=&quot;caption&quot;&gt;&lt;text x=&quot;54&quot; y=&quot;570&quot; class=&quot;note&quot;&gt;海风正好，出发！&lt;/text&gt;&lt;text x=&quot;880&quot; y=&quot;570&quot; class=&quot;note&quot;&gt;↔ 动画循环播放&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;/main&gt;
+&lt;/body&gt;&lt;/html&gt;&#13;
+"></iframe></body></html>
