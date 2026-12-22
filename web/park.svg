@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1320 420" width="1320" height="420" role="img" aria-labelledby="title desc">
   <title id="title">PelicanZoo</title>
   <desc id="desc">Our resident pelican pedals past a giraffe with a capybara in the front basket.</desc>
-  <!-- Still frame of the original animation in web/ride.js, motion reduced. -->
+  <!-- Still frame of the original animation in web/src/ride.ts, motion reduced. -->
   <defs>
     <clipPath id="panel"><rect width="1320" height="420" rx="28"/></clipPath>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#17483e" stroke-width="1.5"/></pattern>

@@ -41,9 +41,18 @@ def click_control(page, frame, button):
     page.mouse.click(rect["x"] + x * scale, rect["y"] + y * scale)
 
 
-def check_discussions(browser, url):
-    """Simulate the client reading page metadata. Never create discussions in CI."""
-    page = browser.new_page()
+def check_discussions(browser, site):
+    """Exercise real artwork routes under the Pages origin, with a local fake widget."""
+    page = browser.new_page(locale="en-US")
+    base = "https://richyyyyyyyyy.github.io/PelicanZoo/"
+
+    def serve_package(route):
+        relative = urlsplit(route.request.url).path.removeprefix("/PelicanZoo/")
+        path = (site / (relative or "index.html")).resolve()
+        if path.is_relative_to(site.resolve()) and path.is_file():
+            route.fulfill(path=path)
+        else:
+            route.abort()
 
     def mock_giscus(route):
         if urlsplit(route.request.url).path == "/client.js":
@@ -61,20 +70,49 @@ def check_discussions(browser, url):
         else:
             route.fulfill(content_type="text/html", body="<p>Mock widget</p>")
 
+    page.route(base + "**", serve_package)
     page.route("https://giscus.app/**", mock_giscus)
-    page.goto(url)
+    page.goto(base)
     for ident in ("20261212-5da429f3", "20261119-coast", "pelicanzoo"):
-        page.evaluate("""id => discussions.show(window.ZOO.entries.find(r => r.id === id), 'en')""", ident)
+        link = base + "#/art/" + ident
+        page.goto(link)
+        expect(page.locator("#sheet")).to_have_text("PZ / " + ident)
+        expect(page.locator("#discussion")).to_be_visible()
         frame = page.locator(".giscus iframe")
         expect(frame).to_have_count(1)
         params = parse_qs(urlsplit(frame.get_attribute("src")).query)
-        link = "https://richyyyyyyyyy.github.io/PelicanZoo/#/art/" + ident
         assert params["term"] == ["PelicanZoo / " + ident]
         assert params["backLink"] == [link]
         body = params["description"][0]
         assert body.count(link) == 2 and "[![" in body
         assert ("web/park.svg" if ident == "pelicanzoo" else ident + "/preview.png") in body
     page.close()
+    print("OK: discussion links and previews under the Pages origin")
+
+
+def check_offline(browser):
+    """A fresh clone must run from file:// without a server or network connection."""
+    page = browser.new_page(locale="en-US", reduced_motion="reduce", offline=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto((ROOT / "index.html").as_uri())
+    expect(page.locator("#autoplay")).to_have_attribute("aria-pressed", "false")
+    expect(page.locator("#motion")).to_have_attribute("aria-label", "Play animation")
+    page.locator("#query").fill("20261119-coast")
+    expect(page.locator(".card")).to_have_count(1)
+    page.locator(".open").click()
+    expect(page.locator("#details")).to_contain_text("original.html")
+    expect(page.locator("#discussion")).to_be_hidden()
+    expect(page.locator("iframe")).to_have_count(0)
+    page.locator(".player-tools button").first.click()
+    frame = page.locator("#details .art-frame")
+    expect(frame).to_have_attribute("sandbox", "allow-scripts")
+    expect(frame.content_frame.locator("iframe").content_frame.locator("#crank")).to_be_visible()
+    page.locator("#close").click()
+    expect(page.locator("iframe")).to_have_count(0)
+    assert not errors, errors
+    page.close()
+    print("OK: offline gallery, reduced motion and manual playback")
 
 
 def check_gallery(browser, url, width):
@@ -162,7 +200,7 @@ def check_gallery(browser, url, width):
         expect(page).to_have_url(urljoin(url, "#art/" + row["id"]))
         page.reload()
         expect(page.locator("dialog article h2")).to_have_text(row.get("title_en", row["title"]))
-        page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
+        expect(page.locator("#details img").first).not_to_have_js_property("naturalWidth", 0)
         link = page.locator("dialog a[download]")
         medium = Path(row["artifact"]["file"]).suffix
         if medium in (".html", ".htm", ".svg"):
@@ -194,7 +232,8 @@ if __name__ == "__main__":
     with target as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
         if not args.url:
-            check_discussions(browser, base)
+            check_offline(browser)
+            check_discussions(browser, args.site)
         for width in (1440, 820, 390):
             check_gallery(browser, base, width)
         browser.close()

@@ -140,8 +140,7 @@ def write_site(root, records, output, generated):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
 
-    for path in ("index.html", "web/gallery.css", "web/gallery.js", "web/ride.js", "web/park.svg",
-                 "web/playback.js", "web/discussions.js",
+    for path in ("index.html", "web/gallery.css", "web/dist/gallery.js", "web/park.svg",
                  "dataset/gallery.js", "dataset/results.jsonl"):
         include(path)
     for path in generated:

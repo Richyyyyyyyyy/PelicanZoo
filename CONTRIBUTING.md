@@ -42,6 +42,19 @@ python zoo.py prompt pelican-svg-en-v1
 
 The first command prepares five drafts per agent track. The second prepares five image attempts. Fill in the actual settings, timestamps, status and all placeholders in `.local/plans/<series>/`. Import each attempt with `add`, including failures. A batch must be complete before building. Submit one full track if the other is unavailable.
 
+## Develop the gallery
+
+Browsing and art submissions need no Node.js installation. To change the frontend, use Node.js 22 and edit the TypeScript modules in [web/src](web/src/). Start at [main.ts](web/src/main.ts).
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+`npm run typecheck` checks the frontend and the data in `dataset/gallery.js` against [the catalog types](web/src/catalog.ts). If you changed the data, run `python zoo.py build` first. For quick edits, `npm run dev` watches the source and rebuilds the bundle. Refresh [index.html](index.html) to see the result.
+
+Run `npm run build` before committing. It runs the type checker and bundles the modules with esbuild. Commit the generated `web/dist/gallery.js` with the source so a fresh clone works offline. CI rebuilds it and checks for differences.
+
 ## Review and deployment
 
 Check attribution, privacy, permissions, any manual edits and the actual model evidence. Review unfamiliar source and dependencies before isolated rendering. The validator checks files and metadata. It does not establish authorship or art quality.

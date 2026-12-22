@@ -67,6 +67,8 @@ python zoo.py db
 
 The `results` table contains every record. The `benchmark`, `image_benchmark` and `routing` views separate experiments and routing evidence. The `usage_costs` view shows token counts, standard API estimates, alternate route estimates and actual charges when known. See the [pricing method](docs/records.md#token-usage-and-api-prices). Keep private conversations and hidden reasoning out of the repository.
 
+Want to work on the zoo itself? The [gallery](web/src/) uses TypeScript and native browser APIs. See the [frontend build guide](CONTRIBUTING.md#develop-the-gallery).
+
 Inspired by [Simon Willison’s bicycle test](https://github.com/simonw/pelican-bicycle). Visit our neighbors at [Pelican Benchmark](https://pelicanbenchmark.com/) and [PelicanMap](https://pelicanmap.aveniqa.com/).
 
 [MIT](LICENSE) covers project tools, documentation and gallery code. [Artwork and previews](docs/artwork-terms.md) retain the terms in each record.

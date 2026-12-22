@@ -55,6 +55,19 @@ python zoo.py add .local/plans/mymodel-high-dec/mymodel-high-dec-claude-code-01.
 
 题库也接受 PR。添加新编号并写明题面、题材和期望格式。已经使用过的题面需要改字时，请升版本并保留旧条目。番外题只管好玩。
 
+## 开发画廊
+
+浏览和投稿都无需安装 Node.js。改前端时使用 Node.js 22，源码在 [web/src](web/src/)，入口为 [main.ts](web/src/main.ts)。
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+`npm run typecheck` 会检查 TypeScript 源码，并按[馆藏类型定义](web/src/catalog.ts)检查 `dataset/gallery.js` 里的真实数据。改动馆藏后，先运行 `python zoo.py build` 更新数据。开发时可运行 `npm run dev` 监听源码变化并自动打包，刷新 [index.html](index.html) 即可预览。
+
+提交前运行 `npm run build` 做类型检查并用 esbuild 打包。请把生成的 `web/dist/gallery.js` 和源码一起提交，方便大家克隆后直接离线浏览。CI 会重新构建并核对产物。
+
 ## 画廊发布
 
 PR 会运行 [CI](.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。

@@ -80,6 +80,8 @@ python zoo.py db
 
 `usage_costs` 视图单列 token 总数、缓存命中、请求模型的 API 估价、可能路由模型的估价及已知实付。见[计价方法](docs/records.zh-CN.md#token-用量与-api-估价)。
 
+想动手改造动物园？[画廊前端](web/src/)用 TypeScript 和浏览器原生 API 编写，构建步骤见[开发指南](CONTRIBUTING.zh-CN.md#开发画廊)。
+
 ## 致谢与许可
 
 向 [Simon Willison 的鹈鹕骑车实验](https://github.com/simonw/pelican-bicycle)致意。还可以去 [Pelican Benchmark](https://pelicanbenchmark.com/) 和 [PelicanMap](https://pelicanmap.aveniqa.com/) 串门。

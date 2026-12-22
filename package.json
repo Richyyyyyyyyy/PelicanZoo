@@ -1,0 +1,15 @@
+{
+  "name": "pelicanzoo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild web/src/main.ts --bundle --format=iife --target=es2022 --charset=utf8 --banner:js=\"// Generated from web/src by npm run build.\" --outfile=web/dist/gallery.js",
+    "build": "npm run typecheck && npm run bundle",
+    "dev": "npm run bundle -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

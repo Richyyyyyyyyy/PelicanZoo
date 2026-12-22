@@ -1,6 +1,8 @@
+import { get } from "./dom";
+
 // A small, self-contained SVG habitat. No artwork from submissions runs here.
-(() => {
-  const box = document.getElementById("habitat");
+export function startRide() {
+  const box = get("#habitat");
   const spokes = Array.from({length: 12}, (_,i) =>
     `<path d="M0 0V-68" transform="rotate(${i*30})" stroke="#32655c" stroke-width="2"/>`).join("");
   box.innerHTML = `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -91,12 +93,18 @@
   <use href="#plant" transform="translate(707 454) scale(.9)" fill="#62ad50"/>
   </svg>`;
 
-  const get = id => document.getElementById(id);
-  const motion = get("motion");
+  const motion = get("#motion", HTMLButtonElement);
   const wheels = box.querySelectorAll(".spin");
+  const stripes = get("#stripes", SVGElement);
+  const cranks = get("#cranks", SVGElement);
+  const cyclist = get("#cyclist", SVGElement);
+  const passenger = get("#passenger", SVGElement);
+  const sound = get("#sound", SVGElement);
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = media.matches, time = 0.45, last = 0, boost = 0, audio;
-  function toggle(value) {
+  let paused = media.matches, time = 0.45, last = 0, boost = 0;
+  let audio: AudioContext | undefined;
+
+  function toggle(value: boolean) {
     paused = value;
     motion.textContent = paused ? "▶" : "Ⅱ";
     motion.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
@@ -104,11 +112,11 @@
   toggle(paused);
   motion.onclick = () => toggle(!paused);
   media.onchange = e => toggle(e.matches);
-  get("bell").onclick = () => {
+  get("#bell", HTMLButtonElement).onclick = () => {
     boost = 1;
     if (!window.AudioContext) return;
     audio ||= new AudioContext();
-    audio.resume();
+    void audio.resume();
     for (const delay of [0, 0.14]) {
       const start = audio.currentTime + delay;
       const note = audio.createOscillator(), gain = audio.createGain();
@@ -120,38 +128,46 @@
       note.stop(start + 0.72);
     }
   };
-  function leg(id, angle, x, y) {
-    const footX = 397 + 33*Math.cos(angle), footY = 309 + 33*Math.sin(angle);
-    const distance = Math.hypot(footX-x, footY-y);
-    const offset = Math.sqrt(Math.max(0, 86**2-distance**2/4));
-    const kneeX = (x+footX)/2 + offset*(footY-y)/distance;
-    const kneeY = (y+footY)/2 - offset*(footX-x)/distance;
-    const [outline, fill, shoe] = get(id).children;
-    for (const node of [outline, fill]) node.setAttribute("d", `M${x} ${y}L${kneeX} ${kneeY}L${footX} ${footY-8}`);
-    shoe.setAttribute("transform", `translate(${footX} ${footY-5})`);
+  function leg(id: "frontleg" | "backleg") {
+    const outline = get("#" + id + " > path:first-child", SVGPathElement);
+    const fill = get("#" + id + " > path:nth-child(2)", SVGPathElement);
+    const shoe = get("#" + id + " > g", SVGGElement);
+    return (angle: number, x: number, y: number) => {
+      const footX = 397 + 33*Math.cos(angle), footY = 309 + 33*Math.sin(angle);
+      const distance = Math.hypot(footX-x, footY-y);
+      const offset = Math.sqrt(Math.max(0, 86**2-distance**2/4));
+      const kneeX = (x+footX)/2 + offset*(footY-y)/distance;
+      const kneeY = (y+footY)/2 - offset*(footX-x)/distance;
+      for (const node of [outline, fill]) node.setAttribute("d", `M${x} ${y}L${kneeX} ${kneeY}L${footX} ${footY-8}`);
+      shoe.setAttribute("transform", `translate(${footX} ${footY-5})`);
+    };
   }
+
+  const backLeg = leg("backleg");
+  const frontLeg = leg("frontleg");
+
   function draw() {
     const bob = 2*Math.sin(2*time);
     const distance = time*135;
-    get("stripes").setAttribute("transform", `translate(${-distance%90} 0)`);
+    stripes.setAttribute("transform", `translate(${-distance%90} 0)`);
     for (const wheel of wheels) wheel.setAttribute("transform", `rotate(${distance/82*180/Math.PI})`);
-    get("cranks").setAttribute("transform", `rotate(${time*180/Math.PI})`);
-    get("cyclist").setAttribute("transform", `translate(0 ${bob})`);
-    get("passenger").setAttribute("transform", `translate(558 ${187+bob-boost*7})`);
-    leg("backleg", time+Math.PI, 361, 195+bob);
-    leg("frontleg",time, 353, 197+bob);
+    cranks.setAttribute("transform", `rotate(${time*180/Math.PI})`);
+    cyclist.setAttribute("transform", `translate(0 ${bob})`);
+    passenger.setAttribute("transform", `translate(558 ${187+bob-boost*7})`);
+    backLeg(time+Math.PI, 361, 195+bob);
+    frontLeg(time, 353, 197+bob);
   }
-  function tick(now) {
+  function tick(now: number) {
     const dt = Math.min((now-last)/1000, 0.06);
     last = now;
     if (!paused && !document.hidden && box.getBoundingClientRect().bottom > 0) {
       time += dt*(1.9+boost*5);
       draw();
     }
-    get("sound").setAttribute("opacity", Math.min(1,boost*4));
+    sound.setAttribute("opacity", String(Math.min(1,boost*4)));
     boost = Math.max(0,boost-dt*.8);
     requestAnimationFrame(tick);
   }
   draw();
   requestAnimationFrame(tick);
-})();
+}
