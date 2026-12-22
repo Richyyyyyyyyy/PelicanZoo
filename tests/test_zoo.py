@@ -17,6 +17,19 @@ from catalog import exports, players, write_sqlite
 from pricing import check_usage, estimate
 
 
+class Documentation(unittest.TestCase):
+    def test_readme_language_switches_follow_main(self):
+        base = "https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/"
+        switches = {
+            "README.md": f"English · [简体中文]({base}README.zh-CN.md)",
+            "README.zh-CN.md": f"[English]({base}README.md) · 简体中文",
+        }
+        for filename, expected in switches.items():
+            with self.subTest(readme=filename):
+                lines = (zoo.ROOT / filename).read_text(encoding="utf-8").splitlines()
+                self.assertTrue(expected in lines, f"{filename} must use this language switch: {expected}")
+
+
 class Metering(unittest.TestCase):
     def setUp(self):
         self.run_data = {"model": {"id": "gpt-6.2-sol"}, "usage": {

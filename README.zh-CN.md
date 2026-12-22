@@ -2,7 +2,7 @@
 
 <a href="https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh"><img src="web/park.svg" width="100%" alt="PelicanZoo · 鹈鹕动物园"></a>
 
-[English](README.md) · 简体中文
+[English](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/README.md) · 简体中文
 
 **一家收藏赛博艺术品的动物园，常驻居民是一只正在考自行车驾照的鹈鹕。**
 

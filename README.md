@@ -2,7 +2,7 @@
 
 <a href="https://richyyyyyyyyy.github.io/PelicanZoo/?lang=en"><img src="web/park.svg" width="100%" alt="PelicanZoo"></a>
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/README.zh-CN.md)
 
 **A museum of digital art and a very slow driving test for birds.**
 
