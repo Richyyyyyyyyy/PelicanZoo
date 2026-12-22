@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a3631">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://giscus.app/client.js; style-src 'self' https://giscus.app; frame-src 'self' https://giscus.app; img-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://giscus.app/client.js; style-src 'self' https://giscus.app; frame-src 'self' https://giscus.app; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'">
   <title>PelicanZoo · An open collection of AI art</title>
   <meta name="description" content="See how different models draw a pelican riding a bicycle. Compare artwork, explore prompts, and submit your own ride.">
   <meta name="giscus:backlink" content="">
@@ -13,6 +13,7 @@
   <script defer src="dataset/gallery.js"></script>
   <script defer src="web/ride.js"></script>
   <script defer src="web/playback.js"></script>
+  <script defer src="web/discussions.js"></script>
   <script defer src="web/gallery.js"></script>
 </head>
 <body>
@@ -89,7 +90,7 @@
     </section>
     <noscript>Enable JavaScript to browse PelicanZoo. 开启 JavaScript 浏览画廊。</noscript>
   </main>
-  <footer><a href="https://github.com/Richyyyyyyyyy/PelicanZoo"><b>PelicanZoo ↗</b></a><span data-zh="已审核的 HTML 在沙盒中播放。下载原件后，请先审查代码。">Reviewed HTML runs in a sandbox. Inspect downloads before running them.</span></footer>
+  <footer><a href="https://github.com/Richyyyyyyyyy/PelicanZoo"><b>PelicanZoo ↗</b></a><span data-zh="HTML 和动态 SVG 在沙盒中播放。下载原件后，请先审查代码。">HTML and animated SVG run in a sandbox. Inspect downloads before running them.</span></footer>
   <dialog aria-label="Artwork">
     <form method="dialog"><span id="sheet"></span><button id="close" data-zh="关闭 ×">Close ×</button></form>
     <div id="details"></div>

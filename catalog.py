@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from html import escape
 import json
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -55,23 +56,51 @@ def coverage(rows, prompts, zh=False):
     return "\n".join(lines) + "\n"
 
 
+VIDEO = {".mp4", ".webm", ".m4v", ".ogv", ".mov"}
+RASTER = {".gif", ".webp", ".png", ".apng", ".avif"}
+SVG_MOTION = re.compile(
+    r"<(?:[\w.-]+:)?(?:animate(?:motion|transform|color)?|set|discard|script)\b"
+    r"|@(?:-\w+-)?keyframes|\banimation(?:-name)?\s*:|\bon\w+\s*=", re.I)
+
+
+def native_kind(art):
+    if art.suffix in VIDEO:
+        return "video"
+    if art.suffix in RASTER:
+        try:
+            with Image.open(art) as image:
+                if getattr(image, "is_animated", False):
+                    return "image"
+        except (OSError, ValueError, Image.DecompressionBombError):
+            pass  # Broken or unsupported files remain in the archive.
+    return None
+
+
 def players(root, rows):
-    """Generate isolated documents only for the exact HTML revisions reviewed."""
-    manifest = root / "web/playback.json"
-    allowed = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
-    sizes, files = {}, {}
+    """Derive playback from each archived file, independently of subject or contributor."""
+    media, files = {}, {}
     for row in rows:
         ident = row["id"]
-        if ident not in allowed:
+        if not row.get("artifact"):
             continue
-        art = row.get("artifact", {})
-        if (art.get("file") != "original.html" or art["sha256"] != allowed.pop(ident)
-                or row["status"] != "completed" or not row.get("preview")):
-            raise ValueError(f"{ident}: remove stale playback approval or review the new HTML")
         folder = root / row["path"]
-        with Image.open(folder / "preview.png") as image:
-            sizes[ident] = image.size
-        source = (folder / art["file"]).read_bytes().decode("utf-8-sig")
+        art = folder / row["artifact"]["file"]
+        if kind := native_kind(art):
+            media[ident] = {"kind": kind}
+            continue
+        if art.suffix not in (".html", ".htm", ".svg"):
+            continue
+        source = art.read_bytes().decode("utf-8-sig", errors="replace")
+        if art.suffix == ".svg":
+            if not SVG_MOTION.search(source):
+                continue
+            source = ('<!doctype html><style>html,body,body>svg{margin:0;width:100%;height:100%;'
+                      'display:block}</style><body>' + source + '</body>')
+        width, height = 1120, 810
+        if row.get("preview"):
+            with Image.open(folder / "preview.png") as image:
+                width, height = image.size
+        media[ident] = {"kind": "frame", "width": width, "height": height}
         # Keep the nested sandbox even when the player URL is visited directly.
         files[root / "dataset/players" / (ident + ".html")] = (
             '<!doctype html><html><head><meta charset="utf-8">\n'
@@ -83,16 +112,14 @@ def players(root, rows):
             '</head><body><iframe title="Artwork" sandbox="allow-scripts" srcdoc="'
             + escape(source, quote=True).replace("\r", "&#13;") +
             '"></iframe></body></html>\n')
-    if allowed:
-        raise ValueError(f"Unknown playback approvals: {sorted(allowed)}")
-    return sizes, files
+    return media, files
 
 
 def exports(root, records, prompts):
     rows = sorted(entries(records, prompts), key=lambda r: (r["utc"] or "", r["id"]), reverse=True)
     dataset = root / "dataset"
-    sizes, files = players(root, rows)
-    gallery = {"prompts": prompts, "entries": rows, "players": sizes}
+    media, files = players(root, rows)
+    gallery = {"prompts": prompts, "entries": rows, "players": media}
     return {
         **files,
         dataset / "results.jsonl": "".join(as_json(r) + "\n" for r in rows),
@@ -103,7 +130,7 @@ def exports(root, records, prompts):
     }
 
 
-def write_site(root, records, output):
+def write_site(root, records, output, generated):
     """Publish only the static gallery, data and inert downloads to a fresh directory."""
     output.mkdir(parents=True, exist_ok=False)
 
@@ -114,11 +141,12 @@ def write_site(root, records, output):
         shutil.copyfile(source, target)
 
     for path in ("index.html", "web/gallery.css", "web/gallery.js", "web/ride.js", "web/park.svg",
-                 "web/playback.js",
+                 "web/playback.js", "web/discussions.js",
                  "dataset/gallery.js", "dataset/results.jsonl"):
         include(path)
-    for ident in json.loads((root / "web/playback.json").read_text(encoding="utf-8")):
-        include("dataset/players/" + ident + ".html")
+    for path in generated:
+        if path.parent == root / "dataset/players":
+            include(path.relative_to(root))
     # Direct URLs to untrusted HTML and SVG must not execute in the gallery origin.
     with (output / "dataset/gallery.js").open("ab") as data:
         data.write(b'window.ZOO.downloadSuffix = ".bin";\n')
@@ -128,7 +156,8 @@ def write_site(root, records, output):
         if "preview" in record:
             include(folder / "preview.png")
         if "artifact" in record:
-            include(folder / record["artifact"]["file"], ".bin")
+            art = folder / record["artifact"]["file"]
+            include(art, "" if native_kind(root / art) else ".bin")
 
 
 def write_sqlite(root, records, prompts):

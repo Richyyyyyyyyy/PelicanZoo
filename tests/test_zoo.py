@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from PIL import Image
+
 import zoo
 from catalog import exports, players, write_sqlite
 from pricing import check_usage, estimate
@@ -196,14 +198,42 @@ class Pipeline(unittest.TestCase):
             target.start()
             self.addCleanup(target.stop)
 
-    def test_unreviewed_html_and_stale_approval(self):
-        row = attempt()
-        row["artifact"]["file"] = "original.html"
-        self.assertEqual(players(self.root, [row]), ({}, {}))
-        (self.root / "web").mkdir()
-        (self.root / "web/playback.json").write_text('{"demo-1": "old"}')
-        with self.assertRaisesRegex(ValueError, "stale playback"):
-            players(self.root, [row])
+    def test_play_without_preview_or_allowlist(self):
+        entry = self.root / "templates/community.json"
+        record = zoo.load(entry)
+        record.update(prompt_id="custom", title="A tram in the rain")
+        entry.write_text(json.dumps(record), encoding="utf-8")
+        page = self.root / "tram.html"
+        page.write_text('<script>document.title = "Tram"</script>', encoding="utf-8")
+        zoo.add(entry, page, None)
+        data = exports(self.root, zoo.read_records(), zoo.PROMPTS)
+        player = data[self.root / "dataset/players" / (record["id"] + ".html")]
+        self.assertIn('sandbox="allow-scripts"', player)
+        self.assertNotIn("allow-same-origin", player)
+        self.assertIn("&lt;script&gt;", player)
+        self.assertNotIn("<script>", player)
+
+    def test_media_and_static_fallback(self):
+        rows = []
+        for ident, ext in (("slide", "svg"), ("still", "svg"), ("image", "png"),
+                           ("movie", "mp4"), ("clip", "webm"), ("text", "txt"),
+                           ("apng", "png"), ("loop", "gif"), ("flip", "webp")):
+            folder = self.root / ident
+            folder.mkdir()
+            path = folder / ("original." + ext)
+            if ext == "svg":
+                motion = '<animateTransform attributeName="transform"/>' if ident == "slide" else ""
+                path.write_text("<svg>" + motion + "</svg>", encoding="utf-8")
+            elif ext in ("gif", "png", "webp"):
+                frames = [Image.new("RGB", (4, 4), color) for color in ("black", "white")]
+                frames[0].save(path, save_all=True,
+                               append_images=[] if ident == "image" else frames[1:], duration=100)
+            rows.append(dict(id=ident, path=ident, artifact={"file": path.name}))
+        media, files = players(self.root, rows)
+        self.assertEqual({k:v["kind"] for k,v in media.items()},
+                         {"slide":"frame", "movie":"video", "clip":"video",
+                          "loop":"image", "flip":"image", "apng":"image"})
+        self.assertEqual(list(files), [self.root / "dataset/players/slide.html"])
 
     def test_plan_both_tracks(self):
         zoo.plan("pelican-2d-zh-v1", "pilot", 5)
@@ -247,6 +277,9 @@ class Pipeline(unittest.TestCase):
         rows[1].update(id="other", status="failed", reason="Tool error")
         rows[1].pop("artifact")
         rows[0]["title"] = "</script> 中文"
+        folder = self.root / "samples" / rows[0]["prompt_id"] / rows[0]["id"]
+        folder.mkdir(parents=True)
+        (folder / "original.svg").write_text("<svg/>", encoding="utf-8")
         for row in rows:
             zoo.check_record(row)
         zoo.check_batches(rows)

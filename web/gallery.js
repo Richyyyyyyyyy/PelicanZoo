@@ -41,7 +41,11 @@ function preview(r, badge = false) {
     img.alt = title(r);
     if (badge) img.loading = "lazy";
     box.append(img);
-  } else box.textContent = r.artifact ? t("No preview", "暂无预览") : t(...states[r.status]);
+  } else {
+    const text = Object.hasOwn(window.ZOO.players, r.id) ? t("▶ Open to play", "▶ 打开播放")
+      : r.artifact ? t("No preview", "暂无预览") : t(...states[r.status]);
+    box.append(el("span", text, "placeholder"));
+  }
   if (badge) box.append(el("span", "#" + num(r), "serial"));
   return playback.watch(box, r, badge, t);
 }
@@ -161,7 +165,10 @@ function detail(r) {
       field("File path", "原件路径", path);
       links.append(copier(t("Copy path", "复制路径"), path));
     } else {
-      link(t("Download ↓", "下载原件 ↓"), path + (window.ZOO.downloadSuffix || ""), r.id + r.artifact.file.slice(8));
+      const ext = r.artifact.file.slice(8);
+      const native = ["video", "image"].includes(window.ZOO.players[r.id]?.kind);
+      const suffix = native ? "" : window.ZOO.downloadSuffix;
+      link(t("Download ↓", "下载原件 ↓"), path + (suffix || ""), r.id + ext);
     }
   }
   link(t("Record", "记录") + " JSON", r.path + "/record.json");
@@ -176,49 +183,6 @@ function detail(r) {
   return item;
 }
 
-// Keep a single giscus client. Opening another work updates the discussion key.
-let discussionConfig;
-function syncDiscussion() {
-  const frame = document.querySelector(".giscus-frame");
-  if (frame && discussionConfig) {
-    frame.contentWindow.postMessage({giscus:{setConfig:discussionConfig}}, "https://giscus.app");
-  }
-}
-function comments(r) {
-  const panel = $("discussion");
-  panel.hidden = !r || !live;
-  if (panel.hidden) return;
-  try { sessionStorage.setItem("pz-work",r.id); } catch {}
-  const term = "PelicanZoo / " + r.id;
-  const backlink = artLink(r).href;
-  const mount = panel.querySelector(".giscus");
-  document.querySelector('meta[name="giscus:backlink"]').content = backlink;
-  discussionConfig = {term, backLink:backlink, lang:t("en","zh-CN")};
-  if (mount.querySelector("iframe")) {
-    syncDiscussion();
-    return;
-  }
-  if (panel.querySelector("script")) return;
-  mount.replaceChildren();
-  const script = el("script");
-  script.src = "https://giscus.app/client.js";
-  script.async = false;
-  script.crossOrigin = "anonymous";
-  Object.assign(script.dataset, {
-    repo:"Richyyyyyyyyy/PelicanZoo", repoId:"R_kgDOWcVjBw",
-    category:"Announcements", categoryId:"DIC_kwDOWcVjB84DOCeR",
-    mapping:"specific", term, strict:"1", reactionsEnabled:"1", emitMetadata:"0",
-    inputPosition:"top", theme:"light", lang:t("en","zh-CN")
-  });
-  script.onload = () => {
-    script.remove();
-    const frame = mount.querySelector("iframe");
-    frame?.addEventListener("load", syncDiscussion);
-    if (dialog.open && !location.hash && !panel.hidden) history.replaceState(null, "", discussionConfig.backLink);
-  };
-  script.onerror = () => { script.remove(); mount.textContent = t("Comments unavailable.", "评论暂时无法加载。"); };
-  panel.append(script);
-}
 function openDetails(records) {
   playback.reset($("details"));
   $("sheet").textContent = records.map(r => "PZ / " + r.id).join("   +   ");
@@ -226,10 +190,11 @@ function openDetails(records) {
   if (!dialog.open) dialog.showModal();
   playback.update();
   dialog.scrollTop = 0;
-  comments(records.length === 1 && records[0]);
+  discussions.show(live && records.length === 1 ? records[0] : null, t("en","zh-CN"));
 }
 function openFromLink() {
-  const record = entries.find(r => location.hash === "#art/" + r.id);
+  const id = location.hash.match(/^#\/?art\/(.+)$/)?.[1];
+  const record = entries.find(r => r.id === id);
   if (record) openDetails([record]);
   else if (dialog.open) dialog.close();
 }
@@ -242,7 +207,7 @@ dialog.addEventListener("close", () => {
   if (dialog.open) return;
   playback.reset($("details"));
   playback.update();
-  if (!fileMode && location.hash.startsWith("#art/")) history.replaceState(null, "", location.pathname + location.search);
+  if (!fileMode && /^#\/?art\//.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 });
 function selection() {
   $("clear").hidden = !chosen.size;

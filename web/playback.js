@@ -1,6 +1,7 @@
-// Only reviewed HTML revisions have player documents. All other media stay still.
+// Document players are isolated. Animated images and videos use native playback.
 const playback = (() => {
-  const sizes = window.ZOO.players || {};
+  /** @type {Record<string, {kind:"frame", width:number, height:number} | {kind:"image"|"video"}>} */
+  const players = window.ZOO.players || {};
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const button = document.getElementById("autoplay");
   const viewers = new Set();
@@ -13,30 +14,57 @@ const playback = (() => {
   function fit(box) {
     const frame = box.querySelector("iframe");
     if (!frame) return;
-    const [width,height] = sizes[box.dataset.player];
+    const player = players[box.dataset.player];
+    if (player.kind !== "frame") return;
+    const {width,height} = player;
     const scale = Math.min(box.clientWidth / width, box.clientHeight / height);
     frame.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
   }
 
   const resize = new ResizeObserver(changes => changes.forEach(change => fit(change.target)));
   function mount(box) {
-    if (box.querySelector("iframe")) return;
+    if (box.querySelector(".art-frame,.art-media")) return;
     const id = box.dataset.player;
-    const [width,height] = sizes[id];
+    const player = players[id];
+    const card = box.closest(".card");
+    const ready = event => {
+      if (event.target.isConnected) box.classList.add("live");
+    };
+    if (player.kind !== "frame") {
+      const video = player.kind === "video";
+      const media = document.createElement(video ? "video" : "img");
+      media.className = "art-media";
+      if (video) {
+        media.muted = true;
+        media.playsInline = media.loop = media.autoplay = true;
+        media.controls = !card;
+        media.onloadeddata = ready;
+        media.setAttribute("aria-label", box.dataset.title);
+      } else {
+        media.alt = box.dataset.title;
+        media.onload = ready;
+      }
+      media.onerror = () => {
+        if (!media.isConnected) return;
+        box.classList.remove("live");
+        box.classList.add("media-error");
+      };
+      media.src = box.dataset.source;
+      box.append(media);
+      return;
+    }
     const frame = document.createElement("iframe");
-    frame.title = box.querySelector("img").alt;
+    frame.title = box.dataset.title;
     frame.className = "art-frame";
     frame.setAttribute("sandbox","allow-scripts");
     frame.referrerPolicy = "no-referrer";
-    frame.width = width;
-    frame.height = height;
-    if (box.closest(".card")) {
+    frame.width = String(player.width);
+    frame.height = String(player.height);
+    if (card) {
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden","true");
     }
-    frame.onload = () => {
-      if (frame.isConnected) box.classList.add("live");
-    };
+    frame.onload = ready;
     frame.src = "dataset/players/" + id + ".html";
     box.append(frame);
     resize.observe(box);
@@ -44,8 +72,14 @@ const playback = (() => {
   }
   function unmount(box) {
     resize.unobserve(box);
-    box.querySelector("iframe")?.remove();
-    box.classList.remove("live");
+    const node = box.querySelector(".art-frame,.art-media");
+    node?.remove();
+    if (node?.tagName === "VIDEO") {
+      node.pause();
+      node.removeAttribute("src");
+      node.load();
+    }
+    box.classList.remove("live","media-error");
   }
   function update() {
     const inDialog = document.querySelector("dialog").open;
@@ -76,8 +110,11 @@ const playback = (() => {
     }
   }
   function watch(box, row, card, t) {
-    if (!Object.hasOwn(sizes,row.id)) return box;
+    if (!Object.hasOwn(players,row.id)) return box;
     box.dataset.player = row.id;
+    box.dataset.title = t(row.title_en || row.title, row.title);
+    box.dataset.source = row.path + "/" + row.artifact.file;
+    box.dataset.error = t("Preview unavailable", "暂时无法预览");
     visibility.observe(box);
     if (card) {
       const badge = document.createElement("span");
@@ -97,7 +134,8 @@ const playback = (() => {
     const enlarge = document.createElement("button");
     function label() {
       const active = box.dataset.enabled === "true";
-      toggle.textContent = active ? t("Show still","看静帧") : t("▶ Play","▶ 播放");
+      const stopLabel = row.preview ? t("Show still","看静帧") : t("Stop","停止");
+      toggle.textContent = active ? stopLabel : t("▶ Play","▶ 播放");
       toggle.dataset.icon = active ? "Ⅱ" : "▶";
       restart.disabled = !active;
       restart.dataset.icon = "↻";

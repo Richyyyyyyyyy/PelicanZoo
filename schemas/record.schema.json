@@ -90,7 +90,7 @@
     "file": {
       "type": "object", "additionalProperties": false, "required": ["file", "bytes", "sha256"],
       "properties": {
-        "file": {"type": "string", "pattern": "^(preview\\.png|original\\.(svg|html|png|jpg|webp|gif|mp4|webm|blend|zip|txt))$"},
+        "file": {"type": "string", "pattern": "^(preview\\.png|original\\.(svg|html|htm|png|apng|jpg|webp|gif|avif|mp4|m4v|webm|ogv|mov|blend|zip|txt))$"},
         "bytes": {"type": "integer", "minimum": 1},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }

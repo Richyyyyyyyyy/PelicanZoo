@@ -297,15 +297,16 @@ def main():
     if args.command == "db":
         write_sqlite(ROOT, records, PROMPTS)
     else:
-        for dest, content in exports(ROOT, records, PROMPTS).items():
+        generated = exports(ROOT, records, PROMPTS)
+        for dest, content in generated.items():
             if args.command in ("check", "site"):
                 require(dest.is_file() and dest.read_bytes() == content.encode(),
                         f"{dest.name} out of date. Run python zoo.py build")
             else:
-                dest.parent.mkdir(exist_ok=True)
+                dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(content.encode())
         if args.command == "site":
-            write_site(ROOT, records, args.output)
+            write_site(ROOT, records, args.output, generated)
     n = sum(r["track"] in BENCHMARKS for r in records)
     print(f"OK: {len(records)} records, {n} benchmark attempts, {len(PROMPTS)} prompts")
 

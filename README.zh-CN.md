@@ -26,7 +26,9 @@
 
 打开[在线画廊](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh)，点卡片看档案，勾选两张并排看。每件作品都有独立链接，例如[《海风骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261212-seabreeze)。想离线逛园，可以下载或克隆仓库，双击根目录的 [`index.html`](index.html)。
 
-展柜里的鹈鹕会自己蹬车。点开[《鹈鹕骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh#art/20261119-coast)，可以放大、重播，试试作品自带的变速按钮。已审核的 HTML 在沙盒中播放，关掉自动播放即可看静帧。下载后运行原件前请先审查代码。
+展柜里的鹈鹕会自己蹬车。点开[《鹈鹕骑行》](https://richyyyyyyyyy.github.io/PelicanZoo/?lang=zh#art/20261119-coast)，可以放大、重播，试试作品自带的变速按钮。全馆的 HTML、动态 SVG、动图和视频进入视野后自动播放，关掉自动播放即可看静帧。下载后运行原件前请先审查代码。
+
+在[作品讨论帖](https://github.com/Richyyyyyyyyy/PelicanZoo/discussions/1)里，点击正文中的标题或预览图就能回到这件作品。中英文页面共用同一条讨论。
 
 | 九月 · 晴天，出发 | 十一月 · 鹈鹕骑行 | 十二月 · 海风骑行 |
 | :---: | :---: | :---: |

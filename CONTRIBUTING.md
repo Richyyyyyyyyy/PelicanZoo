@@ -26,7 +26,7 @@ python zoo.py check
 python -m unittest discover -s tests
 ```
 
-Supported originals include SVG, HTML, PNG, JPG, WebP, GIF, MP4, WebM, Blender, ZIP and text files. Use ZIP for multi-file projects. For [link-only entries](templates/link.json), omit both file arguments.
+Supported originals include SVG, HTML/HTM, PNG/APNG, JPG, WebP, GIF, AVIF, MP4, WebM, M4V, MOV, OGV, Blender, ZIP and text files. Use ZIP for multi-file projects. For [link-only entries](templates/link.json), omit both file arguments.
 
 5. Check [the gallery](index.html) locally. Commit the new `samples/` folder and rebuilt `dataset/` text files. Keep local SQLite databases, private drafts and logs off GitHub.
 
@@ -46,12 +46,14 @@ The first command prepares five drafts per agent track. The second prepares five
 
 Check attribution, privacy, permissions, any manual edits and the actual model evidence. Review unfamiliar source and dependencies before isolated rendering. The validator checks files and metadata. It does not establish authorship or art quality.
 
-[CI](.github/workflows/check.yml) tests records, builds SQLite and checks the gallery in desktop, tablet and mobile layouts. On `main`, [Pages](.github/workflows/pages.yml) publishes the tested artifact. Reproduce the package locally with `python zoo.py site` using a fresh directory, or specify another destination such as `.local/preview-2`. The site serves original files as inert .bin downloads with the original extension restored on save.
+[CI](.github/workflows/check.yml) rebuilds the catalog and players from records, builds SQLite and checks the gallery in desktop, tablet and mobile layouts. On `main`, [Pages](.github/workflows/pages.yml) publishes the tested artifact. Reproduce the package locally with `python zoo.py build` and `python zoo.py site` using a fresh directory, or specify another destination such as `.local/preview-2`.
 
-### HTML playback
+### Automatic playback
 
-New submissions start as stills. Maintainers review standalone HTML for external requests, navigation, storage access, obfuscation and resource usage. Test it in isolation. For a reviewed, completed work with a PNG preview, add its ID and exact original SHA-256 to [web/playback.json](web/playback.json). Run `python zoo.py build`, inspect and commit the generated player alongside the catalog. Remove approval and the old generated file if the work changes. Treat any manifest edit as a code review. Reviewers should confirm the hash against the actual file.
+All subjects and contributors use the same rules. Merged submissions and direct additions automatically receive players during the build. No separate permission list is needed. Include a still PNG if possible. It also appears in new GitHub discussions and links back to the work.
 
-The same sandboxed player works offline and online. Only visible cards run, and the preview size comes from the PNG. Offscreen players are unloaded and start over when they reappear. The gallery respects reduced motion by default. Viewers can switch to a still at any time.
+Self-contained HTML and animated SVG run in sandboxed frames. Bundle dependencies inline because the player blocks remote resources. Downloads of these originals retain the .bin suffix on the server. Animated images and videos use native playback, subject to browser codec support. Video starts muted and loops. ZIP and Blender projects remain available for download. To show them in motion, also submit a browser-playable render.
+
+Visible cards play online and offline. Offscreen players unload and start over on return. The gallery respects reduced motion by default.
 
 For new prompts, submit paired English and Chinese IDs with the same task constraints. Preserve previous versions once used.

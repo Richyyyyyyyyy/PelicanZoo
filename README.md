@@ -31,7 +31,9 @@ Some models remember the reflections in the water and forget the chain. Some dra
 
 [Open the gallery](https://richyyyyyyyyy.github.io/PelicanZoo/) to compare two works, ring the bell or surprise yourself. Each work has its own shareable link, GitHub reactions and discussion via [giscus](https://giscus.app/). For offline browsing, clone the repository and open [index.html](index.html).
 
-Watch the pedals turn on the gallery cards. Open [Along the Seafront](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261119-coast) to try the artist's speed controls, restart or enlarge the ride. Reviewed HTML plays in sandboxed frames. Switch autoplay off to browse stills. Review downloaded source before running it.
+Watch the pedals turn on the gallery cards. Open [Along the Seafront](https://richyyyyyyyyy.github.io/PelicanZoo/#art/20261119-coast) to try the artist's speed controls, restart or enlarge the ride. HTML, animated SVG, animated images and video play automatically on visible cards across the collection. Switch autoplay off to browse stills. Review downloaded source before running it.
+
+Click a title or preview in an [artwork discussion](https://github.com/Richyyyyyyyyy/PelicanZoo/discussions/1) to go straight to that exhibit. The discussion key stays the same in English and Chinese.
 
 These exhibits are historical. Their model labels come from the generation records. A **5.6 Luna · visual review** badge means the archive owner attributed the output to Luna by inspecting the picture. We preserve the requested ID separately. This judgment has no upstream receipt. An unverified route may also have changed.
 

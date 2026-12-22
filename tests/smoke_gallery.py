@@ -6,7 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 from threading import Thread
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -39,6 +39,42 @@ def click_control(page, frame, button):
       return [r.x + r.width / 2, r.y + r.height / 2];
     }""")
     page.mouse.click(rect["x"] + x * scale, rect["y"] + y * scale)
+
+
+def check_discussions(browser, url):
+    """Simulate the client reading page metadata. Never create discussions in CI."""
+    page = browser.new_page()
+
+    def mock_giscus(route):
+        if urlsplit(route.request.url).path == "/client.js":
+            route.fulfill(content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"},
+                          body="""
+                const query = new URLSearchParams({
+                    term: document.currentScript.dataset.term,
+                    backLink: document.querySelector('meta[name="giscus:backlink"]').content,
+                    description: document.querySelector('meta[name="description"]').content
+                });
+                const widget = document.createElement("iframe");
+                widget.src = "https://giscus.app/en/widget?" + query;
+                document.querySelector(".giscus").append(widget);
+            """)
+        else:
+            route.fulfill(content_type="text/html", body="<p>Mock widget</p>")
+
+    page.route("https://giscus.app/**", mock_giscus)
+    page.goto(url)
+    for ident in ("20261212-5da429f3", "20261119-coast", "pelicanzoo"):
+        page.evaluate("""id => discussions.show(window.ZOO.entries.find(r => r.id === id), 'en')""", ident)
+        frame = page.locator(".giscus iframe")
+        expect(frame).to_have_count(1)
+        params = parse_qs(urlsplit(frame.get_attribute("src")).query)
+        link = "https://richyyyyyyyyy.github.io/PelicanZoo/#/art/" + ident
+        assert params["term"] == ["PelicanZoo / " + ident]
+        assert params["backLink"] == [link]
+        body = params["description"][0]
+        assert body.count(link) == 2 and "[![" in body
+        assert ("web/park.svg" if ident == "pelicanzoo" else ident + "/preview.png") in body
+    page.close()
 
 
 def check_gallery(browser, url, width):
@@ -86,7 +122,7 @@ def check_gallery(browser, url, width):
         expect(page.locator("dialog article")).to_have_count(2)
         page.keyboard.press("Escape")
         page.locator("#clear").click()
-    # Exercise a reviewed original, including its own controls, in both sandbox layers.
+    # Exercise an original, including its own controls, in both sandbox layers.
     if any(r["id"] == "20261119-coast" for r in rows):
         page.locator("#query").fill("20261119-coast")
         expect(page.locator(".card .preview.live")).to_have_count(1)
@@ -128,7 +164,9 @@ def check_gallery(browser, url, width):
         expect(page.locator("dialog article h2")).to_have_text(row.get("title_en", row["title"]))
         page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
         link = page.locator("dialog a[download]")
-        assert link.get_attribute("href").endswith(".bin")
+        medium = Path(row["artifact"]["file"]).suffix
+        if medium in (".html", ".htm", ".svg"):
+            assert link.get_attribute("href").endswith(".bin")
         with page.expect_download() as download:
             link.click()
         saved = download.value
@@ -136,6 +174,10 @@ def check_gallery(browser, url, width):
         assert hashlib.sha256(saved.path().read_bytes()).hexdigest() == row["artifact"]["sha256"]
         page.keyboard.press("Escape")
         expect(page.locator("dialog")).not_to_be_visible()
+        page.goto(urljoin(url, "#/art/" + row["id"]))
+        expect(page.locator("dialog article h2")).to_have_text(row.get("title_en", row["title"]))
+        page.locator("#close").click()
+        expect(page).to_have_url(url)
         break
     assert not errors, errors
     page.close()
@@ -151,6 +193,8 @@ if __name__ == "__main__":
     target = contextlib.nullcontext(args.url) if args.url else local_server(args.site)
     with target as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
+        if not args.url:
+            check_discussions(browser, base)
         for width in (1440, 820, 390):
             check_gallery(browser, base, width)
         browser.close()

@@ -25,7 +25,7 @@ python zoo.py build
 python zoo.py check
 ```
 
-支持单个 `svg html png jpg webp gif mp4 webm blend zip txt` 文件。多文件项目请打包，保留目录结构。可省略 `--preview`，但有预览更容易被看见。PNG 请使用作品截图，去掉个人信息。只有外部链接时，按 [链接模板](templates/link.json) 填写，执行 `python zoo.py add ../entry.json`，不带文件参数。
+支持单个 `svg html htm png apng jpg webp gif avif mp4 webm m4v mov ogv blend zip txt` 文件。多文件项目请打包，保留目录结构。可省略 `--preview`，但有预览更容易被看见。PNG 请使用作品截图，去掉个人信息。只有外部链接时，按 [链接模板](templates/link.json) 填写，执行 `python zoo.py add ../entry.json`，不带文件参数。
 
 5. 双击 [index.html](index.html) 看一眼。PR 一起提交新增的 `samples/` 目录和重建的 `dataset/` 文本文件。SQLite、本地草稿、缓存和会话日志留在本机。
 
@@ -59,10 +59,12 @@ python zoo.py add .local/plans/mymodel-high-dec/mymodel-high-dec-claude-code-01.
 
 PR 会运行 [CI](.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。
 
-本地用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。站点打包画廊、数据、记录、预览、已审核的播放器和原件下载。原件下载网址附加 `.bin`，保存时恢复原扩展名，内容与馆藏哈希一致。
+CI 会从原件和记录自动重建画廊和播放器。本地先运行 `python zoo.py build`，再用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。
 
-### HTML 播放审核
+### 自动播放
 
-新投稿默认展示静帧。维护者检查单文件 HTML 的外部请求、页面跳转、存储访问、混淆和资源占用，并在隔离环境里试播。作品已交付、附有 PNG 且通过审查后，将 ID 和核对过的原件 SHA-256 加入 [web/playback.json](web/playback.json)，运行 `python zoo.py build` 并检查、提交生成的播放器和目录。原件变动时撤销原授权并移除旧播放器。审核清单的任何改动都需要按代码变更检查。
+所有题材、所有投稿人都一样。合入 PR 或直接添加作品后，构建时按文件自动启用播放，无需另填许可清单。建议附上 PNG 静帧，方便读者从新建讨论帖点击预览图直达作品。
 
-在线和离线使用相同的沙盒播放器。播放窗口参照 PNG 尺寸，只加载可见卡片。滚出屏幕后会卸载，再次出现时从头播放。系统开启减少动态效果时默认关闭自动播放，也可以随时切换静帧。
+单文件 HTML 和动态 SVG 在沙盒里播放，远程资源受限，请内嵌依赖。它们的原件下载地址保留 `.bin` 后缀。动图和视频使用浏览器原生播放，具体编码支持取决于浏览器。视频默认静音循环。ZIP 和 Blender 工程可下载，想在网页上播放时可以另投浏览器能播放的渲染版。
+
+在线、离线均只播放可见卡片。滚出屏幕后会卸载，再次出现时从头播放。系统开启减少动态效果时默认关闭自动播放。
