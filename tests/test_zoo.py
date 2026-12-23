@@ -23,36 +23,40 @@ from pricing import check_usage, estimate
 class Documentation(unittest.TestCase):
     repository_url = "https://github.com/Richyyyyyyyyy/PelicanZoo"
 
-    def test_readme_language_switches_follow_main(self):
+    class Markup(HTMLParser):
+        def __init__(self, html):
+            super().__init__()
+            self.targets = set()
+            self.images = []
+            self.feed(html)
+            self.close()
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "a" and (href := dict(attrs).get("href")):
+                self.targets.add(href)
+            if tag == "img" and (src := dict(attrs).get("src")):
+                self.images.append(src)
+
+    def test_documentation_language_switches_follow_main(self):
         base = self.repository_url + "/blob/main/"
         switches = {
             "README.md": f"English · [简体中文]({base}README.zh-CN.md)",
             "README.zh-CN.md": f"[English]({base}README.md) · 简体中文",
+            "CONTRIBUTING.md": f"English · [简体中文]({base}CONTRIBUTING.zh-CN.md)",
+            "CONTRIBUTING.zh-CN.md": f"[English]({base}CONTRIBUTING.md) · 简体中文",
         }
         for filename, expected in switches.items():
             with self.subTest(readme=filename):
                 lines = (zoo.ROOT / filename).read_text(encoding="utf-8").splitlines()
                 self.assertTrue(expected in lines, f"{filename} must use this language switch: {expected}")
 
-    def test_readme_navigation_follows_main(self):
-        class Links(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.targets = set()
-
-            def handle_starttag(self, tag, attrs):
-                href = dict(attrs).get("href") if tag == "a" else None
-                if href:
-                    self.targets.add(href)
-
+    def test_documentation_navigation_follows_main(self):
         markdown = MarkdownIt("commonmark", {"html": True}).enable("table")
         prefix = urlsplit(self.repository_url).path.lower() + "/"
-        for filename in ("README.md", "README.zh-CN.md"):
-            links = Links()
-            links.feed(markdown.render((zoo.ROOT / filename).read_text(encoding="utf-8")))
-            links.close()
+        for filename in ("README.md", "README.zh-CN.md", "CONTRIBUTING.md", "CONTRIBUTING.zh-CN.md"):
+            links = self.Markup(markdown.render((zoo.ROOT / filename).read_text(encoding="utf-8")))
             for target in sorted(links.targets):
-                with self.subTest(readme=filename, href=target):
+                with self.subTest(document=filename, href=target):
                     if target.startswith("#"):
                         continue
                     url = urlsplit(target)
@@ -67,6 +71,12 @@ class Documentation(unittest.TestCase):
                     checkout_path = zoo.ROOT / unquote(path)
                     self.assertTrue(checkout_path.is_file() if kind == "blob" else checkout_path.is_dir(),
                                     f"Missing {kind} target in the checkout: {path}")
+
+    def test_readme_translations_use_the_same_images(self):
+        markdown = MarkdownIt("commonmark", {"html": True}).enable("table")
+        en = self.Markup(markdown.render((zoo.ROOT / "README.md").read_text(encoding="utf-8")))
+        zh = self.Markup(markdown.render((zoo.ROOT / "README.zh-CN.md").read_text(encoding="utf-8")))
+        self.assertEqual(en.images, zh.images)
 
 
 class Metering(unittest.TestCase):

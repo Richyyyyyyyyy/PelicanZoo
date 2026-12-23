@@ -1,4 +1,4 @@
-[English](CONTRIBUTING.md) · 简体中文
+[English](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/CONTRIBUTING.md) · 简体中文
 
 # 送一只进园
 
@@ -14,8 +14,8 @@
 
 使用 Python 3.10 及以上。在仓库根目录执行一次 `python -m pip install -r requirements.txt`，建议使用虚拟环境。浏览画廊无需 Python。
 
-1. 把 [社区卡片](templates/community.json) 复制到仓库外，改成你的资料。也可以把草稿放进被 Git 忽略的 `.local/`。请勿直接改模板。
-2. 选一个未使用的 `id`，只用小写英文字母、数字和连字符。指定[题目编号](prompts/registry.json)，自由题用 `custom`。可选的 `prompt` 写你实际输入的原文。
+1. 把 [社区卡片](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/community.json) 复制到仓库外，改成你的资料。也可以把草稿放进被 Git 忽略的 `.local/`。请勿直接改模板。
+2. 选一个未使用的 `id`，只用小写英文字母、数字和连字符。指定[题目编号](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/prompts/registry.json)，自由题用 `custom`。可选的 `prompt` 写你实际输入的原文。
 3. 选择许可。仅允许项目收录、展示和随仓库分发，填 `LicenseRef-ArchiveOnly`。也可选 `CC0-1.0`、`CC-BY-4.0`、`CC-BY-SA-4.0` 或 `MIT`。每件作品单独选择，仓库代码的 MIT 不会替你选。
 4. 导入原件和可选的 PNG 预览。示例里的路径换成你的文件。
 
@@ -25,13 +25,13 @@ python zoo.py build
 python zoo.py check
 ```
 
-支持单个 `svg html htm png apng jpg webp gif avif mp4 webm m4v mov ogv blend zip txt` 文件。多文件项目请打包，保留目录结构。可省略 `--preview`，但有预览更容易被看见。PNG 请使用作品截图，去掉个人信息。只有外部链接时，按 [链接模板](templates/link.json) 填写，执行 `python zoo.py add ../entry.json`，不带文件参数。
+支持单个 `svg html htm png apng jpg webp gif avif mp4 webm m4v mov ogv blend zip txt` 文件。多文件项目请打包，保留目录结构。可省略 `--preview`，但有预览更容易被看见。PNG 请使用作品截图，去掉个人信息。只有外部链接时，按 [链接模板](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/link.json) 填写，执行 `python zoo.py add ../entry.json`，不带文件参数。
 
-5. 双击 [index.html](index.html) 看一眼。PR 一起提交新增的 `samples/` 目录和重建的 `dataset/` 文本文件。SQLite、本地草稿、缓存和会话日志留在本机。
+5. 双击 [index.html](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html) 看一眼。PR 一起提交新增的 `samples/` 目录和重建的 `dataset/` 文本文件。SQLite、本地草稿、缓存和会话日志留在本机。
 
 ### 我还想参加基准
 
-先读[基准协议](docs/benchmark.zh-CN.md)，再用下面的命令准备同题两轨各 5 张草稿。
+先读[基准协议](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/benchmark.zh-CN.md)，再用下面的命令准备同题两轨各 5 张草稿。
 
 ```sh
 python zoo.py plan pelican-svg-en-v1 mymodel-high-dec
@@ -57,20 +57,20 @@ python zoo.py add .local/plans/mymodel-high-dec/mymodel-high-dec-claude-code-01.
 
 ## 开发画廊
 
-浏览和投稿都无需安装 Node.js。改前端时使用 Node.js 22，源码在 [web/src](web/src/)，入口为 [main.ts](web/src/main.ts)。
+浏览和投稿都无需安装 Node.js。改前端时使用 Node.js 22，源码在 [web/src](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/web/src)，入口为 [main.ts](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/main.ts)。
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
 
-`npm run typecheck` 会检查 TypeScript 源码，并按[馆藏类型定义](web/src/catalog.ts)检查 `dataset/gallery.js` 里的真实数据。改动馆藏后，先运行 `python zoo.py build` 更新数据。开发时可运行 `npm run dev` 监听源码变化并自动打包，刷新 [index.html](index.html) 即可预览。
+`npm run typecheck` 会检查 TypeScript 源码，并按[馆藏类型定义](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/catalog.ts)检查 `dataset/gallery.js` 里的真实数据。改动馆藏后，先运行 `python zoo.py build` 更新数据。开发时可运行 `npm run dev` 监听源码变化并自动打包，刷新 [index.html](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html) 即可预览。
 
 提交前运行 `npm run build` 做类型检查并用 esbuild 打包。请把生成的 `web/dist/gallery.js` 和源码一起提交，方便大家克隆后直接离线浏览。CI 会重新构建并核对产物。
 
 ## 画廊发布
 
-PR 会运行 [CI](.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。
+PR 会运行 [CI](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。
 
 CI 会从原件和记录自动重建画廊和播放器。本地先运行 `python zoo.py build`，再用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。
 
