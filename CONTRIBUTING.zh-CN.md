@@ -1,83 +1,72 @@
 [English](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/CONTRIBUTING.md) · 简体中文
 
-# 送一只进园
+# 带一只鸟来 PelicanZoo
 
-画面里有三只脚也能投稿。我们更在意你有没有偷偷把第三只擦掉。修过也欢迎，标成社区创作就好。
+多长一只脚也没关系。要是你把它擦掉了，记得告诉我们。动过手修的作品归入社区馆藏。
 
-## 最省事的方式
+## 不用 Git 也能投稿
 
-开一个[「作品投稿」Issue](https://github.com/Richyyyyyyyyy/PelicanZoo/issues/new?template=submission.yml)，附上作品或公开链接、标题、希望展示的署名、许可和一句说明。手绘可以到此为止。用过模型的话，尽量补上原提示词、模型、服务商、Agent 版本、时间、耗时和思考强度。缺资料的作品仍然能进展柜。
+[发起作品投稿](https://github.com/Richyyyyyyyyy/PelicanZoo/issues/new?template=submission.yml)。请附上标题、公开署名、许可，以及作品文件或链接。愿意讲个小故事也欢迎。手绘作品无需填写模型信息。用过模型的话，请提供实际使用的提示词、服务商、请求的模型、Agent 版本、推理强度、运行时间和修改情况，有多少就填多少。
 
-只分享你有权提供的内容。转述别人的作品时附上原作者和出处，未确认可以收录原件时只贴链接。请勿上传完整聊天、隐藏推理、密钥、带签名的临时 URL、私人路径或未经同意的个人信息。
+请只投稿你有权分享的内容。别人的作品如果授权不明，请提供公开的来源链接和署名。提交前请删去私聊、隐藏推理、凭据、带签名的 URL、本地路径和个人信息。
 
-## 自己提交 PR
+## 提交 Pull Request
 
-使用 Python 3.10 及以上。在仓库根目录执行一次 `python -m pip install -r requirements.txt`，建议使用虚拟环境。浏览画廊无需 Python。
+使用 Python 3.10 或更高版本，并在虚拟环境中运行 `python -m pip install -r requirements.txt` 安装依赖。
 
-1. 把 [社区卡片](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/community.json) 复制到仓库外，改成你的资料。也可以把草稿放进被 Git 忽略的 `.local/`。请勿直接改模板。
-2. 选一个未使用的 `id`，只用小写英文字母、数字和连字符。指定[题目编号](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/prompts/registry.json)，自由题用 `custom`。可选的 `prompt` 写你实际输入的原文。
-3. 选择许可。仅允许项目收录、展示和随仓库分发，填 `LicenseRef-ArchiveOnly`。也可选 `CC0-1.0`、`CC-BY-4.0`、`CC-BY-SA-4.0` 或 `MIT`。每件作品单独选择，仓库代码的 MIT 不会替你选。
-4. 导入原件和可选的 PNG 预览。示例里的路径换成你的文件。
+1. 把[社区卡片](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/community.json)复制到仓库外，或放进 Git 忽略的 `.local/` 目录。选一个唯一的 ID，只用小写英文字母、数字和连字符。讨论帖靠 ID 识别作品，请保持 ID 稳定。
+2. 选择一个[题目 ID](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/prompts/registry.json)，也可以用 `custom`。在 `prompt` 里保留实际输入。手绘作品可以省略这项。用于展示的英文标题可以填在 `title_en`。
+3. 选择一项许可。`LicenseRef-ArchiveOnly` 允许项目收录、展示作品，并随仓库分发。也可以选择 CC0-1.0、CC-BY-4.0、CC-BY-SA-4.0 或 MIT。
+4. 导入未经修改的原件，也可以附一张 PNG 截图。
 
 ```sh
 python zoo.py add ../entry.json --file ../art.svg --preview ../preview.png
 python zoo.py build
 python zoo.py check
+python -m unittest discover -s tests
 ```
 
-支持单个 `svg html htm png apng jpg webp gif avif mp4 webm m4v mov ogv blend zip txt` 文件。多文件项目请打包，保留目录结构。可省略 `--preview`，但有预览更容易被看见。PNG 请使用作品截图，去掉个人信息。只有外部链接时，按 [链接模板](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/link.json) 填写，执行 `python zoo.py add ../entry.json`，不带文件参数。
+支持的原件包括 SVG、HTML/HTM、PNG/APNG、JPG、WebP、GIF、AVIF、MP4、WebM、M4V、MOV、OGV、Blender、ZIP 和文本文件。多文件项目请用 ZIP 打包。[仅提供链接的投稿](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/templates/link.json)请省略两个文件参数。
 
-5. 双击 [index.html](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html) 看一眼。PR 一起提交新增的 `samples/` 目录和重建的 `dataset/` 文本文件。SQLite、本地草稿、缓存和会话日志留在本机。
+5. 在本地打开[画廊](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html)检查效果。提交新增的 `samples/` 目录和重新生成的 `dataset/` 文本文件。本地 SQLite 数据库、私人草稿和日志请留在本机。
 
-### 我还想参加基准
+## 提交基准测试结果
 
-先读[基准协议](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/benchmark.zh-CN.md)，再用下面的命令准备同题两轨各 5 张草稿。
+先阅读[基准协议](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/docs/benchmark.zh-CN.md)。开跑前，先准备好一组测试。这些命令只生成本地草稿，无需调用模型。
 
 ```sh
-python zoo.py plan pelican-svg-en-v1 mymodel-high-dec
+python zoo.py plan pelican-svg-en-v1 mymodel-dec
+python zoo.py plan pelican-image-en-v1 myimages-dec
 python zoo.py prompt pelican-svg-en-v1
 ```
 
-打开 `.local/plans/mymodel-high-dec/`，实际运行后逐张如实填好。完整填写 `TODO`、时间、耗时、状态，核对工具和预算。草稿里的默认值只是起点。一次尝试一张卡，失败也要导入。
-
-```sh
-python zoo.py add .local/plans/mymodel-high-dec/mymodel-high-dec-claude-code-01.json --file ../first.svg
-```
-
-同一批可以陆续 `add`。整批录齐后再 `build` 和 `check`，缺少一次也会报错。另一轨不可用时可只提交完整的一轨。文生图用 `python zoo.py plan pelican-image-en-v1 dec-image` 生成一组独立草稿。计划命令只生成本地草稿，不启动 Agent 或消耗 API 额度。
-
-### 合并前看什么
-
-- 署名、出处、授权和隐私检查通过。原件未经事后修改，预览确实来自该作品。
-- 轨道与实际情况一致。基准题面、版本、供应商、用量和失败说明能追溯。手绘、挑选过的结果或人工修订进社区，旧日志不完整进历史馆藏。
-- 不直接运行陌生投稿。审阅可执行内容、外部资源和包内文件，留意远程请求、混淆代码与凭据。校验工具只检查记录和字节，不能替代人工审查。
-- `python zoo.py check` 和 `python -m unittest discover -s tests` 通过。代码变更与作品投稿尽量分开。
-
-题库也接受 PR。添加新编号并写明题面、题材和期望格式。已经使用过的题面需要改字时，请升版本并保留旧条目。番外题只管好玩。
+第一条命令为每条 Agent 赛道准备五份草稿。第二条命令准备五次图像生成尝试。在 `.local/plans/<series>/` 中填入实际设置、时间戳、状态，并补全所有占位项。用 `add` 逐次导入，失败也要录入。一批记录全部录齐后才能构建。另一条赛道不可用时，可以只提交一条完整赛道的结果。
 
 ## 开发画廊
 
-浏览和投稿都无需安装 Node.js。改前端时使用 Node.js 22，源码在 [web/src](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/web/src)，入口为 [main.ts](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/main.ts)。
+浏览画廊和投稿都无需安装 Node.js。修改前端时，请使用 Node.js 22，编辑 [web/src](https://github.com/Richyyyyyyyyy/PelicanZoo/tree/main/web/src) 中的 TypeScript 模块。从 [main.ts](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/main.ts) 入手。
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
 
-`npm run typecheck` 会检查 TypeScript 源码，并按[馆藏类型定义](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/catalog.ts)检查 `dataset/gallery.js` 里的真实数据。改动馆藏后，先运行 `python zoo.py build` 更新数据。开发时可运行 `npm run dev` 监听源码变化并自动打包，刷新 [index.html](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html) 即可预览。
+`npm run typecheck` 按[馆藏类型定义](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/web/src/catalog.ts)检查前端和 `dataset/gallery.js` 中的数据。如果修改了数据，先运行 `python zoo.py build`。想边改边看，可以用 `npm run dev` 监听源码变化并重新打包。刷新 [index.html](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/index.html) 就能看到效果。
 
-提交前运行 `npm run build` 做类型检查并用 esbuild 打包。请把生成的 `web/dist/gallery.js` 和源码一起提交，方便大家克隆后直接离线浏览。CI 会重新构建并核对产物。
+提交前请运行 `npm run build`。它会执行类型检查，并用 esbuild 打包各个模块。把生成的 `web/dist/gallery.js` 和源码一起提交，方便其他人克隆后直接离线浏览。CI 会重新构建并检查产物是否有差异。
 
-## 画廊发布
+## 审核与部署
 
-PR 会运行 [CI](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/check.yml)，包括单元测试、档案校验、数据库生成和桌面与手机浏览器测试。推送到 `main` 后，[Pages 工作流](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/pages.yml)先运行同一套检查，再部署测过的站点。也可以在 Actions 中手动重跑。
+核对署名、隐私、授权、人工修改情况，以及实际使用哪个模型的证据。在隔离环境中渲染前，请先审查不熟悉的源码和依赖。校验工具检查文件和元数据。作者身份与作品质量需要另行判断。
 
-CI 会从原件和记录自动重建画廊和播放器。本地先运行 `python zoo.py build`，再用 `python zoo.py site` 构建到全新的 `_site/`。再次构建时可指定新目录，例如 `python zoo.py site .local/preview-2`。
+[CI](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/check.yml) 根据记录重建馆藏目录和播放器，生成 SQLite 数据库，并检查画廊在桌面、平板和手机上的布局。`main` 分支上的 [Pages](https://github.com/Richyyyyyyyyy/PelicanZoo/blob/main/.github/workflows/pages.yml) 工作流会发布通过测试的产物。想在本地复现打包过程，可运行 `python zoo.py build` 和 `python zoo.py site`，将产物生成到一个新目录，也可以指定其他输出位置，比如 `.local/preview-2`。
 
 ### 自动播放
 
-所有题材、所有投稿人都一样。合入 PR 或直接添加作品后，构建时按文件自动启用播放，无需另填许可清单。建议附上 PNG 静帧，方便读者从新建讨论帖点击预览图直达作品。
+所有题材和贡献者都适用同一套规则。合入的投稿和直接添加的作品都会在构建时自动获得播放器。无需另列许可名单。条件允许的话，请附一张 PNG 静帧。这张图也会出现在新建的 GitHub 讨论帖中，点击即可回到作品。
 
-单文件 HTML 和动态 SVG 在沙盒里播放，远程资源受限，请内嵌依赖。它们的原件下载地址保留 `.bin` 后缀。动图和视频使用浏览器原生播放，具体编码支持取决于浏览器。视频默认静音循环。ZIP 和 Blender 工程可下载，想在网页上播放时可以另投浏览器能播放的渲染版。
+自包含的 HTML 和动态 SVG 会在沙盒框架内运行。播放器会拦截远程资源，请将依赖内嵌。这两类原件在服务器上的下载地址保留 .bin 后缀。动图和视频使用浏览器原生播放，能否播放取决于浏览器对编码格式的支持。视频静音起播并循环播放。ZIP 和 Blender 工程仍然可以下载。想让大家看到它们动起来，可以另投一份浏览器能直接播放的渲染版本。
 
-在线、离线均只播放可见卡片。滚出屏幕后会卸载，再次出现时从头播放。系统开启减少动态效果时默认关闭自动播放。
+在线和离线浏览时，进入视野的卡片都会播放。卡片滑出视野后，播放器会卸载，再次进入视野时从头播放。画廊默认遵循系统的减少动态效果设置。
+
+新增题目时，请配对提交中英文两个 ID，并确保两版的任务约束一致。题目一旦投入使用，就要保留旧版本。
